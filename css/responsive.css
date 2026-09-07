@@ -1,0 +1,18 @@
+@media (max-width: 700px) {
+  .container { width: min(100% - 28px, 1160px); }
+  .section { padding: 76px 0; }
+  .section-head { align-items: start; flex-direction: column; }
+  .nav-links { background: var(--surface); border-bottom: 1px solid var(--border); display: none; flex-direction: column; gap: 0; left: 0; padding: 18px 14px; position: absolute; right: 0; top: 76px; }
+  .nav-links.open { display: flex; }
+  .nav-links a { display: block; padding: 13px 10px; }
+  .nav-actions .button { display: none; }
+  .menu-toggle { display: block; }
+  .hero { min-height: auto; padding: 78px 0 55px; }
+  .hero-visual { min-height: 330px; }
+  .stat-strip { grid-template-columns: repeat(2, 1fr); margin-top: 55px; }
+  .feature-list,.service-grid,.project-grid,.reason-grid,.tech-grid,.process,.form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: auto; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-bottom { align-items: start; flex-direction: column; gap: 8px; }
+  .page-hero { padding: 72px 0 60px; }
+}

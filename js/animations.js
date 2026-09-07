@@ -1,0 +1,1 @@
+// Reveal, counter, and reduced-motion behavior is initialized by main.js.
