@@ -33,6 +33,10 @@
     if (!target) return;
     target.classList.add("is-active");
     if (animate !== false) target.classList.add("fade-in");
+
+    requestAnimationFrame(function () {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }
 
   document.addEventListener("click", function (e) {
@@ -58,13 +62,25 @@
     var mainScroller = site.querySelector(".site-main");
 
     function activatePanel(panelId) {
+      var nextPanel = null;
+
       panels.forEach(function (p) {
-        p.classList.toggle("is-active", p.getAttribute("data-panel-id") === panelId);
+        var isActive = p.getAttribute("data-panel-id") === panelId;
+        p.classList.toggle("is-active", isActive);
+        if (isActive) nextPanel = p;
       });
+
       nav.forEach(function (n) {
         n.classList.toggle("is-active", n.getAttribute("data-panel") === panelId);
       });
+
       closeSidebar();
+
+      if (nextPanel) {
+        requestAnimationFrame(function () {
+          nextPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
     }
 
     nav.forEach(function (item) {
