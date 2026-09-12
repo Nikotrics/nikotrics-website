@@ -119,13 +119,31 @@ img{ display:block; max-width:100%; }
     var(--bg);
 }
 
+/* Full-screen website background container */
 .hub-bg-wrapper {
-  position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+  position: fixed; /* Fixes it to the browser window so it covers the whole page */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none; /* Allows clicks to pass through to buttons/links below */
 }
-.hub-bg-image {
-  width:100%; height:100%; object-fit:cover;
-  opacity:0.3; filter:blur(2px); transform:scale(1.05);
+
+/* Image or Video settings (Blur & Opacity) */
+.hub-bg-image,
+.hub-bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures media stretches properly without distorting ratio */
+
+  /* SETTINGS: Adjust these values as needed */
+  opacity: 0.3;          /* Lower number = darker/more subtle background */
+  filter: blur(8px);     /* Increases/decreases background blur */
+  transform: scale(1.05); /* Prevents blurred edges from leaking white borders */
 }
+
 .hub > *:not(.hub-bg-wrapper) {
   position:relative; z-index:1;
 }
