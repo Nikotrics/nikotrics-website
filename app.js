@@ -41,10 +41,21 @@
 
   document.addEventListener("click", function (e) {
     var goto = e.target.closest("[data-goto]");
-    if (goto) {
+    if (!goto) return;
+
+    var targetId = goto.getAttribute("data-goto");
+    var currentScreen = document.querySelector(".screen.is-active");
+
+    if (currentScreen && currentScreen.id === "screen-founder-hub" && (targetId === "screen-professional" || targetId === "screen-personal")) {
       e.preventDefault();
-      showScreen(goto.getAttribute("data-goto"));
+      document.querySelectorAll("#screen-founder-hub .hub-card").forEach(function (card) {
+        card.classList.toggle("is-selected", card === goto);
+      });
+      return;
     }
+
+    e.preventDefault();
+    showScreen(targetId);
   });
 
   /* ---------- Per sub-site behavior (sidebar nav, theme, mobile, back-to-top) ---------- */
