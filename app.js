@@ -33,7 +33,6 @@
     if (!target) return;
     target.classList.add("is-active");
     if (animate !== false) target.classList.add("fade-in");
-    window.scrollTo({ top: 0, behavior: "auto" });
   }
 
   document.addEventListener("click", function (e) {
@@ -65,7 +64,6 @@
       nav.forEach(function (n) {
         n.classList.toggle("is-active", n.getAttribute("data-panel") === panelId);
       });
-      window.scrollTo({ top: 0, behavior: "auto" });
       closeSidebar();
     }
 
