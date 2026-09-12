@@ -157,8 +157,6 @@ img{ display:block; max-width:100%; }
 }
 .hub-card:hover{ border-color:var(--accent-hub); background:var(--bg-elev-2); transform:translateY(-3px); }
 .hub-card:hover::before{ border-color:var(--accent-hub); }
-.hub-card.is-selected{ border-color:var(--accent-hub); background:var(--bg-elev-2); }
-.hub-card.is-selected::before{ border-color:var(--accent-hub); }
 .hub-card-index{ font-family:var(--font-mono); font-size:.72rem; color:var(--accent-hub); letter-spacing:.1em; }
 .hub-card h3{ margin-top:14px; font-size:1.4rem; }
 .hub-card p{ margin-top:10px; color:var(--ink-dim); font-size:.94rem; }

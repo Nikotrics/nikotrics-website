@@ -1,62 +1,27 @@
 (function () {
   "use strict";
 
-  /* ---------- Loading sequence ---------- */
+  /* ---------- Loading sequence (index.html only) ---------- */
   var loaderMark = document.getElementById("loaderMark");
-  var word = "NIKOTRICS";
-  word.split("").forEach(function (ch, i) {
-    var span = document.createElement("span");
-    span.textContent = ch;
-    span.style.animationDelay = (i * 0.045) + "s";
-    loaderMark.appendChild(span);
-  });
-
-  var loadingScreen = document.getElementById("screen-loading");
-  window.addEventListener("load", function () {
-    setTimeout(function () {
-      loadingScreen.classList.add("is-leaving");
-      setTimeout(function () {
-        loadingScreen.style.display = "none";
-        showScreen("screen-hub", false);
-      }, 700);
-    }, 2300);
-  });
-
-  /* ---------- Top-level screen routing ---------- */
-  var screens = Array.prototype.slice.call(document.querySelectorAll(".screen"));
-
-  function showScreen(id, animate) {
-    screens.forEach(function (s) {
-      s.classList.remove("is-active", "fade-in");
+  if (loaderMark) {
+    var word = "NIKOTRICS";
+    word.split("").forEach(function (ch, i) {
+      var span = document.createElement("span");
+      span.textContent = ch;
+      span.style.animationDelay = (i * 0.045) + "s";
+      loaderMark.appendChild(span);
     });
-    var target = document.getElementById(id);
-    if (!target) return;
-    target.classList.add("is-active");
-    if (animate !== false) target.classList.add("fade-in");
 
-    requestAnimationFrame(function () {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    var loadingScreen = document.getElementById("screen-loading");
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        loadingScreen.classList.add("is-leaving");
+        setTimeout(function () {
+          loadingScreen.style.display = "none";
+        }, 700);
+      }, 2300);
     });
   }
-
-  document.addEventListener("click", function (e) {
-    var goto = e.target.closest("[data-goto]");
-    if (!goto) return;
-
-    var targetId = goto.getAttribute("data-goto");
-    var currentScreen = document.querySelector(".screen.is-active");
-
-    if (currentScreen && currentScreen.id === "screen-founder-hub" && (targetId === "screen-professional" || targetId === "screen-personal")) {
-      e.preventDefault();
-      document.querySelectorAll("#screen-founder-hub .hub-card").forEach(function (card) {
-        card.classList.toggle("is-selected", card === goto);
-      });
-      return;
-    }
-
-    e.preventDefault();
-    showScreen(targetId);
-  });
 
   /* ---------- Per sub-site behavior (sidebar nav, theme, mobile, back-to-top) ---------- */
   var sites = Array.prototype.slice.call(document.querySelectorAll(".site"));
@@ -70,28 +35,16 @@
     var closeTargets = site.querySelectorAll("[data-close-sidebar]");
     var themeBtn = site.querySelector("[data-theme-toggle]");
     var backToTop = site.querySelector("[data-back-to-top]");
-    var mainScroller = site.querySelector(".site-main");
 
     function activatePanel(panelId) {
-      var nextPanel = null;
-
       panels.forEach(function (p) {
-        var isActive = p.getAttribute("data-panel-id") === panelId;
-        p.classList.toggle("is-active", isActive);
-        if (isActive) nextPanel = p;
+        p.classList.toggle("is-active", p.getAttribute("data-panel-id") === panelId);
       });
-
       nav.forEach(function (n) {
         n.classList.toggle("is-active", n.getAttribute("data-panel") === panelId);
       });
-
+      window.scrollTo({ top: 0, behavior: "auto" });
       closeSidebar();
-
-      if (nextPanel) {
-        requestAnimationFrame(function () {
-          nextPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      }
     }
 
     nav.forEach(function (item) {
@@ -136,7 +89,6 @@
 
     if (backToTop) {
       window.addEventListener("scroll", function () {
-        if (!site.classList.contains("is-active") && !site.closest(".screen").classList.contains("is-active")) return;
         backToTop.classList.toggle("is-visible", window.scrollY > 420);
       });
       backToTop.addEventListener("click", function () {
