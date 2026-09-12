@@ -108,6 +108,7 @@ img{ display:block; max-width:100%; }
   animation:load 2.3s var(--ease) forwards;
 }
 @keyframes load{ to{ width:100%; } }
+
 /* ---------------- Hub screens (selection pages) ---------------- */
 .hub{
   min-height:100vh; display:flex; flex-direction:column; align-items:center;
@@ -121,13 +122,14 @@ img{ display:block; max-width:100%; }
 .hub-bg-wrapper {
   position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none;
 }
-.hub-bg-video {
+.hub-bg-image {
   width:100%; height:100%; object-fit:cover;
   opacity:0.3; filter:blur(8px); transform:scale(1.05);
 }
 .hub > *:not(.hub-bg-wrapper) {
   position:relative; z-index:1;
 }
+
 .hub-back{
   position:absolute; top:28px; left:28px;
   display:inline-flex; align-items:center; gap:8px;
