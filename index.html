@@ -1,717 +1,171 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nikotrics</title>
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
+<!DOCTYPE HTML>
+<!--
+	Alpha by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Alpha by HTML5 UP</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+	</head>
+	<body class="landing is-preload">
+		<div id="page-wrapper">
 
-<!-- ============================================================
-     LOADING SCREEN
-============================================================ -->
-<div id="screen-loading">
-  <div class="loader">
-    <div class="loader-mark" id="loaderMark"></div>
-    <div class="loader-sub">INITIALIZING PORTFOLIO</div>
-    <div class="loader-track"></div>
-  </div>
-</div>
+			<!-- Header -->
+				<header id="header" class="alt">
+					<h1><a href="index.html">Alpha</a> by HTML5 UP</h1>
+					<nav id="nav">
+						<ul>
+							<li><a href="index.html">Home</a></li>
+							<li>
+								<a href="#" class="icon solid fa-angle-down">Layouts</a>
+								<ul>
+									<li><a href="generic.html">Generic</a></li>
+									<li><a href="contact.html">Contact</a></li>
+									<li><a href="elements.html">Elements</a></li>
+									<li>
+										<a href="#">Submenu</a>
+										<ul>
+											<li><a href="#">Option One</a></li>
+											<li><a href="#">Option Two</a></li>
+											<li><a href="#">Option Three</a></li>
+											<li><a href="#">Option Four</a></li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li><a href="#" class="button">Sign Up</a></li>
+						</ul>
+					</nav>
+				</header>
 
-<!-- ============================================================
-     SCREEN: MAIN HUB
-============================================================ -->
-<section class="screen hub" id="screen-hub">
-  <div class="hub-brand"><span>NIKOTRICS</span><span class="dot">.</span></div>
-  <h1 class="hub-title">Two ways to explore</h1>
-  <p class="hub-kicker">Look at what Nikotrics builds as a company, or meet the person who started it.</p>
-  <div class="hub-cards">
-    <a class="hub-card" data-goto="screen-company">
-      <div class="hub-card-index">01 / COMPANY</div>
-      <h3>Company's Portfolio</h3>
-      <p>Explore what Nikotrics builds — products, projects, and the team behind them.</p>
-      <div class="go">Enter →</div>
-    </a>
-    <a class="hub-card" data-goto="screen-founder-hub">
-      <div class="hub-card-index">02 / FOUNDER</div>
-      <h3>Founder's Portfolio</h3>
-      <p>Meet the person behind Nikotrics — the work and the life outside it.</p>
-      <div class="go">Enter →</div>
-    </a>
-  </div>
-</section>
+			<!-- Banner -->
+				<section id="banner">
+					<h2>Alpha</h2>
+					<p>Another fine responsive site template freebie by HTML5 UP.</p>
+					<ul class="actions special">
+						<li><a href="#" class="button primary">Sign Up</a></li>
+						<li><a href="#" class="button">Learn More</a></li>
+					</ul>
+				</section>
 
-<!-- ============================================================
-     SCREEN: FOUNDER HUB
-============================================================ -->
-<section class="screen hub" id="screen-founder-hub">
-  <a class="hub-back" data-goto="screen-hub">← Home</a>
-  <div class="hub-brand"><span>FOUNDER</span><span class="dot">.</span></div>
-  <h1 class="hub-title">Which side first?</h1>
-  <p class="hub-kicker">A working record, and a personal one. Pick a starting point — you can switch anytime.</p>
-  <div class="hub-cards">
-    <a class="hub-card" data-goto="screen-professional">
-      <div class="hub-card-index">01 / WORK</div>
-      <h3>Professional Biography</h3>
-      <p>Research, projects, and what's currently being worked on.</p>
-      <div class="go">Enter →</div>
-    </a>
-    <a class="hub-card" data-goto="screen-personal">
-      <div class="hub-card-index">02 / LIFE</div>
-      <h3>Personal Biography</h3>
-      <p>Trips, hobbies, and the things outside of work.</p>
-      <div class="go">Enter →</div>
-    </a>
-  </div>
-</section>
+			<!-- Main -->
+				<section id="main" class="container">
 
-<!-- ============================================================
-     SCREEN: COMPANY SUBSITE
-============================================================ -->
-<section class="screen" id="screen-company">
-  <div class="site" data-theme="dark" data-accent="co">
-    <div class="site-overlay" data-close-sidebar></div>
-    <aside class="site-sidebar">
-      <a class="site-back" data-goto="screen-hub">← Home</a>
-      <div class="site-brand">Nikotrics<small>COMPANY</small></div>
-      <nav class="site-nav" data-nav-for="company">
-        <a class="site-nav-item is-active" data-panel="co-home"><span class="n">01</span>Home</a>
-        <a class="site-nav-item" data-panel="co-blogs"><span class="n">02</span>Blogs</a>
-        <a class="site-nav-item" data-panel="co-projects"><span class="n">03</span>Projects</a>
-        <a class="site-nav-item" data-panel="co-careers"><span class="n">04</span>Careers</a>
-        <a class="site-nav-item" data-panel="co-contact"><span class="n">05</span>Contact</a>
-        <a class="site-nav-item" data-panel="co-ongoing"><span class="n">06</span>Ongoing Projects</a>
-        <a class="site-nav-item" data-panel="co-support"><span class="n">07</span>Support</a>
-        <a class="site-nav-item" data-panel="co-about"><span class="n">08</span>About</a>
-      </nav>
-      <div class="site-theme-toggle">
-        <span>THEME</span>
-        <button type="button" data-theme-toggle aria-label="Toggle dark and light theme">
-          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
-          <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          <span data-theme-label>Dark</span>
-        </button>
-      </div>
-    </aside>
+					<section class="box special">
+						<header class="major">
+							<h2>Introducing the ultimate mobile app
+							<br />
+							for doing stuff with your phone</h2>
+							<p>Blandit varius ut praesent nascetur eu penatibus nisi risus faucibus nunc ornare<br />
+							adipiscing nunc adipiscing. Condimentum turpis massa.</p>
+						</header>
+						<span class="image featured"><img src="images/pic01.jpg" alt="" /></span>
+					</section>
 
-    <div class="site-main">
-      <div class="site-topbar">
-        <button class="hamburger" type="button" data-open-sidebar aria-label="Open menu"><span></span><span></span><span></span></button>
-        <div class="site-brand" style="font-size:.95rem">Nikotrics</div>
-        <div style="width:36px"></div>
-      </div>
+					<section class="box special features">
+						<div class="features-row">
+							<section>
+								<span class="icon solid major fa-bolt accent2"></span>
+								<h3>Magna etiam</h3>
+								<p>Integer volutpat ante et accumsan commophasellus sed aliquam feugiat lorem aliquet ut enim rutrum phasellus iaculis accumsan dolore magna aliquam veroeros.</p>
+							</section>
+							<section>
+								<span class="icon solid major fa-chart-area accent3"></span>
+								<h3>Ipsum dolor</h3>
+								<p>Integer volutpat ante et accumsan commophasellus sed aliquam feugiat lorem aliquet ut enim rutrum phasellus iaculis accumsan dolore magna aliquam veroeros.</p>
+							</section>
+						</div>
+						<div class="features-row">
+							<section>
+								<span class="icon solid major fa-cloud accent4"></span>
+								<h3>Sed feugiat</h3>
+								<p>Integer volutpat ante et accumsan commophasellus sed aliquam feugiat lorem aliquet ut enim rutrum phasellus iaculis accumsan dolore magna aliquam veroeros.</p>
+							</section>
+							<section>
+								<span class="icon solid major fa-lock accent5"></span>
+								<h3>Enim phasellus</h3>
+								<p>Integer volutpat ante et accumsan commophasellus sed aliquam feugiat lorem aliquet ut enim rutrum phasellus iaculis accumsan dolore magna aliquam veroeros.</p>
+							</section>
+						</div>
+					</section>
 
-      <!-- 1. Home -->
-      <div class="panel is-active" data-panel-id="co-home">
-        <div class="hero-split">
-          <div>
-            <div class="panel-eyebrow">NIKOTRICS / COMPANY</div>
-            <h1 class="panel-title">We build tools that make complex systems feel simple.</h1>
-            <p class="panel-lede">Nikotrics is a small product and engineering studio working at the edge of hardware and software — from embedded control systems to the interfaces people use to manage them.</p>
-            <div style="margin-top:26px; display:flex; gap:12px;">
-              <a class="btn btn-primary" data-goto-panel="co-projects">View projects</a>
-              <a class="btn" data-goto-panel="co-contact">Get in touch</a>
-            </div>
-            <div class="stat-row">
-              <div class="stat"><b>12</b><span>PRODUCTS SHIPPED</span></div>
-              <div class="stat"><b>6</b><span>YEARS RUNNING</span></div>
-              <div class="stat"><b>24</b><span>TEAM MEMBERS</span></div>
-            </div>
-          </div>
-          <img src="assets/images/hero-company.jpg" alt="Placeholder hero image for Nikotrics — replace at assets/images/hero-company.jpg">
-        </div>
-      </div>
+					<div class="row">
+						<div class="col-6 col-12-narrower">
 
-      <!-- 2. Blogs -->
-      <div class="panel" data-panel-id="co-blogs">
-        <div class="panel-head">
-          <div class="panel-eyebrow">JOURNAL</div>
-          <h2 class="panel-title">Blogs</h2>
-          <p class="panel-lede">Notes on what we're building, shipping, and learning along the way.</p>
-        </div>
-        <div class="grid grid-3">
-          <article class="card">
-            <img src="assets/images/blog-1.jpg" alt="Replace at assets/images/blog-1.jpg">
-            <div class="card-body">
-              <div class="card-meta">14 AUG 2026</div>
-              <h4>Designing for latency, not just speed</h4>
-              <p>Why perceived responsiveness matters more than raw throughput in control interfaces.</p>
-              <a class="card-link" href="#">Read more →</a>
-            </div>
-          </article>
-          <article class="card">
-            <img src="assets/images/blog-2.jpg" alt="Replace at assets/images/blog-2.jpg">
-            <div class="card-body">
-              <div class="card-meta">02 JUL 2026</div>
-              <h4>Our approach to firmware releases</h4>
-              <p>A look at how we stage rollouts across a fleet of connected devices.</p>
-              <a class="card-link" href="#">Read more →</a>
-            </div>
-          </article>
-          <article class="card">
-            <img src="assets/images/blog-3.jpg" alt="Replace at assets/images/blog-3.jpg">
-            <div class="card-body">
-              <div class="card-meta">19 MAY 2026</div>
-              <h4>Notes from our first hardware recall</h4>
-              <p>What broke, what we learned, and what changed in how we test.</p>
-              <a class="card-link" href="#">Read more →</a>
-            </div>
-          </article>
-        </div>
-      </div>
+							<section class="box special">
+								<span class="image featured"><img src="images/pic02.jpg" alt="" /></span>
+								<h3>Sed lorem adipiscing</h3>
+								<p>Integer volutpat ante et accumsan commophasellus sed aliquam feugiat lorem aliquet ut enim rutrum phasellus iaculis accumsan dolore magna aliquam veroeros.</p>
+								<ul class="actions special">
+									<li><a href="#" class="button alt">Learn More</a></li>
+								</ul>
+							</section>
 
-      <!-- 3. Projects -->
-      <div class="panel" data-panel-id="co-projects">
-        <div class="panel-head">
-          <div class="panel-eyebrow">SHIPPED WORK</div>
-          <h2 class="panel-title">Projects</h2>
-          <p class="panel-lede">A selection of completed products and engagements.</p>
-        </div>
-        <div class="grid grid-2">
-          <article class="card">
-            <img src="assets/images/project-1.jpg" alt="Replace at assets/images/project-1.jpg">
-            <div class="card-body">
-              <div class="tag-row"><span class="tag">Hardware</span><span class="tag">Firmware</span></div>
-              <h4>Pulse — sensor gateway</h4>
-              <p>Low-power gateway hardware for industrial sensor networks.</p>
-              <a class="card-link" href="#">View project →</a>
-            </div>
-          </article>
-          <article class="card">
-            <img src="assets/images/project-2.jpg" alt="Replace at assets/images/project-2.jpg">
-            <div class="card-body">
-              <div class="tag-row"><span class="tag">Web app</span><span class="tag">Dashboards</span></div>
-              <h4>Fieldglass — fleet monitoring</h4>
-              <p>Real-time dashboard for monitoring distributed device fleets.</p>
-              <a class="card-link" href="#">View project →</a>
-            </div>
-          </article>
-          <article class="card">
-            <img src="assets/images/project-3.jpg" alt="Replace at assets/images/project-3.jpg">
-            <div class="card-body">
-              <div class="tag-row"><span class="tag">Mobile</span><span class="tag">Consumer</span></div>
-              <h4>Loop — home automation app</h4>
-              <p>Consumer app for scheduling and controlling connected home devices.</p>
-              <a class="card-link" href="#">View project →</a>
-            </div>
-          </article>
-          <article class="card">
-            <img src="assets/images/project-4.jpg" alt="Replace at assets/images/project-4.jpg">
-            <div class="card-body">
-              <div class="tag-row"><span class="tag">Embedded</span><span class="tag">Safety</span></div>
-              <h4>Anchor — motor controller</h4>
-              <p>Safety-rated motor controller used across three client product lines.</p>
-              <a class="card-link" href="#">View project →</a>
-            </div>
-          </article>
-        </div>
-      </div>
+						</div>
+						<div class="col-6 col-12-narrower">
 
-      <!-- 4. Careers -->
-      <div class="panel" data-panel-id="co-careers">
-        <div class="panel-head">
-          <div class="panel-eyebrow">JOIN US</div>
-          <h2 class="panel-title">Careers</h2>
-          <p class="panel-lede">Open roles across engineering, design, and operations.</p>
-        </div>
-        <div>
-          <div class="role-row">
-            <div><div class="role-title">Embedded Systems Engineer</div><div class="role-meta">Karachi, PK · Full-time</div></div>
-            <a class="btn" href="#">Apply</a>
-          </div>
-          <div class="role-row">
-            <div><div class="role-title">Product Designer</div><div class="role-meta">Remote · Full-time</div></div>
-            <a class="btn" href="#">Apply</a>
-          </div>
-          <div class="role-row">
-            <div><div class="role-title">Firmware QA Engineer</div><div class="role-meta">Karachi, PK · Contract</div></div>
-            <a class="btn" href="#">Apply</a>
-          </div>
-        </div>
-      </div>
+							<section class="box special">
+								<span class="image featured"><img src="images/pic03.jpg" alt="" /></span>
+								<h3>Accumsan integer</h3>
+								<p>Integer volutpat ante et accumsan commophasellus sed aliquam feugiat lorem aliquet ut enim rutrum phasellus iaculis accumsan dolore magna aliquam veroeros.</p>
+								<ul class="actions special">
+									<li><a href="#" class="button alt">Learn More</a></li>
+								</ul>
+							</section>
 
-      <!-- 5. Contact -->
-      <div class="panel" data-panel-id="co-contact">
-        <div class="panel-head">
-          <div class="panel-eyebrow">GET IN TOUCH</div>
-          <h2 class="panel-title">Contact</h2>
-          <p class="panel-lede">Have a project in mind, or a question about our work? Send it over.</p>
-        </div>
-        <div class="hero-split">
-          <form class="form" onsubmit="return false;">
-            <div><label>Name</label><input type="text" placeholder="Your name"></div>
-            <div><label>Email</label><input type="email" placeholder="you@example.com"></div>
-            <div><label>Message</label><textarea placeholder="Tell us a little about your project"></textarea></div>
-            <button class="btn btn-primary" type="submit" style="justify-content:center; margin-top:6px;">Send message</button>
-          </form>
-          <div>
-            <div class="contact-info">
-              <a href="mailto:hello@nikotrics.example">hello@nikotrics.example</a>
-              <a href="#">+92 21 000 0000</a>
-              <a href="#">Karachi, Pakistan</a>
-            </div>
-            <div class="contact-info" style="margin-top:20px;">
-              <a href="#">LinkedIn</a>
-              <a href="#">X / Twitter</a>
-              <a href="#">GitHub</a>
-            </div>
-          </div>
-        </div>
-      </div>
+						</div>
+					</div>
 
-      <!-- 6. Ongoing Projects -->
-      <div class="panel" data-panel-id="co-ongoing">
-        <div class="panel-head">
-          <div class="panel-eyebrow">IN PROGRESS</div>
-          <h2 class="panel-title">Ongoing Projects</h2>
-          <p class="panel-lede">A live view of what's currently moving through the studio.</p>
-        </div>
-        <div class="kanban">
-          <div class="kanban-col">
-            <h4>PLANNING</h4>
-            <div class="kanban-card"><span class="status-pill">Scoping</span><h4 style="font-size:.95rem;">Battery telemetry module</h4><p style="font-size:.84rem; color:var(--ink-dim); margin-top:6px;">Requirements gathering with client hardware team.</p></div>
-            <div class="kanban-card"><span class="status-pill">Scoping</span><h4 style="font-size:.95rem;">Nikotrics mobile v2</h4><p style="font-size:.84rem; color:var(--ink-dim); margin-top:6px;">Redesign of the companion mobile app.</p></div>
-          </div>
-          <div class="kanban-col">
-            <h4>IN PROGRESS</h4>
-            <div class="kanban-card"><span class="status-pill">Building</span><h4 style="font-size:.95rem;">Fieldglass alerts engine</h4><p style="font-size:.84rem; color:var(--ink-dim); margin-top:6px;">Threshold-based alerting for fleet dashboards.</p></div>
-            <div class="kanban-card"><span class="status-pill">Building</span><h4 style="font-size:.95rem;">Gateway firmware 3.1</h4><p style="font-size:.84rem; color:var(--ink-dim); margin-top:6px;">OTA update reliability improvements.</p></div>
-          </div>
-          <div class="kanban-col">
-            <h4>REVIEW</h4>
-            <div class="kanban-card"><span class="status-pill">Testing</span><h4 style="font-size:.95rem;">Anchor safety certification</h4><p style="font-size:.84rem; color:var(--ink-dim); margin-top:6px;">Final compliance testing before release.</p></div>
-          </div>
-        </div>
-      </div>
+				</section>
 
-      <!-- 7. Support -->
-      <div class="panel" data-panel-id="co-support">
-        <div class="panel-head">
-          <div class="panel-eyebrow">HELP CENTER</div>
-          <h2 class="panel-title">Support</h2>
-          <p class="panel-lede">Answers to common questions, or reach our team directly.</p>
-        </div>
-        <div style="max-width:700px;">
-          <details class="accordion-item" open>
-            <summary>How do I report a hardware issue?</summary>
-            <p>Use the ticket form below with your device serial number and a description of the issue. Our hardware team responds within two business days.</p>
-          </details>
-          <details class="accordion-item">
-            <summary>Where can I find firmware release notes?</summary>
-            <p>Release notes are published on our blog and linked from each product's dashboard settings page.</p>
-          </details>
-          <details class="accordion-item">
-            <summary>Do you offer enterprise support plans?</summary>
-            <p>Yes — enterprise plans include a dedicated contact and priority response times. Reach out via the contact page for details.</p>
-          </details>
-          <details class="accordion-item">
-            <summary>Can I request a custom integration?</summary>
-            <p>We take on a limited number of custom integration projects each quarter. Tell us about your use case in a support ticket.</p>
-          </details>
-        </div>
-        <div style="margin-top:40px;">
-          <h3 style="font-size:1.1rem; margin-bottom:16px;">Get help</h3>
-          <form class="form" onsubmit="return false;">
-            <div><label>Email</label><input type="email" placeholder="you@example.com"></div>
-            <div><label>Issue</label><textarea placeholder="Describe what's going on"></textarea></div>
-            <button class="btn btn-primary" type="submit" style="justify-content:center; margin-top:6px;">Submit ticket</button>
-          </form>
-        </div>
-      </div>
+			<!-- CTA -->
+				<section id="cta">
 
-      <!-- 8. About -->
-      <div class="panel" data-panel-id="co-about">
-        <div class="hero-split">
-          <div>
-            <div class="panel-eyebrow">OUR STORY</div>
-            <h2 class="panel-title">Started in a garage, still built like one.</h2>
-            <p class="panel-lede">Nikotrics started as a two-person hardware repair shop and grew into a studio that designs, builds, and ships full products — without losing the habit of fixing things ourselves.</p>
-            <div class="tag-row" style="margin-top:20px;">
-              <span class="tag">Curious by default</span>
-              <span class="tag">Ship, then refine</span>
-              <span class="tag">Own the whole stack</span>
-            </div>
-            <div class="quote-block">"The best products we've shipped were the ones where the same person who designed it also debugged it at 2am."</div>
-          </div>
-          <img src="assets/images/about-company.jpg" alt="Replace at assets/images/about-company.jpg">
-        </div>
-        <div class="avatar-row">
-          <img src="assets/images/testimonial-1.jpg" alt="Replace at assets/images/testimonial-1.jpg">
-          <img src="assets/images/testimonial-2.jpg" alt="Replace at assets/images/testimonial-2.jpg">
-          <img src="assets/images/testimonial-3.jpg" alt="Replace at assets/images/testimonial-3.jpg">
-        </div>
-      </div>
-    </div>
-    <button class="back-to-top" type="button" aria-label="Back to top" data-back-to-top>
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-    </button>
-  </div>
-</section>
+					<h2>Sign up for beta access</h2>
+					<p>Blandit varius ut praesent nascetur eu penatibus nisi risus faucibus nunc.</p>
 
-<!-- ============================================================
-     SCREEN: PROFESSIONAL BIOGRAPHY SUBSITE
-============================================================ -->
-<section class="screen" id="screen-professional">
-  <div class="site" data-theme="dark" data-accent="pro">
-    <div class="site-overlay" data-close-sidebar></div>
-    <aside class="site-sidebar">
-      <a class="site-back" data-goto="screen-founder-hub">← Founder</a>
-      <div class="site-brand">Nikotrics<small>PROFESSIONAL</small></div>
-      <nav class="site-nav" data-nav-for="professional">
-        <a class="site-nav-item is-active" data-panel="pr-profile"><span class="n">01</span>Profile</a>
-        <a class="site-nav-item" data-panel="pr-research"><span class="n">02</span>Researches</a>
-        <a class="site-nav-item" data-panel="pr-interests"><span class="n">03</span>Interests</a>
-        <a class="site-nav-item" data-panel="pr-working"><span class="n">04</span>Working</a>
-        <a class="site-nav-item" data-panel="pr-contact"><span class="n">05</span>Contact</a>
-        <a class="site-nav-item" data-panel="pr-projects"><span class="n">06</span>Projects</a>
-        <a class="site-nav-item" data-panel="pr-ideas"><span class="n">07</span>Ideas</a>
-        <a class="site-nav-item" data-panel="pr-innovation"><span class="n">08</span>Innovation</a>
-      </nav>
-      <div class="site-theme-toggle">
-        <span>THEME</span>
-        <button type="button" data-theme-toggle aria-label="Toggle dark and light theme">
-          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
-          <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          <span data-theme-label>Dark</span>
-        </button>
-      </div>
-    </aside>
+					<form>
+						<div class="row gtr-50 gtr-uniform">
+							<div class="col-8 col-12-mobilep">
+								<input type="email" name="email" id="email" placeholder="Email Address" />
+							</div>
+							<div class="col-4 col-12-mobilep">
+								<input type="submit" value="Sign Up" class="fit" />
+							</div>
+						</div>
+					</form>
 
-    <div class="site-main">
-      <div class="site-topbar">
-        <button class="hamburger" type="button" data-open-sidebar aria-label="Open menu"><span></span><span></span><span></span></button>
-        <div class="site-brand" style="font-size:.95rem">Professional</div>
-        <div style="width:36px"></div>
-      </div>
+				</section>
 
-      <!-- 1. Profile -->
-      <div class="panel is-active" data-panel-id="pr-profile">
-        <div class="hero-split">
-          <img src="assets/images/founder-headshot.jpg" alt="Replace at assets/images/founder-headshot.jpg">
-          <div>
-            <div class="panel-eyebrow">FOUNDER / PROFESSIONAL</div>
-            <h1 class="panel-title">Alex Kade</h1>
-            <p class="panel-lede" style="margin-top:6px; color:var(--accent);">Founder &amp; Systems Engineer, Nikotrics</p>
-            <p class="panel-lede" style="margin-top:16px;">Ten years building embedded systems and the software layered on top of them. Focused on making dependable hardware and the tools people use to operate it.</p>
-            <div class="tag-row" style="margin-top:20px;">
-              <span class="tag">Embedded Systems</span>
-              <span class="tag">Applied ML</span>
-              <span class="tag">Product Strategy</span>
-            </div>
-          </div>
-        </div>
-      </div>
+			<!-- Footer -->
+				<footer id="footer">
+					<ul class="icons">
+						<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
+						<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
+						<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+						<li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a></li>
+						<li><a href="#" class="icon brands fa-dribbble"><span class="label">Dribbble</span></a></li>
+						<li><a href="#" class="icon brands fa-google-plus"><span class="label">Google+</span></a></li>
+					</ul>
+					<ul class="copyright">
+						<li>&copy; Untitled. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+					</ul>
+				</footer>
 
-      <!-- 2. Researches -->
-      <div class="panel" data-panel-id="pr-research">
-        <div class="panel-head">
-          <div class="panel-eyebrow">RESEARCH</div>
-          <h2 class="panel-title">Researches</h2>
-          <p class="panel-lede">Ongoing and past areas of study, published and unpublished.</p>
-        </div>
-        <div class="grid grid-3">
-          <article class="card">
-            <img src="assets/images/research-1.jpg" alt="Replace at assets/images/research-1.jpg">
-            <div class="card-body">
-              <div class="card-meta">2025 — ONGOING</div>
-              <h4>Low-power inference on microcontrollers</h4>
-              <p>Exploring quantized model architectures for always-on edge sensing.</p>
-            </div>
-          </article>
-          <article class="card">
-            <img src="assets/images/research-2.jpg" alt="Replace at assets/images/research-2.jpg">
-            <div class="card-body">
-              <div class="card-meta">2023</div>
-              <h4>Fault-tolerant mesh networking</h4>
-              <p>A study on self-healing topologies for industrial sensor meshes.</p>
-            </div>
-          </article>
-          <article class="card">
-            <img src="assets/images/research-3.jpg" alt="Replace at assets/images/research-3.jpg">
-            <div class="card-body">
-              <div class="card-meta">2021</div>
-              <h4>Human trust in automated alerts</h4>
-              <p>How alert framing changes operator response time in control rooms.</p>
-            </div>
-          </article>
-        </div>
-      </div>
+		</div>
 
-      <!-- 3. Interests -->
-      <div class="panel" data-panel-id="pr-interests">
-        <div class="panel-head">
-          <div class="panel-eyebrow">FIELDS OF INTEREST</div>
-          <h2 class="panel-title">Interests</h2>
-          <p class="panel-lede">Technical areas that shape how I approach new problems.</p>
-        </div>
-        <div class="tag-row">
-          <span class="tag">Embedded Systems</span>
-          <span class="tag">Distributed Systems</span>
-          <span class="tag">Applied Machine Learning</span>
-          <span class="tag">Human-Computer Interaction</span>
-          <span class="tag">Robotics</span>
-          <span class="tag">Signal Processing</span>
-          <span class="tag">Hardware Security</span>
-          <span class="tag">Power Electronics</span>
-        </div>
-      </div>
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.dropotron.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
 
-      <!-- 4. Working -->
-      <div class="panel" data-panel-id="pr-working">
-        <div class="panel-head">
-          <div class="panel-eyebrow">CURRENT &amp; PAST</div>
-          <h2 class="panel-title">Working</h2>
-          <p class="panel-lede">What I'm doing now, and how I got here.</p>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="when">2020 — PRESENT</div>
-            <h4>Founder &amp; Systems Engineer, Nikotrics</h4>
-            <p>Leading hardware and firmware direction across the product line.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="when">2017 — 2020</div>
-            <h4>Senior Embedded Engineer, independent consultancy</h4>
-            <p>Built control firmware for clients across industrial automation.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="when">2015 — 2017</div>
-            <h4>Research Assistant, Applied Systems Lab</h4>
-            <p>Studied fault tolerance in distributed sensor networks.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. Contact -->
-      <div class="panel" data-panel-id="pr-contact">
-        <div class="panel-head">
-          <div class="panel-eyebrow">PROFESSIONAL CONTACT</div>
-          <h2 class="panel-title">Contact</h2>
-          <p class="panel-lede">For collaborations, talks, or research inquiries.</p>
-        </div>
-        <div class="hero-split">
-          <form class="form" onsubmit="return false;">
-            <div><label>Name</label><input type="text" placeholder="Your name"></div>
-            <div><label>Email</label><input type="email" placeholder="you@example.com"></div>
-            <div><label>Message</label><textarea placeholder="What would you like to discuss?"></textarea></div>
-            <button class="btn btn-primary" type="submit" style="justify-content:center; margin-top:6px;">Send message</button>
-          </form>
-          <div class="contact-info">
-            <a href="mailto:alex@nikotrics.example">alex@nikotrics.example</a>
-            <a href="#">LinkedIn — /in/alexkade</a>
-            <a href="#">GitHub — /alexkade</a>
-            <a href="#">Google Scholar</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 6. Projects -->
-      <div class="panel" data-panel-id="pr-projects">
-        <div class="panel-head">
-          <div class="panel-eyebrow">SELECTED WORK</div>
-          <h2 class="panel-title">Projects</h2>
-          <p class="panel-lede">Independent and applied projects outside of Nikotrics client work.</p>
-        </div>
-        <div class="grid grid-3">
-          <article class="card">
-            <img src="assets/images/prof-project-1.jpg" alt="Replace at assets/images/prof-project-1.jpg">
-            <div class="card-body"><h4>Open-source mesh firmware</h4><p>A lightweight protocol stack for battery-powered sensor nodes.</p><a class="card-link" href="#">View →</a></div>
-          </article>
-          <article class="card">
-            <img src="assets/images/prof-project-2.jpg" alt="Replace at assets/images/prof-project-2.jpg">
-            <div class="card-body"><h4>Edge inference toolkit</h4><p>A small library for running quantized models on Cortex-M chips.</p><a class="card-link" href="#">View →</a></div>
-          </article>
-          <article class="card">
-            <img src="assets/images/prof-project-3.jpg" alt="Replace at assets/images/prof-project-3.jpg">
-            <div class="card-body"><h4>Alert design study</h4><p>A prototype interface testing alert framing in control-room software.</p><a class="card-link" href="#">View →</a></div>
-          </article>
-        </div>
-      </div>
-
-      <!-- 7. Ideas -->
-      <div class="panel" data-panel-id="pr-ideas">
-        <div class="panel-head">
-          <div class="panel-eyebrow">RUNNING LIST</div>
-          <h2 class="panel-title">Ideas</h2>
-          <p class="panel-lede">Concepts at various stages — some exploring, some parked, some next.</p>
-        </div>
-        <div>
-          <div class="idea-row"><span class="idea-tag">NEXT</span><p>A firmware fuzzing harness built for resource-constrained devices.</p></div>
-          <div class="idea-row"><span class="idea-tag">EXPLORING</span><p>On-device anomaly detection for battery health, without cloud round-trips.</p></div>
-          <div class="idea-row"><span class="idea-tag">PARKED</span><p>A visual programming layer for non-engineers writing simple device rules.</p></div>
-          <div class="idea-row"><span class="idea-tag">EXPLORING</span><p>Standardizing a lightweight OTA update format across product lines.</p></div>
-        </div>
-      </div>
-
-      <!-- 8. Innovation -->
-      <div class="panel" data-panel-id="pr-innovation">
-        <div class="panel-head">
-          <div class="panel-eyebrow">NOTABLE CONTRIBUTIONS</div>
-          <h2 class="panel-title">Innovation</h2>
-          <p class="panel-lede">Inventions and novel approaches worth highlighting.</p>
-        </div>
-        <div class="grid grid-2">
-          <article class="card">
-            <img src="assets/images/innovation-1.jpg" alt="Replace at assets/images/innovation-1.jpg">
-            <div class="card-body"><div class="card-meta">PATENT PENDING</div><h4>Adaptive duty-cycling for sensor nodes</h4><p>A method for extending battery life by learning usage patterns per device.</p></div>
-          </article>
-          <article class="card">
-            <img src="assets/images/innovation-2.jpg" alt="Replace at assets/images/innovation-2.jpg">
-            <div class="card-body"><div class="card-meta">PUBLISHED METHOD</div><h4>Trust-weighted alert scoring</h4><p>An approach to ranking automated alerts by historical operator response.</p></div>
-          </article>
-        </div>
-      </div>
-    </div>
-    <button class="back-to-top" type="button" aria-label="Back to top" data-back-to-top>
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-    </button>
-  </div>
-</section>
-
-<!-- ============================================================
-     SCREEN: PERSONAL BIOGRAPHY SUBSITE
-============================================================ -->
-<section class="screen" id="screen-personal">
-  <div class="site" data-theme="light" data-accent="per">
-    <div class="site-overlay" data-close-sidebar></div>
-    <aside class="site-sidebar">
-      <a class="site-back" data-goto="screen-founder-hub">← Founder</a>
-      <div class="site-brand">Nikotrics<small>PERSONAL</small></div>
-      <nav class="site-nav" data-nav-for="personal">
-        <a class="site-nav-item is-active" data-panel="pe-profile"><span class="n">01</span>Profile</a>
-        <a class="site-nav-item" data-panel="pe-trips"><span class="n">02</span>Trips</a>
-        <a class="site-nav-item" data-panel="pe-hobbies"><span class="n">03</span>Hobbies</a>
-        <a class="site-nav-item" data-panel="pe-skills"><span class="n">04</span>Skills</a>
-        <a class="site-nav-item" data-panel="pe-focus"><span class="n">05</span>Currently Focusing On</a>
-        <a class="site-nav-item" data-panel="pe-favorites"><span class="n">06</span>Favorites</a>
-      </nav>
-      <div class="site-theme-toggle">
-        <span>THEME</span>
-        <button type="button" data-theme-toggle aria-label="Toggle dark and light theme">
-          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
-          <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          <span data-theme-label>Light</span>
-        </button>
-      </div>
-    </aside>
-
-    <div class="site-main">
-      <div class="site-topbar">
-        <button class="hamburger" type="button" data-open-sidebar aria-label="Open menu"><span></span><span></span><span></span></button>
-        <div class="site-brand" style="font-size:.95rem">Personal</div>
-        <div style="width:36px"></div>
-      </div>
-
-      <!-- 1. Profile -->
-      <div class="panel is-active" data-panel-id="pe-profile">
-        <div class="hero-split">
-          <img src="assets/images/personal-profile.jpg" alt="Replace at assets/images/personal-profile.jpg">
-          <div>
-            <div class="panel-eyebrow">FOUNDER / PERSONAL</div>
-            <h1 class="panel-title">Hi, I'm Alex.</h1>
-            <p class="panel-lede" style="margin-top:16px;">Outside of Nikotrics, I'm usually somewhere with a camera, a chessboard, or a trail map. I grew up taking things apart to see how they worked, and never really stopped.</p>
-            <div class="tag-row" style="margin-top:20px;">
-              <span class="tag">Early riser</span>
-              <span class="tag">Slow traveler</span>
-              <span class="tag">Bad at chess, plays anyway</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. Trips -->
-      <div class="panel" data-panel-id="pe-trips">
-        <div class="panel-head">
-          <div class="panel-eyebrow">TRAVEL LOG</div>
-          <h2 class="panel-title">Trips</h2>
-          <p class="panel-lede">Places I've been, and what stuck with me.</p>
-        </div>
-        <div class="grid grid-2">
-          <article class="card">
-            <img src="assets/images/trip-1.jpg" alt="Replace at assets/images/trip-1.jpg">
-            <div class="card-body"><div class="card-meta">HUNZA VALLEY, PK</div><h4>Three weeks off-grid</h4><p>Slept under more stars than I'd seen in years, mostly by accident.</p></div>
-          </article>
-          <article class="card">
-            <img src="assets/images/trip-2.jpg" alt="Replace at assets/images/trip-2.jpg">
-            <div class="card-body"><div class="card-meta">KYOTO, JP</div><h4>A week of temples and trains</h4><p>Learned that the best meals are the ones you can't read the menu for.</p></div>
-          </article>
-          <article class="card">
-            <img src="assets/images/trip-3.jpg" alt="Replace at assets/images/trip-3.jpg">
-            <div class="card-body"><div class="card-meta">LISBON, PT</div><h4>Working from a tiny apartment</h4><p>Six weeks, one bicycle, and a lot of very steep hills.</p></div>
-          </article>
-          <article class="card">
-            <img src="assets/images/trip-4.jpg" alt="Replace at assets/images/trip-4.jpg">
-            <div class="card-body"><div class="card-meta">SKARDU, PK</div><h4>Chasing a lake at altitude</h4><p>Turns out the hardest part of the hike is the last hundred meters.</p></div>
-          </article>
-        </div>
-      </div>
-
-      <!-- 3. Hobbies -->
-      <div class="panel" data-panel-id="pe-hobbies">
-        <div class="panel-head">
-          <div class="panel-eyebrow">OUTSIDE OF WORK</div>
-          <h2 class="panel-title">Hobbies</h2>
-          <p class="panel-lede">What fills the hours that aren't spoken for.</p>
-        </div>
-        <div class="grid grid-4">
-          <article class="card"><img src="assets/images/hobby-1.jpg" alt="Replace at assets/images/hobby-1.jpg"><div class="card-body"><h4>Film photography</h4></div></article>
-          <article class="card"><img src="assets/images/hobby-2.jpg" alt="Replace at assets/images/hobby-2.jpg"><div class="card-body"><h4>Chess</h4></div></article>
-          <article class="card"><img src="assets/images/hobby-3.jpg" alt="Replace at assets/images/hobby-3.jpg"><div class="card-body"><h4>Trail running</h4></div></article>
-          <article class="card"><img src="assets/images/hobby-4.jpg" alt="Replace at assets/images/hobby-4.jpg"><div class="card-body"><h4>Home cooking</h4></div></article>
-        </div>
-      </div>
-
-      <!-- 4. Skills -->
-      <div class="panel" data-panel-id="pe-skills">
-        <div class="panel-head">
-          <div class="panel-eyebrow">NOT JUST WORK</div>
-          <h2 class="panel-title">Skills</h2>
-          <p class="panel-lede">A few things I've put real hours into, outside engineering.</p>
-        </div>
-        <div style="max-width:520px;">
-          <div class="skill-row"><div class="top"><span>Film photography</span><span>Advanced</span></div><div class="skill-track"><div class="skill-fill" style="width:82%"></div></div></div>
-          <div class="skill-row"><div class="top"><span>Chess</span><span>Intermediate</span></div><div class="skill-track"><div class="skill-fill" style="width:55%"></div></div></div>
-          <div class="skill-row"><div class="top"><span>Cooking</span><span>Advanced</span></div><div class="skill-track"><div class="skill-fill" style="width:75%"></div></div></div>
-          <div class="skill-row"><div class="top"><span>Guitar</span><span>Beginner</span></div><div class="skill-track"><div class="skill-fill" style="width:30%"></div></div></div>
-          <div class="skill-row"><div class="top"><span>Trail running</span><span>Intermediate</span></div><div class="skill-track"><div class="skill-fill" style="width:60%"></div></div></div>
-        </div>
-      </div>
-
-      <!-- 5. Currently Focusing On -->
-      <div class="panel" data-panel-id="pe-focus">
-        <div class="panel-head">
-          <div class="panel-eyebrow">RIGHT NOW</div>
-          <h2 class="panel-title">Currently Focusing On</h2>
-          <p class="panel-lede">What's top of mind at the moment.</p>
-        </div>
-        <div class="grid grid-3">
-          <article class="card"><div class="card-body"><div class="card-meta">LEARNING</div><h4>Basic Japanese</h4><p>Slowly, with a notebook and a lot of repetition.</p></div></article>
-          <article class="card"><div class="card-body"><div class="card-meta">GOAL</div><h4>First 50km trail race</h4><p>Training through the cooler months to be ready by spring.</p></div></article>
-          <article class="card"><div class="card-body"><div class="card-meta">HABIT</div><h4>No screens after 9pm</h4><p>Three months in, still not perfect, still worth keeping.</p></div></article>
-        </div>
-      </div>
-
-      <!-- 6. Favorites -->
-      <div class="panel" data-panel-id="pe-favorites">
-        <div class="panel-head">
-          <div class="panel-eyebrow">ON REPEAT</div>
-          <h2 class="panel-title">Favorites</h2>
-          <p class="panel-lede">Books and media I keep coming back to.</p>
-        </div>
-        <div class="grid grid-3">
-          <article class="card"><img src="assets/images/favorite-1.jpg" alt="Replace at assets/images/favorite-1.jpg"><div class="card-body"><div class="card-meta">BOOK</div><h4>A Sand County Almanac</h4></div></article>
-          <article class="card"><img src="assets/images/favorite-2.jpg" alt="Replace at assets/images/favorite-2.jpg"><div class="card-body"><div class="card-meta">FILM</div><h4>Stalker</h4></div></article>
-          <article class="card"><img src="assets/images/favorite-3.jpg" alt="Replace at assets/images/favorite-3.jpg"><div class="card-body"><div class="card-meta">ALBUM</div><h4>In a Silent Way</h4></div></article>
-        </div>
-      </div>
-    </div>
-    <button class="back-to-top" type="button" aria-label="Back to top" data-back-to-top>
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-    </button>
-  </div>
-</section>
-
-<script src="app.js"></script>
-</body>
+	</body>
 </html>
