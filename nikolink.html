@@ -126,7 +126,7 @@
                 type="password"
                 id="password"
                 name="password"
-                placeholder="Max 8 chars, A-Z, 0-9, symbol"
+                placeholder="At least 8 chars, A-Z, 0-9, symbol"
                 autocomplete="current-password"
                 required
               />
@@ -141,10 +141,10 @@
             </div>
 
             <!-- Live Password Rules Checklist -->
-            <ul class="pw-rules" id="pw-rules" aria-label="Password requirements">
+            <ul class="pw-rules register-only hidden" id="pw-rules" aria-label="Password requirements">
               <li class="rule" id="rule-len">
                 <span class="box" aria-hidden="true"></span>
-                <span>Maximum 8 characters (8)</span>
+                <span>At least 8 characters</span>
               </li>
               <li class="rule" id="rule-upper">
                 <span class="box" aria-hidden="true"></span>
@@ -243,7 +243,7 @@
     }
 
     function checkPasswordRules(pw) {
-      const lenOk = pw.length >= 8 && pw.length <= 8;
+      const lenOk = pw.length >= 8;
       const upperOk = /[A-Z]/.test(pw);
       const numOk = /[0-9]/.test(pw);
       const symOk = /[^a-zA-Z0-9]/.test(pw);
