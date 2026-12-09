@@ -1,282 +1,354 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
-
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nikolink — Nikotrics</title>
-  <meta name="description" content="Nikolink is the hub for Nikotrics social profiles, updates, and quick links." />
-  <link rel="icon" href="/assets/images/logo.png" />
+  <title>Nikolink — Academic Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
-    rel="stylesheet" />
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
-  <style>
-    body {
-      min-height: 100vh;
-    }
-
-    .page-shell {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 104px 24px 80px;
-    }
-
-    .link-card,
-    .profile-card,
-    .mini-stat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      box-shadow: var(--glow);
-    }
-
-    .profile-card {
-      padding: 30px;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 22px;
-      align-items: center;
-      margin-bottom: 30px;
-    }
-
-    .avatar {
-      width: 96px;
-      height: 96px;
-      border-radius: 28px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.8), rgba(192, 132, 252, 0.8));
-      color: #fff;
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.06em;
-    }
-
-    .profile-card h1 {
-      font-size: clamp(38px, 5vw, 62px);
-      line-height: 0.98;
-      letter-spacing: -0.06em;
-      margin-bottom: 8px;
-    }
-
-    .profile-card p {
-      margin: 0;
-      color: var(--fg-soft);
-      line-height: 1.7;
-    }
-
-    .link-grid {
-      display: grid;
-      gap: 18px;
-      margin-top: 28px;
-    }
-
-    .link-card {
-      padding: 20px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .link-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(124, 58, 237, 0.5);
-    }
-
-    .link-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .link-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      background: rgba(124, 58, 237, 0.12);
-      color: var(--accent);
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .link-card h3 {
-      margin: 0 0 4px;
-      font-size: 24px;
-    }
-
-    .link-card p {
-      margin: 0;
-      color: var(--fg-soft);
-    }
-
-    .pill-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 108px;
-      height: 42px;
-      padding: 0 18px;
-      border-radius: 999px;
-      background: rgba(124, 58, 237, 0.12);
-      border: 1px solid rgba(124, 58, 237, 0.38);
-      color: var(--fg);
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 24px;
-    }
-
-    .mini-stat {
-      padding: 18px;
-      text-align: center;
-    }
-
-    .mini-stat strong {
-      display: block;
-      font-size: 28px;
-      letter-spacing: -0.06em;
-      margin-bottom: 6px;
-    }
-
-    .mini-stat span {
-      color: var(--fg-soft);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-family: 'Geist Mono', monospace;
-    }
-
-    @media (max-width: 680px) {
-      .profile-card {
-        grid-template-columns: 1fr;
-      }
-
-      .stats-row {
-        grid-template-columns: 1fr;
-      }
-
-      .link-card {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
 </head>
-
-<body>
-  <header class="navbar">
-    <a class="logo" href="index.html" id="nav-logo">
-      <img src="/assets/images/logo.png" alt="Nikotrics Logo" width="32" height="32" loading="eager">
-      <span>Nikotrics</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="index.html">Product</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="nikolink.html" class="active">Nikolink</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Toggle light theme">
-        <span class="knob" id="theme-knob">
-          <svg class="icon-moon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-          <svg class="icon-sun" style="display: none;" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-        </span>
-      </button>
-      <a class="btn btn-primary btn-sm" href="contact.html">Book a call</a>
-    </div>
-  </header>
-
-  <main class="page-shell">
-    <section class="profile-card">
-      <div class="avatar">N</div>
-      <div>
-        <div class="eyebrow" style="margin-bottom: 12px;">Nikolink</div>
-        <h1>Niko builds calmer systems.</h1>
-        <p>Product thinker, operator, and builder focused on elegant software for fast-moving teams. This hub brings together the projects, writing, and digital touchpoints that matter most.</p>
-      </div>
-    </section>
-
-    <div class="stats-row">
-      <div class="mini-stat">
-        <strong>7+</strong>
-        <span>Years building</span>
-      </div>
-      <div class="mini-stat">
-        <strong>15+</strong>
-        <span>Product launches</span>
-      </div>
-      <div class="mini-stat">
-        <strong>∞</strong>
-        <span>Ideas in motion</span>
-      </div>
-    </div>
-
-    <section class="link-grid">
-      <a class="link-card" href="https://www.linkedin.com" target="_blank" rel="noreferrer">
-        <div class="link-left">
-          <div class="link-icon">in</div>
-          <div>
-            <h3>LinkedIn</h3>
-            <p>Professional updates, work, and partnerships.</p>
-          </div>
-        </div>
-        <span class="pill-link">Open</span>
+<body class="auth-page">
+  <div class="auth-shell">
+    <!-- Left Brand / Info Panel -->
+    <aside class="brand-panel">
+      <a class="brand-logo" href="index.html">
+        <i>N</i>
+        <span>NIKOLINK</span>
       </a>
 
-      <a class="link-card" href="https://github.com" target="_blank" rel="noreferrer">
-        <div class="link-left">
-          <div class="link-icon">⌘</div>
-          <div>
-            <h3>GitHub</h3>
-            <p>Code, experiments, and product prototypes.</p>
-          </div>
-        </div>
-        <span class="pill-link">View</span>
-      </a>
+      <div class="brand-copy">
+        <span class="badge">Academic Access Only</span>
+        <h1>Where Engineering Minds Connect.</h1>
+        <p>
+          Sign in or register using your verified university email address to access
+          student labs, project repositories, and campus initiatives.
+        </p>
+      </div>
 
-      <a class="link-card" href="mailto:hello@nikotrics.com">
-        <div class="link-left">
-          <div class="link-icon">✉</div>
-          <div>
-            <h3>Email</h3>
-            <p>For collaborations, conversations, and startup ideas.</p>
-          </div>
-        </div>
-        <span class="pill-link">Write</span>
-      </a>
+      <ul class="domain-examples" aria-label="Accepted academic domains">
+        <li><code>.edu</code></li>
+        <li><code>.edu.pk</code></li>
+        <li><code>.ac.uk</code></li>
+        <li><code>.edu.au</code></li>
+      </ul>
+    </aside>
 
-      <a class="link-card" href="index.html">
-        <div class="link-left">
-          <div class="link-icon">N</div>
-          <div>
-            <h3>Nikotrics</h3>
-            <p>Explore the product, pricing, and company story.</p>
-          </div>
+    <!-- Right Interactive Auth Card -->
+    <main class="auth-panel">
+      <div class="auth-card">
+        <!-- Mode Switcher Tabs -->
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button
+            type="button"
+            class="tab-btn active"
+            id="tab-login"
+            role="tab"
+            aria-selected="true"
+            data-mode="login"
+          >
+            Login
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            id="tab-register"
+            role="tab"
+            aria-selected="false"
+            data-mode="register"
+          >
+            Register
+          </button>
+          <span class="tab-indicator" aria-hidden="true"></span>
         </div>
-        <span class="pill-link">Visit</span>
-      </a>
-    </section>
-  </main>
 
-  <script src="app.js"></script>
+        <header class="card-head">
+          <h2 id="form-title">Welcome back</h2>
+          <p id="form-subtitle">Enter your university email and password to continue.</p>
+        </header>
+
+        <form id="auth-form" novalidate>
+          <!-- Register-only Full Name -->
+          <div class="field register-only hidden" id="name-group">
+            <label for="fullname">Full Name</label>
+            <input
+              type="text"
+              id="fullname"
+              name="fullname"
+              placeholder="e.g. Ali Raza"
+              autocomplete="name"
+            />
+            <small class="hint" id="name-hint"></small>
+          </div>
+
+          <!-- Educational Email -->
+          <div class="field">
+            <label for="email">Educational Email</label>
+            <div class="input-wrap">
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@university.edu.pk"
+                autocomplete="email"
+                required
+              />
+              <span class="status-pill" id="email-badge">EDU</span>
+            </div>
+            <small class="hint" id="email-hint">
+              Only academic addresses (.edu, .edu.pk, .ac.uk, etc.) are accepted.
+            </small>
+          </div>
+
+          <!-- Register-only Department / Batch -->
+          <div class="field register-only hidden" id="dept-group">
+            <label for="department">Department / Program</label>
+            <input
+              type="text"
+              id="department"
+              name="department"
+              placeholder="e.g. Electrical Engineering"
+            />
+          </div>
+
+          <!-- Password -->
+          <div class="field">
+            <div class="label-row">
+              <label for="password">Password</label>
+              <a href="#" class="forgot-link" id="forgot-link">Forgot password?</a>
+            </div>
+            <div class="input-wrap">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Minimum 8 characters"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-pw"
+                id="toggle-pw"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </div>
+            <small class="hint" id="pw-hint"></small>
+          </div>
+
+          <!-- Register-only Confirm Password -->
+          <div class="field register-only hidden" id="confirm-group">
+            <label for="confirm-password">Confirm Password</label>
+            <input
+              type="password"
+              id="confirm-password"
+              name="confirm-password"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+            />
+            <small class="hint" id="confirm-hint"></small>
+          </div>
+
+          <button type="submit" class="btn submit-btn" id="submit-btn">
+            Login to Nikolink
+          </button>
+        </form>
+
+        <!-- Feedback Banner -->
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+        <p class="switch-prompt">
+          <span id="switch-text">Don't have an academic account?</span>
+          <button type="button" class="link-btn" id="switch-btn">Register now</button>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const form = document.getElementById("auth-form");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabIndicator = document.querySelector(".tab-indicator");
+    const registerFields = document.querySelectorAll(".register-only");
+
+    const titleEl = document.getElementById("form-title");
+    const subtitleEl = document.getElementById("form-subtitle");
+    const submitBtn = document.getElementById("submit-btn");
+    const switchText = document.getElementById("switch-text");
+    const switchBtn = document.getElementById("switch-btn");
+    const forgotLink = document.getElementById("forgot-link");
+
+    const emailInput = document.getElementById("email");
+    const emailHint = document.getElementById("email-hint");
+    const emailBadge = document.getElementById("email-badge");
+
+    const nameInput = document.getElementById("fullname");
+    const nameHint = document.getElementById("name-hint");
+
+    const pwInput = document.getElementById("password");
+    const pwHint = document.getElementById("pw-hint");
+    const togglePwBtn = document.getElementById("toggle-pw");
+
+    const confirmInput = document.getElementById("confirm-password");
+    const confirmHint = document.getElementById("confirm-hint");
+    const feedback = document.getElementById("feedback");
+
+    let currentMode = "login";
+
+    // Matches standard academic domains: .edu, .edu.pk, .ac.uk, .ac.in, .edu.au, etc.
+    const EDU_EMAIL_REGEX =
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(edu(\.[a-z]{2})?|ac\.[a-z]{2}|uni-[a-z0-9.-]+\.[a-z]{2,})$/i;
+
+    function isValidEduEmail(value) {
+      return EDU_EMAIL_REGEX.test(value.trim());
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      const isRegister = mode === "register";
+
+      tabButtons.forEach((btn) => {
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active);
+      });
+
+      tabIndicator.style.transform = isRegister ? "translateX(100%)" : "translateX(0%)";
+
+      registerFields.forEach((el) => el.classList.toggle("hidden", !isRegister));
+      forgotLink.classList.toggle("hidden", isRegister);
+
+      titleEl.textContent = isRegister ? "Create academic account" : "Welcome back";
+      subtitleEl.textContent = isRegister
+        ? "Register with your official university email to get started."
+        : "Enter your university email and password to continue.";
+      submitBtn.textContent = isRegister ? "Create Account" : "Login to Nikolink";
+      switchText.textContent = isRegister
+        ? "Already registered with a student email?"
+        : "Don't have an academic account?";
+      switchBtn.textContent = isRegister ? "Login here" : "Register now";
+
+      pwInput.setAttribute("autocomplete", isRegister ? "new-password" : "current-password");
+      clearFeedback();
+    }
+
+    function clearFeedback() {
+      feedback.className = "feedback";
+      feedback.textContent = "";
+    }
+
+    function validateEmailField() {
+      const val = emailInput.value.trim();
+      const field = emailInput.closest(".field");
+
+      if (!val) {
+        field.classList.remove("valid", "invalid");
+        emailBadge.classList.remove("ok");
+        emailHint.textContent =
+          "Only academic addresses (.edu, .edu.pk, .ac.uk, etc.) are accepted.";
+        return false;
+      }
+
+      if (isValidEduEmail(val)) {
+        field.classList.add("valid");
+        field.classList.remove("invalid");
+        emailBadge.classList.add("ok");
+        emailHint.textContent = "Verified educational domain.";
+        return true;
+      } else {
+        field.classList.add("invalid");
+        field.classList.remove("valid");
+        emailBadge.classList.remove("ok");
+        emailHint.textContent =
+          "Personal emails (Gmail, Yahoo, Outlook) are blocked. Use an official .edu or .ac email.";
+        return false;
+      }
+    }
+
+    // Live email validation
+    emailInput.addEventListener("input", validateEmailField);
+
+    // Tab & prompt switching
+    tabButtons.forEach((btn) =>
+      btn.addEventListener("click", () => setMode(btn.dataset.mode))
+    );
+    switchBtn.addEventListener("click", () =>
+      setMode(currentMode === "login" ? "register" : "login")
+    );
+
+    // Support URL parameter ?mode=register (or clicking "Register" from navbar)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("mode") === "register") {
+      setMode("register");
+    }
+
+    // Show/Hide password
+    togglePwBtn.addEventListener("click", () => {
+      const hidden = pwInput.type === "password";
+      pwInput.type = hidden ? "text" : "password";
+      togglePwBtn.textContent = hidden ? "Hide" : "Show";
+      togglePwBtn.setAttribute("aria-label", hidden ? "Hide password" : "Show password");
+    });
+
+    // Form submission
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearFeedback();
+
+      let ok = true;
+
+      if (!validateEmailField()) {
+        ok = false;
+      }
+
+      if (currentMode === "register") {
+        const nameField = nameInput.closest(".field");
+        if (nameInput.value.trim().length < 2) {
+          nameField.classList.add("invalid");
+          nameHint.textContent = "Please enter your full name.";
+          ok = false;
+        } else {
+          nameField.classList.remove("invalid");
+          nameHint.textContent = "";
+        }
+      }
+
+      const pwField = pwInput.closest(".field");
+      if (pwInput.value.length < 8) {
+        pwField.classList.add("invalid");
+        pwHint.textContent = "Password must be at least 8 characters long.";
+        ok = false;
+      } else {
+        pwField.classList.remove("invalid");
+        pwHint.textContent = "";
+      }
+
+      if (currentMode === "register") {
+        const confirmField = confirmInput.closest(".field");
+        if (confirmInput.value !== pwInput.value || !confirmInput.value) {
+          confirmField.classList.add("invalid");
+          confirmHint.textContent = "Passwords do not match.";
+          ok = false;
+        } else {
+          confirmField.classList.remove("invalid");
+          confirmHint.textContent = "";
+        }
+      }
+
+      if (!ok) return;
+
+      feedback.classList.add("show", "success");
+      feedback.textContent =
+        currentMode === "register"
+          ? `Verification link sent to ${emailInput.value.trim()}. Check your university inbox to activate your account.`
+          : `Authenticated as ${emailInput.value.trim()}. Redirecting to Nikolink dashboard...`;
+    });
+  </script>
 </body>
-
 </html>
