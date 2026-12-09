@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Nikotrics</title>
+  <meta name="description" content="Learn more about Nikotrics and the people building calmer software operations." />
+  <link rel="icon" href="/assets/images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      min-height: 100vh;
+    }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 104px 24px 80px;
+    }
+
+    .page-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 42px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Geist Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fg-soft);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(124, 58, 237, 0.9);
+    }
+
+    .page-hero h1 {
+      font-size: clamp(46px, 6vw, 78px);
+      line-height: 0.96;
+      letter-spacing: -0.06em;
+      margin-bottom: 18px;
+    }
+
+    .page-hero p {
+      color: var(--fg-soft);
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 640px;
+      margin: 0;
+    }
+
+    .hero-panel,
+    .story-card,
+    .value-card,
+    .detail-card,
+    .timeline-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--glow);
+    }
+
+    .hero-panel {
+      padding: 28px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(124, 58, 237, 0.2), rgba(9, 8, 28, 0.18));
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .metric {
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: clamp(22px, 2vw, 30px);
+      margin-bottom: 6px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      letter-spacing: -0.05em;
+    }
+
+    .metric span {
+      font-size: 12px;
+      color: var(--fg-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .story-grid,
+    .values-grid,
+    .timeline {
+      display: grid;
+      gap: 22px;
+    }
+
+    .story-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-bottom: 42px;
+    }
+
+    .story-card,
+    .value-card,
+    .detail-card,
+    .timeline-item {
+      padding: 24px;
+    }
+
+    .story-card .kicker,
+    .value-card .kicker {
+      display: inline-block;
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--fg-soft);
+      margin-bottom: 14px;
+    }
+
+    .story-card h3,
+    .value-card h3,
+    .detail-card h3 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .story-card p,
+    .value-card p,
+    .detail-card p,
+    .timeline-item p {
+      margin: 0;
+      color: var(--fg-soft);
+      line-height: 1.7;
+    }
+
+    .section-header {
+      margin: 28px 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      letter-spacing: -0.06em;
+    }
+
+    .section-header p {
+      color: var(--fg-soft);
+      max-width: 520px;
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .values-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-bottom: 30px;
+    }
+
+    .value-card {
+      min-height: 220px;
+    }
+
+    .value-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+      display: grid;
+      gap: 10px;
+      color: var(--fg-soft);
+    }
+
+    .value-card li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .value-card li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c4b5fd, var(--accent));
+      flex-shrink: 0;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .detail-card {
+      min-height: 220px;
+    }
+
+    .timeline {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 24px;
+    }
+
+    .timeline-item {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .timeline-item span {
+      display: inline-block;
+      font-family: 'Geist Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .page-hero,
+      .story-grid,
+      .values-grid,
+      .detail-grid,
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html" id="nav-logo">
+      <img src="/assets/images/logo.png" alt="Nikotrics Logo" width="32" height="32" loading="eager">
+      <span>Nikotrics</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Product</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="nikolink.html">Nikolink</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Toggle light theme">
+        <span class="knob" id="theme-knob">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg class="icon-sun" style="display: none;" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </span>
+      </button>
+      <a class="btn btn-primary btn-sm" href="contact.html">Talk to us</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-hero">
+      <div>
+        <div class="eyebrow">About Nikotrics</div>
+        <h1>We build software that feels calm, clear, and alive.</h1>
+        <p>Nikotrics helps teams turn messy operations into a single source of momentum. We design systems that are easy to trust, fast to learn, and powerful enough to scale with the business.</p>
+      </div>
+
+      <div class="hero-panel">
+        <div>
+          <div class="eyebrow">Operating model</div>
+          <h2>From chaos to clarity.</h2>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>4.9/5</strong>
+            <span>Customer sentiment</span>
+          </div>
+          <div class="metric">
+            <strong>130+</strong>
+            <span>Workflows launched</span>
+          </div>
+          <div class="metric">
+            <strong>42h</strong>
+            <span>Saved weekly</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-grid">
+      <article class="story-card">
+        <div class="kicker">Mission</div>
+        <h3>Make operations less noisy.</h3>
+        <p>We believe the best software disappears into the work. It gives teams signal instead of noise, choices instead of friction, and confidence instead of delay.</p>
+      </article>
+      <article class="story-card">
+        <div class="kicker">Approach</div>
+        <h3>Design around real work.</h3>
+        <p>Every feature starts with a practical problem. We map the decision, simplify the flow, and automate what should happen without anyone chasing it manually.</p>
+      </article>
+      <article class="story-card">
+        <div class="kicker">Outcome</div>
+        <h3>Teams move like a bigger company.</h3>
+        <p>By combining analytics, workflow automation, and operational visibility, we help lean teams act with the speed and consistency of a mature org.</p>
+      </article>
+    </section>
+
+    <div class="section-header">
+      <h2>What we value</h2>
+      <p>Our principles keep product decisions grounded in trust, momentum, and a deep sense of craft.</p>
+    </div>
+
+    <section class="values-grid">
+      <article class="value-card">
+        <div class="kicker">01 — Simplicity</div>
+        <h3>Simple by default.</h3>
+        <ul>
+          <li>Clear interfaces that reduce switch costs</li>
+          <li>Readable workflows without buried controls</li>
+          <li>Automation that feels intuitive, not magical</li>
+        </ul>
+      </article>
+      <article class="value-card">
+        <div class="kicker">02 — Ownership</div>
+        <h3>Every decision is accountable.</h3>
+        <ul>
+          <li>Dashboards teams can trust at a glance</li>
+          <li>Processes built for human accountability</li>
+          <li>Feedback loops that improve the system fast</li>
+        </ul>
+      </article>
+      <article class="value-card">
+        <div class="kicker">03 — Momentum</div>
+        <h3>Ship useful things quickly.</h3>
+        <ul>
+          <li>Small wins that create visible progress</li>
+          <li>Automation that removes repetitive blockers</li>
+          <li>Roadmaps tuned to emerging demand</li>
+        </ul>
+      </article>
+      <article class="value-card">
+        <div class="kicker">04 — Care</div>
+        <h3>Built for people.</h3>
+        <ul>
+          <li>Accessible and readable product design</li>
+          <li>Support that feels human and proactive</li>
+          <li>Experiences shaped around real operator needs</li>
+        </ul>
+      </article>
+    </section>
+
+    <div class="section-header">
+      <h2>How we work</h2>
+      <p>We combine strategy, product thinking, and technical implementation in one streamlined loop.</p>
+    </div>
+
+    <section class="detail-grid">
+      <article class="detail-card">
+        <div class="kicker">Operating style</div>
+        <h3>Strategy that connects to execution.</h3>
+        <p>We look at the full operating system: metrics, rituals, ownership, automation, and customer expectations. Then we make the system easier to run without making it rigid.</p>
+      </article>
+      <article class="detail-card">
+        <div class="kicker">Built for teams</div>
+        <h3>Made for startups, growth teams, and lean operators.</h3>
+        <p>Whether you are scaling a fast-moving product or cleaning up operational sprawl, we help build the infrastructure that makes work feel manageable.</p>
+      </article>
+    </section>
+
+    <section class="timeline">
+      <article class="timeline-item">
+        <span>01 — Discover</span>
+        <p>We map the workflow, the blockers, and the decisions that slow teams down.</p>
+      </article>
+      <article class="timeline-item">
+        <span>02 — Design</span>
+        <p>We identify the leverage points, sharpen the experience, and make the system understandable.</p>
+      </article>
+      <article class="timeline-item">
+        <span>03 — Scale</span>
+        <p>We automate what matters, monitor what moves, and help teams keep momentum with less overhead.</p>
+      </article>
+    </section>
+
+    <div class="section-header" style="margin-top: 42px;">
+      <h2>Founder profile</h2>
+      <p>People, interests, and the work behind the product.</p>
+    </div>
+
+    <div class="panels" style="margin-top: 14px;">
+      <section id="profile" class="panel reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg></span>
+        <h3>Profile</h3>
+        <p>Niko Varga: 12 years building developer infrastructure, previously platform lead at two scale-ups.</p>
+      </section>
+
+      <section id="researches" class="panel reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 2v4.5L4.21 16.5A3 3 0 0 0 6.77 21h10.46a3 3 0 0 0 2.56-4.5L14 6.5V2"></path>
+            <path d="M8.5 2h7M6.5 16h11"></path>
+          </svg></span>
+        <h3>Researches</h3>
+        <p>Papers on adaptive rate limiting and probabilistic scheduling, cited in 3 open-source runtimes.</p>
+      </section>
+
+      <section id="ideas" class="panel reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+            <path d="M9 18h6M10 22h4"></path>
+          </svg></span>
+        <h3>Innovation / Ideas</h3>
+        <p>A living notebook of half-formed product bets, from self-healing pipelines to quiet dashboards.</p>
+      </section>
+
+      <section id="working" class="panel reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 12-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9"></path>
+            <path d="M17.64 15 22 10.64M20.91 3.26l-6.5 6.5M18.09 1.17l-6.5 6.5M14 2l8 8"></path>
+          </svg></span>
+        <h3>Working</h3>
+        <p>Hands-on in the codebase every Friday. Reviews, pairing and the occasional production fix.</p>
+      </section>
+    </div>
+
+    <div class="section-header" style="margin-top: 42px;">
+      <h2>Personal side</h2>
+      <p>What keeps the pace grounded and the creative energy alive.</p>
+    </div>
+
+    <div class="panels" style="margin-top: 14px;">
+      <section id="trips" class="panel reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path>
+          </svg></span>
+        <h3>Trips</h3>
+        <p>Lisbon, Kyoto, the Faroe Islands. Notes and film photos from 31 countries and counting.</p>
+      </section>
+
+      <section id="hobbies" class="panel reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+          </svg></span>
+        <h3>Hobbies / Skills</h3>
+        <p>Analog synths, bouldering and slow-roast coffee. Occasionally all three before 8am.</p>
+      </section>
+
+      <section id="focus" class="panel reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <circle cx="12" cy="12" r="6"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+          </svg></span>
+        <h3>Currently Focusing On</h3>
+        <p>Making Relay 3.0 feel instant, and learning to say no to roughly 80% of good ideas.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

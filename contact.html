@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Nikotrics</title>
+  <meta name="description" content="Get in touch with Nikotrics for product conversations, demos, and support." />
+  <link rel="icon" href="/assets/images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      min-height: 100vh;
+    }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 104px 24px 80px;
+    }
+
+    .contact-hero {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Geist Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fg-soft);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(124, 58, 237, 0.9);
+    }
+
+    .contact-hero h1 {
+      font-size: clamp(42px, 5vw, 72px);
+      line-height: 0.96;
+      letter-spacing: -0.06em;
+      margin-bottom: 18px;
+    }
+
+    .contact-hero p {
+      color: var(--fg-soft);
+      line-height: 1.8;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .info-panel,
+    .form-panel,
+    .channel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--glow);
+    }
+
+    .info-panel,
+    .form-panel {
+      padding: 28px;
+    }
+
+    .info-grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .info-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(124, 58, 237, 0.12);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .info-row strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .info-row span,
+    .info-row a {
+      color: var(--fg-soft);
+      line-height: 1.6;
+    }
+
+    .form-panel form {
+      display: grid;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-soft);
+      font-family: 'Geist Mono', monospace;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--fg);
+      font: inherit;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: rgba(124, 58, 237, 0.75);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .channels {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .channel-card {
+      padding: 22px;
+      min-height: 170px;
+    }
+
+    .channel-card h3 {
+      margin: 16px 0 10px;
+      font-size: 24px;
+    }
+
+    .channel-card p,
+    .channel-card a {
+      color: var(--fg-soft);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .channel-card a:hover {
+      color: var(--fg);
+    }
+
+    @media (max-width: 860px) {
+      .contact-hero,
+      .field-grid,
+      .channels {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html" id="nav-logo">
+      <img src="/assets/images/logo.png" alt="Nikotrics Logo" width="32" height="32" loading="eager">
+      <span>Nikotrics</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Product</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="nikolink.html">Nikolink</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Toggle light theme">
+        <span class="knob" id="theme-knob">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg class="icon-sun" style="display: none;" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </span>
+      </button>
+      <a class="btn btn-primary btn-sm" href="mailto:info@nikotrics.com">Email us</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="contact-hero">
+      <div>
+        <div class="eyebrow">Say hello</div>
+        <h1>Let’s design calmer operations for your team.</h1>
+        <p>Whether you are looking for a product demo, partnership, or support, we would love to learn what your team is trying to improve.</p>
+      </div>
+
+      <aside class="info-panel">
+        <div class="eyebrow">Contact info</div>
+        <div class="info-grid">
+          <div class="info-row">
+            <div class="icon-badge">✦</div>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:hello@nikotrics.com">hello@nikotrics.com</a>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="icon-badge">↗</div>
+            <div>
+              <strong>Location</strong>
+              <span>Remote-first, serving teams worldwide</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="icon-badge">☏</div>
+            <div>
+              <strong>Response time</strong>
+              <span>Usually within one business day</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="contact-hero">
+      <div class="form-panel">
+        <div class="eyebrow">Start a conversation</div>
+        <h2>Tell us about your workflow.</h2>
+        <form>
+          <div class="field-grid">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@company.com" />
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" placeholder="Company name" />
+            </div>
+            <div class="field">
+              <label for="role">Role</label>
+              <select id="role" name="role">
+                <option>Founder</option>
+                <option>Operator</option>
+                <option>Product lead</option>
+                <option>Engineering lead</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">What are you trying to improve?</label>
+            <textarea id="message" name="message" placeholder="Tell us about the workflow, bottlenecks, or goals you're working on."></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Send message</button>
+        </form>
+      </div>
+
+      <div>
+        <div class="channels">
+          <article class="channel-card">
+            <div class="icon-badge">✉</div>
+            <h3>Sales</h3>
+            <p>For demos, pricing, and onboarding conversations.</p>
+            <a href="mailto:sales@nikotrics.com">sales@nikotrics.com</a>
+          </article>
+          <article class="channel-card">
+            <div class="icon-badge">⚙</div>
+            <h3>Support</h3>
+            <p>For account help, setup guidance, and product feedback.</p>
+            <a href="mailto:support@nikotrics.com">support@nikotrics.com</a>
+          </article>
+          <article class="channel-card">
+            <div class="icon-badge">◎</div>
+            <h3>Partnerships</h3>
+            <p>For strategic collaborations and ecosystem opportunities.</p>
+            <a href="mailto:partners@nikotrics.com">partners@nikotrics.com</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

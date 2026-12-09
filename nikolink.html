@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nikolink — Nikotrics</title>
+  <meta name="description" content="Nikolink is the hub for Nikotrics social profiles, updates, and quick links." />
+  <link rel="icon" href="/assets/images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      min-height: 100vh;
+    }
+
+    .page-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 104px 24px 80px;
+    }
+
+    .link-card,
+    .profile-card,
+    .mini-stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--glow);
+    }
+
+    .profile-card {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.8), rgba(192, 132, 252, 0.8));
+      color: #fff;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+    }
+
+    .profile-card h1 {
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+      margin-bottom: 8px;
+    }
+
+    .profile-card p {
+      margin: 0;
+      color: var(--fg-soft);
+      line-height: 1.7;
+    }
+
+    .link-grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .link-card {
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(124, 58, 237, 0.5);
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .link-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(124, 58, 237, 0.12);
+      color: var(--accent);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .link-card h3 {
+      margin: 0 0 4px;
+      font-size: 24px;
+    }
+
+    .link-card p {
+      margin: 0;
+      color: var(--fg-soft);
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 108px;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid rgba(124, 58, 237, 0.38);
+      color: var(--fg);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .mini-stat {
+      padding: 18px;
+      text-align: center;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 28px;
+      letter-spacing: -0.06em;
+      margin-bottom: 6px;
+    }
+
+    .mini-stat span {
+      color: var(--fg-soft);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-family: 'Geist Mono', monospace;
+    }
+
+    @media (max-width: 680px) {
+      .profile-card {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+
+      .link-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html" id="nav-logo">
+      <img src="/assets/images/logo.png" alt="Nikotrics Logo" width="32" height="32" loading="eager">
+      <span>Nikotrics</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Product</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="nikolink.html" class="active">Nikolink</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Toggle light theme">
+        <span class="knob" id="theme-knob">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg class="icon-sun" style="display: none;" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </span>
+      </button>
+      <a class="btn btn-primary btn-sm" href="contact.html">Book a call</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="profile-card">
+      <div class="avatar">N</div>
+      <div>
+        <div class="eyebrow" style="margin-bottom: 12px;">Nikolink</div>
+        <h1>Niko builds calmer systems.</h1>
+        <p>Product thinker, operator, and builder focused on elegant software for fast-moving teams. This hub brings together the projects, writing, and digital touchpoints that matter most.</p>
+      </div>
+    </section>
+
+    <div class="stats-row">
+      <div class="mini-stat">
+        <strong>7+</strong>
+        <span>Years building</span>
+      </div>
+      <div class="mini-stat">
+        <strong>15+</strong>
+        <span>Product launches</span>
+      </div>
+      <div class="mini-stat">
+        <strong>∞</strong>
+        <span>Ideas in motion</span>
+      </div>
+    </div>
+
+    <section class="link-grid">
+      <a class="link-card" href="https://www.linkedin.com" target="_blank" rel="noreferrer">
+        <div class="link-left">
+          <div class="link-icon">in</div>
+          <div>
+            <h3>LinkedIn</h3>
+            <p>Professional updates, work, and partnerships.</p>
+          </div>
+        </div>
+        <span class="pill-link">Open</span>
+      </a>
+
+      <a class="link-card" href="https://github.com" target="_blank" rel="noreferrer">
+        <div class="link-left">
+          <div class="link-icon">⌘</div>
+          <div>
+            <h3>GitHub</h3>
+            <p>Code, experiments, and product prototypes.</p>
+          </div>
+        </div>
+        <span class="pill-link">View</span>
+      </a>
+
+      <a class="link-card" href="mailto:hello@nikotrics.com">
+        <div class="link-left">
+          <div class="link-icon">✉</div>
+          <div>
+            <h3>Email</h3>
+            <p>For collaborations, conversations, and startup ideas.</p>
+          </div>
+        </div>
+        <span class="pill-link">Write</span>
+      </a>
+
+      <a class="link-card" href="index.html">
+        <div class="link-left">
+          <div class="link-icon">N</div>
+          <div>
+            <h3>Nikotrics</h3>
+            <p>Explore the product, pricing, and company story.</p>
+          </div>
+        </div>
+        <span class="pill-link">Visit</span>
+      </a>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,990 +1,302 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
-
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<<<<<<< HEAD
-  <title>Nikotrics</title>
-=======
-  <title>Nikotrics — Ship products that run themselves</title>
->>>>>>> cdfb3219b1419d9091ad2c22521d9be5919916ba
-  <meta name="description"
-    content="Nikotrics unifies analytics, workflows and infrastructure into one calm platform, so small teams move like large ones." />
-  <link rel="icon" href="/assets/images/logo.png" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Motors – Move Your World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#eb0a1e;--red2:#b80015;--ink:#14161a;--steel:#5d636c;--sand:#eeece8;--line:#dcdad5;--w:#fff;
+--head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:"Barlow","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 1rem/1.6 var(--body);color:var(--ink);background:var(--w)}
+a{color:inherit;text-decoration:none}ul{list-style:none}svg{display:block}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.05;letter-spacing:.01em}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{width:min(1240px,92%);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--red);color:#fff;border:0;font:700 1rem var(--head);letter-spacing:.06em;text-transform:uppercase;padding:.85rem 1.7rem;cursor:pointer;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:background .2s,padding .2s}
+.btn:hover{background:var(--red2);padding-right:2.1rem}
+.btn.line{background:none;box-shadow:inset 0 0 0 2px currentColor;clip-path:none}
+.btn.line:hover{background:#fff;color:var(--ink)}
 
-  <!-- Preconnect to Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
-    rel="stylesheet" />
+/* header */
+.top{background:var(--ink);color:#b9bcc2;font-size:.82rem}
+.top .wrap{display:flex;justify-content:space-between;padding:.4rem 0;gap:1rem;flex-wrap:wrap}
+.top a:hover{color:#fff}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.s{box-shadow:0 6px 24px rgba(0,0,0,.1)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:.6rem;font:800 1.6rem var(--head);letter-spacing:.04em}
+.logo i{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;font-size:1.2rem}
+nav>ul{display:flex;gap:1.7rem}
+nav a{font:600 .95rem var(--body);padding:.5rem 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{border-color:var(--red)}
+.dd{position:relative}
+.sub{position:absolute;top:100%;left:-1rem;min-width:230px;background:#fff;border-top:3px solid var(--red);box-shadow:0 18px 40px rgba(0,0,0,.14);padding:.5rem 0;display:none}
+.dd:hover .sub,.dd:focus-within .sub{display:block}
+.sub a{display:block;padding:.5rem 1.2rem;border:0}.sub a:hover{background:var(--sand);color:var(--red)}
+.burger{display:none;background:none;border:0;font-size:1.7rem;cursor:pointer}
 
-  <link rel="stylesheet" href="style.css" />
+/* hero */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden}
+.slide{display:none;min-height:clamp(460px,62vw,640px);align-items:center;position:relative;background:var(--bg)}
+.slide.on{display:flex;animation:in .8s ease both}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.slide::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 60%,rgba(255,255,255,.14),transparent 55%)}
+.slide .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:2rem}
+.slide h1{font-size:clamp(3rem,8vw,6.6rem);font-weight:800;text-transform:uppercase;margin-bottom:1rem}
+.slide p{max-width:40ch;color:#e3e4e7;font-size:1.1rem;margin-bottom:1.8rem}
+.slide svg{width:100%;color:rgba(255,255,255,.9);filter:drop-shadow(0 30px 30px rgba(0,0,0,.4))}
+.road{position:absolute;left:0;right:0;bottom:56px;height:3px;z-index:1;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 40px,transparent 40px 90px);animation:road 1.2s linear infinite}
+@keyframes road{to{background-position:-90px 0}}
+.ctrl{position:absolute;z-index:3;bottom:14px;left:0;right:0}
+.ctrl .wrap{display:flex;align-items:center;gap:.6rem}
+.dot{width:46px;height:4px;border:0;background:rgba(255,255,255,.35);cursor:pointer;position:relative;overflow:hidden}
+.dot.on::after{content:"";position:absolute;inset:0;background:var(--red);animation:fill 6s linear}
+@keyframes fill{from{transform:translateX(-100%)}to{transform:none}}
+.arr{margin-left:auto;display:flex;gap:.4rem}
+.arr button{width:40px;height:40px;background:rgba(255,255,255,.12);color:#fff;border:0;font-size:1.2rem;cursor:pointer}
+.arr button:hover{background:var(--red)}
+
+/* sections */
+section{padding:5rem 0}
+.h{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.h h2{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;text-transform:uppercase}
+.h p{color:var(--steel);max-width:36ch}
+
+/* finder */
+.finder{background:var(--ink);color:#fff;padding:0;margin-top:-1px}
+.finder form{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:1px;background:#2a2d33}
+.finder label{display:block;background:var(--ink);padding:1rem 1.2rem;font-size:.75rem;color:#9ca0a8}
+.finder select{display:block;width:100%;margin-top:.2rem;background:none;border:0;color:#fff;font:600 1rem var(--body)}
+.finder select option{color:#000}
+.finder .btn{clip-path:none;justify-content:center;padding:0 2.2rem}
+
+/* showroom */
+.tabs{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.tabs button{background:var(--sand);border:0;padding:.7rem 1.4rem;font:700 1.05rem var(--head);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;color:var(--steel)}
+.tabs button.on{background:var(--ink);color:#fff}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.2rem}
+.car{background:var(--sand);position:relative;display:flex;flex-direction:column;transition:transform .25s}
+.car:hover{transform:translateY(-4px)}
+.car::before{content:"";position:absolute;left:0;top:0;width:4px;height:0;background:var(--red);transition:height .3s}
+.car:hover::before{height:100%}
+.car svg{width:84%;margin:1.6rem auto .4rem;color:#9b9a96}
+.car:hover svg{color:var(--red)}
+.car .t{padding:1rem 1.4rem 1.4rem;margin-top:auto}
+.car h3{font-size:1.7rem;font-weight:700}
+.car p{color:var(--steel);font-size:.92rem;margin-bottom:.9rem}
+.car .r{display:flex;gap:1.2rem;font-weight:600;font-size:.9rem}
+.car .r a:hover{color:var(--red)}.car .r button{background:none;border:0;font:inherit;color:var(--red);cursor:pointer}
+
+/* numbers */
+.facts{background:var(--red);color:#fff;padding:3rem 0}
+.facts ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem}
+.facts b{display:block;font:800 clamp(2.6rem,5vw,4rem) var(--head)}
+.facts span{font-size:.95rem;opacity:.9}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.svc a{position:relative;min-height:340px;padding:1.6rem;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c);overflow:hidden;isolation:isolate}
+.svc a::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8),transparent 65%);z-index:-1}
+.svc a::after{content:"";position:absolute;width:260px;height:260px;border:34px solid rgba(255,255,255,.07);border-radius:50%;right:-80px;top:-70px;z-index:-1;transition:transform .5s}
+.svc a:hover::after{transform:scale(1.4)}
+.svc h3{font-size:2rem;font-weight:700;text-transform:uppercase}
+.svc span{font-weight:600;font-size:.95rem}
+
+.quick{background:var(--sand);padding:0}
+.quick ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.quick a{display:block;padding:1.6rem 1.2rem;font:700 1.15rem var(--head);letter-spacing:.04em;text-transform:uppercase;border-right:1px solid var(--line)}
+.quick a:hover{background:#fff;color:var(--red)}
+.quick em{font:600 .65rem var(--body);background:var(--red);color:#fff;padding:.1rem .5rem;border-radius:9px;margin-left:.4rem;vertical-align:middle;font-style:normal}
+
+/* news */
+.news .cards{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.4rem}
+.post{border-top:3px solid var(--ink);padding-top:1rem}
+.post:first-child{grid-row:span 2}
+.post:first-child h3{font-size:2.3rem}
+.post time{font-size:.8rem;color:var(--steel)}
+.post h3{font-size:1.5rem;margin:.3rem 0 .6rem;font-weight:700}
+.post p{color:var(--steel);margin-bottom:.8rem}
+.post a{color:var(--red);font-weight:600}.post a:hover{text-decoration:underline}
+
+/* footer */
+footer{background:var(--ink);color:#b9bcc2;padding:4rem 0 1.4rem;font-size:.92rem}
+.fc{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:2rem}
+footer h4{color:#fff;font-size:1.2rem;margin-bottom:.8rem;text-transform:uppercase}
+footer li{margin-bottom:.4rem}footer a:hover{color:#fff}
+.cp{border-top:1px solid #2a2d33;margin-top:2.5rem;padding-top:1.2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.82rem}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;background:#1fa855;color:#fff;font-weight:600;padding:.8rem 1.2rem;border-radius:40px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+/* booking dialog */
+dialog{border:0;margin:auto;width:min(560px,94%);padding:0;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(10,10,12,.7)}
+dialog header{position:static;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.4rem;border:0}
+dialog header h3{font-size:1.8rem;text-transform:uppercase}
+dialog header button{background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+dialog form{padding:1.4rem;display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+dialog label{font-size:.8rem;font-weight:600;color:var(--steel)}
+dialog input,dialog select{display:block;width:100%;margin-top:.2rem;padding:.65rem;border:1px solid var(--line);font:1rem var(--body)}
+dialog .full{grid-column:1/-1}
+.ok{padding:2rem;text-align:center;display:none}
+
+@media(max-width:980px){
+ .burger{display:block}
+ nav{position:absolute;top:74px;left:0;right:0;background:#fff;display:none;border-bottom:1px solid var(--line)}
+ nav.open{display:block}
+ nav>ul{flex-direction:column;gap:0;padding:.5rem 4%}
+ nav a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}
+ .sub{position:static;display:block;box-shadow:none;border:0;padding:0 0 0 1rem}
+ .slide .wrap{grid-template-columns:1fr}.slide svg{display:none}
+ .finder form{grid-template-columns:1fr 1fr}.finder .btn{grid-column:1/-1;padding:1rem}
+ .news .cards{grid-template-columns:1fr}.post:first-child{grid-row:auto}
+ .fc{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.fc,dialog form{grid-template-columns:1fr}.top .wrap{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="sedan" viewBox="0 0 240 90"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M10 64h12c0-12 9-20 20-20s20 8 20 20h96c0-12 9-20 20-20s20 8 20 20h22c0-12-4-18-18-22l-36-6-26-20H92L62 36 28 42c-12 3-18 9-18 22z"/><path d="M70 36l24-16h40l22 16z"/><circle cx="42" cy="64" r="20"/><circle cx="178" cy="64" r="20"/></g></symbol>
+ <symbol id="suv" viewBox="0 0 240 90"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M10 64h12c0-12 9-20 20-20s20 8 20 20h96c0-12 9-20 20-20s20 8 20 20h22V42l-14-6-14-20H80L62 34 24 40c-9 2-14 8-14 24z"/><path d="M68 34l16-14h96l12 14z"/><circle cx="42" cy="64" r="20"/><circle cx="178" cy="64" r="20"/></g></symbol>
+ <symbol id="pickup" viewBox="0 0 240 90"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M10 64h12c0-12 9-20 20-20s20 8 20 20h96c0-12 9-20 20-20s20 8 20 20h22V40h-70V24L88 16 56 38l-34 4C14 44 10 52 10 64z"/><path d="M62 36l28-16h38v18z"/><circle cx="42" cy="64" r="20"/><circle cx="178" cy="64" r="20"/></g></symbol>
+ <symbol id="van" viewBox="0 0 240 90"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M10 64h12c0-12 9-20 20-20s20 8 20 20h96c0-12 9-20 20-20s20 8 20 20h22V18H70L40 40 18 44c-6 2-8 8-8 20z"/><path d="M70 18v22H48M110 24h28v16h-28zM150 24h28v16h-28z"/><circle cx="42" cy="64" r="20"/><circle cx="178" cy="64" r="20"/></g></symbol>
+</svg>
 
-  <!-- Splash Screen -->
-  <div id="splash" class="splash" aria-hidden="true">
-    <div class="blob" style="width: 520px; height: 520px; background: #7c3aed; top: -10%; left: -8%;"></div>
-    <div class="blob" style="width: 420px; height: 420px; background: #3b2bb5; bottom: -12%; right: -6%;"></div>
-    <div class="blob" style="width: 300px; height: 300px; background: #c026d3; top: 45%; left: 55%; opacity: 0.6;">
-    </div>
-    <div class="glass"></div>
-    <div class="splash-inner" id="splash-inner">
-      <div class="splash-logo">Nikotrics</div>
-      <div class="ring"></div>
-      <div class="underline"><i></i></div>
-      <h1 class="splash-logo-subtitle">By M. Humeez</h1>
-    </div>
-  </div>
+<div class="top"><div class="wrap"><span>Welcome to Sample Motors Pakistan</span><span><a href="tel:111000000">UAN 111-000-000</a> &nbsp;·&nbsp; <a href="#finder">Find a dealer</a></span></div></div>
 
-  <!-- Navbar -->
-  <header class="navbar">
-    <a class="logo" href="#home" id="nav-logo">
-      <img src="/assets/images/logo.png" alt="Nikotrics Logo" width="32" height="32" loading="eager">
-      <span>Nikotrics</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#home" class="active" data-nav="home">Product</a>
-      <a href="#pricing" data-nav="pricing">Pricing</a>
-      <a href="#compare" data-nav="compare">Compare</a>
-      <a href="#support" data-nav="support">FAQ</a>
-      <a href="#contact" data-nav="contact">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <!-- Theme toggle -->
-      <button class="switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Toggle light theme">
-        <span class="knob" id="theme-knob">
-          <!-- Moon Icon (Dark Mode active) -->
-          <svg class="icon-moon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-          <!-- Sun Icon (Light Mode active) -->
-          <svg class="icon-sun" style="display: none;" viewBox="0 0 24 24" width="13" height="13" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path
-              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
-            </path>
-          </svg>
-        </span>
-      </button>
+<header id="hd"><div class="wrap bar">
+ <a class="logo" href="#"><i>S</i>SAMPLE MOTORS</a>
+ <button class="burger" id="bg" aria-label="Menu" aria-expanded="false">☰</button>
+ <nav id="nv" aria-label="Main"><ul>
+  <li><a class="on" href="#">Home</a></li>
+  <li class="dd"><a href="#showroom">Showroom</a><div class="sub"><a href="#showroom" data-t="car">Cars &amp; MPVs</a><a href="#showroom" data-t="suv">SUVs &amp; Pickups</a><a href="#showroom" data-t="van">Buses &amp; Vans</a><a href="#showroom" data-t="gr">Gazoo Racing</a></div></li>
+  <li class="dd"><a href="#services">After Sales</a><div class="sub"><a href="#">Genuine Parts</a><a href="#">Extended Warranty</a><a href="#">Owner Manual</a></div></li>
+  <li><a href="#">Smart Finance</a></li><li><a href="#">Corporate</a></li>
+  <li><a href="#contact">Contact</a></li>
+ </ul></nav>
+</div></header>
 
-      <button class="btn btn-primary btn-sm open-modal-btn">Start Trial</button>
-      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
-        <svg id="hamburger-icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="4" x2="20" y1="12" y2="12"></line>
-          <line x1="4" x2="20" y1="6" y2="6"></line>
-          <line x1="4" x2="20" y1="18" y2="18"></line>
-        </svg>
-        <svg id="hamburger-icon-close" style="display: none;" viewBox="0 0 24 24" width="18" height="18" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 6 6 18M6 6l12 12"></path>
-        </svg>
-      </button>
-    </div>
-  </header>
+<div class="hero" id="hero" aria-roledescription="carousel">
+ <div class="slide on" style="--bg:linear-gradient(115deg,#0d0e11 30%,#4a0b13)"><div class="wrap"><div><h1>Power.<br>Prestige.<br>Passion.</h1><p>The all-new sedan is here. Book yours at an authorized dealer today.</p><button class="btn" data-book="Sedan">Book now</button> <a class="btn line" href="#showroom">Explore range</a></div><svg viewBox="0 0 240 90"><use href="#sedan"/></svg></div></div>
+ <div class="slide" style="--bg:linear-gradient(115deg,#0d1620 30%,#244a6e)"><div class="wrap"><div><h1>Drive now.<br>Pay smart.</h1><p>Flexible financing with low down payment on selected models.</p><a class="btn" href="#">Smart finance</a></div><svg viewBox="0 0 240 90"><use href="#suv"/></svg></div></div>
+ <div class="slide" style="--bg:linear-gradient(115deg,#101010 30%,#7a0010)"><div class="wrap"><div><h1>Built to be<br>unbeatable.</h1><p>Meet the performance-tuned racing range.</p><a class="btn" href="#showroom" data-t="gr">See Gazoo Racing</a></div><svg viewBox="0 0 240 90"><use href="#pickup"/></svg></div></div>
+ <div class="road"></div>
+ <div class="ctrl"><div class="wrap"><div id="dots"></div><div class="arr"><button id="pv" aria-label="Previous">‹</button><button id="nx" aria-label="Next">›</button></div></div></div>
+</div>
 
-  <!-- Mobile Drawer Scrim -->
-  <div class="scrim" id="drawer-scrim"></div>
+<div class="finder" id="finder"><div class="wrap"><form id="ff">
+ <label>Region<select id="rg"><option value="">Select region</option><option>South</option><option>Central</option><option>North</option></select></label>
+ <label>City<select id="ct"><option>Select city</option></select></label>
+ <label>Dealer<select id="dl"><option>Select dealer</option></select></label>
+ <label>Model<select id="md"></select></label>
+ <button class="btn" type="button" data-book="">Book a test drive</button>
+</form></div></div>
 
-  <!-- Sidebar -->
-  <aside class="sidebar" id="sidebar">
-    <button class="collapse-btn" id="collapse-btn" aria-label="Collapse sidebar">
-      <svg id="collapse-icon-left" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="m11 17-5-5 5-5"></path>
-        <path d="m18 17-5-5 5-5"></path>
-      </svg>
-      <svg id="collapse-icon-right" style="display: none;" viewBox="0 0 24 24" width="16" height="16" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="m6 17 5-5-5-5"></path>
-        <path d="m13 17 5-5-5-5"></path>
-      </svg>
-    </button>
+<section id="showroom"><div class="wrap">
+ <div class="h"><h2>Explore your ideal car</h2><p>A symbol of quality, durability and reliability.</p></div>
+ <div class="tabs" id="tb" role="tablist"></div><div class="cars" id="cars"></div>
+</div></section>
 
-    <!-- Mobile-only quick navigation -->
-    <div class="side-group mobile-only">
-      <div class="side-label">Menu</div>
-      <a class="side-item" href="#pricing" data-side="pricing"><span class="side-text">Pricing</span></a>
-      <a class="side-item" href="#compare" data-side="compare"><span class="side-text">Compare</span></a>
-      <a class="side-item" href="#support" data-side="support"><span class="side-text">FAQ</span></a>
-      <button class="btn btn-primary btn-sm open-modal-btn" style="width: 100%; margin-top: 8px;">Start Trial</button>
-    </div>
+<div class="facts"><div class="wrap"><ul>
+ <li><b>35+</b><span>Years in Pakistan</span></li><li><b>50+</b><span>Authorized dealerships</span></li>
+ <li><b>3 yr</b><span>Standard warranty</span></li><li><b>24/7</b><span>Customer support</span></li>
+</ul></div></div>
 
-    <!-- Company group -->
-    <div class="side-group">
-      <div class="side-label">Company</div>
-      <a class="side-item active" href="#home" title="Home" data-side="home">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-          <polyline points="9 22 9 12 15 12 15 22"></polyline>
-        </svg>
-        <span class="side-text">Home</span>
-      </a>
-      <a class="side-item" href="#blogs" title="Blogs" data-side="blogs">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-        </svg>
-        <span class="side-text">Blogs</span>
-      </a>
-      <a class="side-item" href="#projects" title="Projects" data-side="projects">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path
-            d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z">
-          </path>
-          <path d="M8 10v4M12 10v2M16 10v6"></path>
-        </svg>
-        <span class="side-text">Projects</span>
-      </a>
-      <a class="side-item" href="#careers" title="Careers" data-side="careers">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
-          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-        </svg>
-        <span class="side-text">Careers</span>
-      </a>
-      <a class="side-item" href="#ongoing" title="Ongoing Projects" data-side="ongoing">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-        </svg>
-        <span class="side-text">Ongoing Projects</span>
-      </a>
-      <a class="side-item" href="#support" title="Support" data-side="support">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"></path>
-          <circle cx="12" cy="12" r="4"></circle>
-        </svg>
-        <span class="side-text">Support</span>
-      </a>
-      <a class="side-item" href="#gallery" title="Gallery" data-side="gallery">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect>
-          <circle cx="9" cy="9" r="2"></circle>
-          <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
-        </svg>
-        <span class="side-text">Gallery</span>
-      </a>
-      <a class="side-item" href="#contact" title="Contact" data-side="contact">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-        </svg>
-        <span class="side-text">Contact</span>
-      </a>
-    </div>
+<section id="services"><div class="wrap">
+ <div class="h"><h2>Discover more</h2><p>A lifetime of value, long after delivery.</p></div>
+ <div class="svc">
+  <a href="#" style="--c:#3f444c"><h3>After Sales</h3><span>Your car's lifeline ›</span></a>
+  <a href="#" style="--c:#2c5a4d"><h3>Used Vehicles</h3><span>Explore certified cars ›</span></a>
+  <a href="#" style="--c:#27486f"><h3>Hybrid Tech</h3><span>A promising future ›</span></a>
+  <a href="#" style="--c:#1f7d48"><h3>WhatsApp Bot</h3><span>Ask us anything ›</span></a>
+ </div>
+</div></section>
 
-    <!-- Founder - Professional -->
-    <div class="side-group">
-      <div class="side-label">Founder - Professional</div>
-      <a class="side-item" href="#profile" title="Profile" data-side="profile">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
-        <span class="side-text">Profile</span>
-      </a>
-      <a class="side-item" href="#researches" title="Researches" data-side="researches">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10 2v4.5L4.21 16.5A3 3 0 0 0 6.77 21h10.46a3 3 0 0 0 2.56-4.5L14 6.5V2"></path>
-          <path d="M8.5 2h7M6.5 16h11"></path>
-        </svg>
-        <span class="side-text">Researches</span>
-      </a>
-      <a class="side-item" href="#ideas" title="Innovation / Ideas" data-side="ideas">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path
-            d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5">
-          </path>
-          <path d="M9 18h6M10 22h4"></path>
-        </svg>
-        <span class="side-text">Innovation / Ideas</span>
-      </a>
-      <a class="side-item" href="#working" title="Working" data-side="working">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="m15 12-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9"></path>
-          <path d="M17.64 15 22 10.64M20.91 3.26l-6.5 6.5M18.09 1.17l-6.5 6.5M14 2l8 8"></path>
-        </svg>
-        <span class="side-text">Working</span>
-      </a>
-    </div>
+<div class="quick"><div class="wrap"><ul>
+ <li><a href="#finder">Find a dealer</a></li><li><a href="#">Vehicle availability</a></li><li><a href="#">Compare vehicles</a></li>
+ <li><a href="#">Invoicing status<em>New</em></a></li><li><a href="#">Complaint tracking</a></li>
+</ul></div></div>
 
-    <!-- Founder - Personal -->
-    <div class="side-group">
-      <div class="side-label">Founder - Personal</div>
-      <a class="side-item" href="#trips" title="Trips" data-side="trips">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path
-            d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z">
-          </path>
-        </svg>
-        <span class="side-text">Trips</span>
-      </a>
-      <a class="side-item" href="#hobbies" title="Hobbies / Skills" data-side="hobbies">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
-          <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
-          <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
-          <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
-          <path
-            d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z">
-          </path>
-        </svg>
-        <span class="side-text">Hobbies / Skills</span>
-      </a>
-      <a class="side-item" href="#focus" title="Currently Focusing On" data-side="focus">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <circle cx="12" cy="12" r="6"></circle>
-          <circle cx="12" cy="12" r="2"></circle>
-        </svg>
-        <span class="side-text">Currently Focusing On</span>
-      </a>
-    </div>
+<section class="news"><div class="wrap">
+ <div class="h"><h2>News &amp; events</h2><p>The thrill and joy of moving together.</p></div>
+ <div class="cards">
+  <article class="post"><time>December 2025</time><h3>Company wins best corporate excellence award in the automobile sector</h3><p>Honored for outstanding business performance, quality and community impact across the country.</p><a href="#">Read more ›</a></article>
+  <article class="post"><time>2024</time><h3>New crossover on show at the Pakistan Auto Show</h3><p>Visitors got a first look at the latest range.</p><a href="#">Read more ›</a></article>
+  <article class="post"><time>June 2025</time><h3>Sponsored athletes shine at international championship</h3><p>Two young Paralympians represented Pakistan with pride.</p><a href="#">Read more ›</a></article>
+ </div>
+</div></section>
 
-    <!-- Social links -->
-    <div class="side-social">
-      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-          <rect width="4" height="12" x="2" y="9"></rect>
-          <circle cx="4" cy="4" r="2"></circle>
-        </svg>
-      </a>
-      <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path
-            d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
-          </path>
-          <path d="M9 18c-4.51 2-5-2-7-2"></path>
-        </svg>
-      </a>
-      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-        </svg>
-      </a>
-      <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path
-            d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z">
-          </path>
-        </svg>
-      </a>
-    </div>
-  </aside>
+<footer id="contact"><div class="wrap">
+ <div class="fc">
+  <div><h4>Sample Motors Co., Ltd.</h4><p>Plot 1, Industrial Zone,<br>Karachi, Pakistan</p><p><a href="mailto:info@example.com">info@example.com</a><br><a href="tel:+920000000000">+92-00-0000000</a></p></div>
+  <div><h4>Showroom</h4><ul><li><a href="#showroom">Cars &amp; MPVs</a></li><li><a href="#showroom">SUVs &amp; Pickups</a></li><li><a href="#showroom">Buses &amp; Vans</a></li></ul></div>
+  <div><h4>After sales</h4><ul><li><a href="#">Genuine parts</a></li><li><a href="#">Services</a></li><li><a href="#">Warranty portal</a></li></ul></div>
+  <div><h4>Sustainability</h4><ul><li><a href="#">Education</a></li><li><a href="#">Environment</a></li><li><a href="#">Road safety</a></li></ul></div>
+  <div><h4>Company</h4><ul><li><a href="#">Careers</a></li><li><a href="#">Events</a></li><li><a href="#">FAQs</a></li></ul></div>
+ </div>
+ <div class="cp"><span>© 2026 Sample Motors Ltd. All rights reserved.</span><a href="#">Privacy policy</a></div>
+</div></footer>
+<a class="wa" href="#">Chat with us</a>
 
-  <!-- Main Content -->
-  <main class="main" id="main-content">
+<dialog id="dlg"><header><h3 id="dt">Book a test drive</h3><button id="cl" aria-label="Close">×</button></header>
+ <form id="bf"><label>Full name<input required></label><label>Phone<input type="tel" required></label>
+ <label class="full">Email<input type="email" required></label>
+ <label>Model<select id="bm"></select></label><label>City<select id="bc"></select></label>
+ <button class="btn full" style="justify-content:center">Confirm booking</button></form>
+ <div class="ok" id="ok"><h3 style="font-size:2rem">Thank you!</h3><p>A dealer will contact you shortly.</p></div>
+</dialog>
 
-    <!-- Hero Section -->
-    <section id="home" class="container hero">
-      <span class="pill hero-anim"><b></b>Relay 3.0 is now in public beta</span>
-      <h1 class="hero-anim">Ship products that <span class="grad">run themselves.</span></h1>
-      <p class="hero-anim">Nikotrics unifies analytics, workflows and infrastructure into one calm platform, so small
-        teams move like large ones.</p>
-      <div class="row hero-anim">
-        <button class="btn btn-primary open-modal-btn">Start Trial</button>
-        <a href="#pricing" class="btn btn-outline">View Pricing</a>
-      </div>
-      <div class="stats hero-anim">
-        <div><strong>4,200+</strong><span>teams onboard</span></div>
-        <div><strong>99.99%</strong><span>uptime, 12 months</span></div>
-        <div><strong>38ms</strong><span>median latency</span></div>
-      </div>
-    </section>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const CARS=[
+["Corolla","Power. Prestige. Passion","car","sedan"],["Yaris","Yaris is here","car","sedan"],["Camry Hybrid","Striking luxury","car","sedan"],
+["Corolla Cross","Driven for more","suv","suv"],["Fortuner","Excellence redefined","suv","suv"],["Revo","Power that moves you","suv","pickup"],
+["Hilux","Single or double cabin","suv","pickup"],["Land Cruiser 300","King of the road","suv","suv"],
+["Hiace","A trustworthy partner","van","van"],["Coaster","Dependable transportation","van","van"],
+["Fortuner GR-S","Built to be unbeatable","gr","suv"],["Revo GR-S","Built to be unbeatable","gr","pickup"]];
+const TABS={car:"Cars & MPVs",suv:"SUVs & Pickups",van:"Buses & Vans",gr:"Gazoo Racing"};
+const CITIES={South:["Karachi","Hyderabad","Quetta"],Central:["Lahore","Faisalabad","Multan"],North:["Islamabad","Rawalpindi","Peshawar"]};
+const DEALERS=c=>["Central","City","Highway"].map(x=>`Sample ${c} ${x} Motors`);
+const opt=(a,p)=>(p?`<option value="">${p}</option>`:"")+a.map(x=>`<option>${x}</option>`).join("");
 
-    <!-- Themes Section -->
-    <section id="themes" class="sec">
-      <div class="container">
-        <div class="sec-head reveal">
-          <div class="eyebrow">Two themes, one accent</div>
-          <h2>Dark or light. Same purple.</h2>
-          <p class="lead">The hero in both variants. Flip the switch in the navbar to retheme the entire site.</p>
-        </div>
-        <div class="themes">
-          <!-- Dark Theme Preview Card -->
-          <div data-theme="dark" class="theme-card reveal">
-            <span class="tag">dark hero</span>
-            <h3>Ship products that <span class="grad">run themselves.</span></h3>
-            <p>Analytics, workflows and infrastructure in one calm platform.</p>
-            <div class="row">
-              <button class="btn btn-primary btn-sm open-modal-btn">Start Trial</button>
-              <a href="#pricing" class="btn btn-outline btn-sm">View Pricing</a>
-            </div>
-          </div>
-          <!-- Light Theme Preview Card -->
-          <div data-theme="light" class="theme-card reveal">
-            <span class="tag">light hero</span>
-            <h3>Ship products that <span class="grad">run themselves.</span></h3>
-            <p>Analytics, workflows and infrastructure in one calm platform.</p>
-            <div class="row">
-              <button class="btn btn-primary btn-sm open-modal-btn">Start Trial</button>
-              <a href="#pricing" class="btn btn-outline btn-sm">View Pricing</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+function show(t){
+ $$("#tb button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+ $("#cars").innerHTML=CARS.filter(c=>c[2]===t).map(c=>`<article class="car"><svg viewBox="0 0 240 90"><use href="#${c[3]}"/></svg><div class="t"><h3>${c[0]}</h3><p>${c[1]}</p><div class="r"><a href="#">Explore ›</a><button data-book="${c[0]}">Book</button></div></div></article>`).join("");
+}
+$("#tb").innerHTML=Object.entries(TABS).map(([k,v])=>`<button role="tab" data-t="${k}">${v}</button>`).join("");
+$("#tb").onclick=e=>e.target.dataset.t&&show(e.target.dataset.t);
+$$("[data-t]:not(#tb button)").forEach(a=>a.addEventListener("click",()=>show(a.dataset.t)));
+show("car");
 
-    <!-- Pricing Section -->
-    <section id="pricing" class="sec">
-      <div class="container">
-        <div class="sec-head reveal">
-          <div class="eyebrow">Pricing</div>
-          <h2>Simple plans that scale with you.</h2>
-          <div class="billing">
-            <span id="lbl-monthly" class="on-label">Monthly</span>
-            <button class="switch" id="billing-toggle" role="switch" aria-checked="false" aria-label="Yearly billing">
-              <span class="knob"></span>
-            </button>
-            <span id="lbl-yearly">Yearly</span>
-            <span class="save">Save 20%</span>
-          </div>
-        </div>
-        <div class="pricing">
-          <!-- Starter Plan -->
-          <article class="plan reveal">
-            <div>
-              <h3>Starter</h3>
-              <p class="desc">For solo builders shipping their first product.</p>
-            </div>
-            <div class="price">
-              <span class="amt" id="amt-starter">$19</span>
-              <small>/ month</small>
-            </div>
-            <div class="billed" id="billed-starter">Billed monthly</div>
-            <button class="btn btn-outline open-modal-btn">Start Trial</button>
-            <ul>
-              <li>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-                3 projects
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-                10k events / month
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-                Community support
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-                7-day data retention
-              </li>
-            </ul>
-          </article>
+/* slider */
+const S=$$(".slide");let i=0,tm;
+$("#dots").style.display="flex";$("#dots").style.gap=".4rem";
+$("#dots").innerHTML=S.map((_,n)=>`<button class="dot" aria-label="Slide ${n+1}"></button>`).join("");
+const D=$$(".dot");
+function go(n){i=(n+S.length)%S.length;S.forEach((s,k)=>s.classList.toggle("on",k===i));D.forEach((d,k)=>{d.classList.remove("on");if(k===i){void d.offsetWidth;d.classList.add("on")}});clearTimeout(tm);tm=setTimeout(()=>go(i+1),6000)}
+D.forEach((d,k)=>d.onclick=()=>go(k));$("#pv").onclick=()=>go(i-1);$("#nx").onclick=()=>go(i+1);go(0);
 
-          <!-- Growth Plan (Most Popular) -->
-          <article class="plan pop reveal">
-            <span class="badge">Most Popular</span>
-            <div>
-              <h3>Growth</h3>
-              <p class="desc">For teams that need speed, depth and control.</p>
-            </div>
-            <div class="price">
-              <span class="amt" id="amt-growth">$49</span>
-              <small>/ month</small>
-            </div>
-            <div class="billed" id="billed-growth">Billed monthly</div>
-            <button class="btn btn-primary open-modal-btn">Start Trial</button>
-            <ul>
-              <li>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-                Unlimited projects
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-                1M events / month
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-                Priority support
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-                1-year retention
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-                Custom workflows
-              </li>
-            </ul>
-          </article>
+/* finder + booking */
+$("#md").innerHTML=opt(CARS.map(c=>c[0]),"Select model");
+$("#rg").onchange=e=>{$("#ct").innerHTML=opt(CITIES[e.target.value]||[],"Select city");$("#dl").innerHTML="<option>Select dealer</option>"};
+$("#ct").onchange=e=>$("#dl").innerHTML=opt(DEALERS(e.target.value),"Select dealer");
+const dlg=$("#dlg");
+$("#bm").innerHTML=opt(CARS.map(c=>c[0]));$("#bc").innerHTML=opt(Object.values(CITIES).flat());
+document.addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(!b)return;
+ $("#bf").style.display="grid";$("#ok").style.display="none";
+ const m=b.dataset.book||$("#md").value;if(m){const o=[...$("#bm").options].find(x=>x.text.startsWith(m));if(o)$("#bm").value=o.value}
+ if($("#ct").value&&$("#ct").value!=="Select city")$("#bc").value=$("#ct").value;dlg.showModal()});
+$("#cl").onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+$("#bf").onsubmit=e=>{e.preventDefault();$("#bf").style.display="none";$("#ok").style.display="block"};
 
-          <!-- Scale Plan -->
-          <article class="plan reveal">
-            <div>
-              <h3>Scale</h3>
-              <p class="desc">For organizations with serious compliance needs.</p>
-            </div>
-            <div class="price">
-              <span class="amt" id="amt-scale">$129</span>
-              <small>/ month</small>
-            </div>
-            <div class="billed" id="billed-scale">Billed monthly</div>
-            <button class="btn btn-outline open-modal-btn">Start Trial</button>
-            <ul>
-              <li>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-                Everything in Growth
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-                Unlimited events
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-                Dedicated engineer
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-                SSO and audit logs
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-                99.99% SLA
-              </li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Compare Section -->
-    <section id="compare" class="sec" style="padding-top: 24px;">
-      <div class="container">
-        <div class="sec-head reveal">
-          <div class="eyebrow">Compare</div>
-          <h2>Every feature, side by side.</h2>
-        </div>
-        <div class="table-wrap reveal">
-          <table>
-            <thead>
-              <tr>
-                <th>Feature</th>
-                <th>Starter</th>
-                <th class="hl">Growth</th>
-                <th>Scale</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Projects</td>
-                <td><svg class="yes" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Included">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg></td>
-                <td class="hl"><svg class="yes" viewBox="0 0 24 24" width="18" height="18" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-label="Included">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg></td>
-                <td><svg class="yes" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Included">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg></td>
-              </tr>
-              <tr>
-                <td>Team members</td>
-                <td><svg class="no" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Not included">
-                    <path d="M18 6 6 18M6 6l12 12"></path>
-                  </svg></td>
-                <td class="hl"><svg class="yes" viewBox="0 0 24 24" width="18" height="18" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-label="Included">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg></td>
-                <td><svg class="yes" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Included">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg></td>
-              </tr>
-              <tr>
-                <td>Custom workflows</td>
-                <td><svg class="no" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Not included">
-                    <path d="M18 6 6 18M6 6l12 12"></path>
-                  </svg></td>
-                <td class="hl"><svg class="yes" viewBox="0 0 24 24" width="18" height="18" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-label="Included">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg></td>
-                <td><svg class="yes" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Included">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg></td>
-              </tr>
-              <tr>
-                <td>Priority support</td>
-                <td><svg class="no" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Not included">
-                    <path d="M18 6 6 18M6 6l12 12"></path>
-                  </svg></td>
-                <td class="hl"><svg class="yes" viewBox="0 0 24 24" width="18" height="18" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-label="Included">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg></td>
-                <td><svg class="yes" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Included">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg></td>
-              </tr>
-              <tr>
-                <td>API access</td>
-                <td><svg class="yes" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Included">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg></td>
-                <td class="hl"><svg class="yes" viewBox="0 0 24 24" width="18" height="18" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-label="Included">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg></td>
-                <td><svg class="yes" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Included">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg></td>
-              </tr>
-              <tr>
-                <td>SSO and SAML</td>
-                <td><svg class="no" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Not included">
-                    <path d="M18 6 6 18M6 6l12 12"></path>
-                  </svg></td>
-                <td class="hl"><svg class="no" viewBox="0 0 24 24" width="18" height="18" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-label="Not included">
-                    <path d="M18 6 6 18M6 6l12 12"></path>
-                  </svg></td>
-                <td><svg class="yes" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Included">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg></td>
-              </tr>
-              <tr>
-                <td>Audit logs</td>
-                <td><svg class="no" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Not included">
-                    <path d="M18 6 6 18M6 6l12 12"></path>
-                  </svg></td>
-                <td class="hl"><svg class="no" viewBox="0 0 24 24" width="18" height="18" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-label="Not included">
-                    <path d="M18 6 6 18M6 6l12 12"></path>
-                  </svg></td>
-                <td><svg class="yes" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Included">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg></td>
-              </tr>
-              <tr>
-                <td>Dedicated engineer</td>
-                <td><svg class="no" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Not included">
-                    <path d="M18 6 6 18M6 6l12 12"></path>
-                  </svg></td>
-                <td class="hl"><svg class="no" viewBox="0 0 24 24" width="18" height="18" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-label="Not included">
-                    <path d="M18 6 6 18M6 6l12 12"></path>
-                  </svg></td>
-                <td><svg class="yes" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Included">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg></td>
-              </tr>
-              <tr>
-                <td>Uptime SLA</td>
-                <td><svg class="no" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Not included">
-                    <path d="M18 6 6 18M6 6l12 12"></path>
-                  </svg></td>
-                <td class="hl"><svg class="no" viewBox="0 0 24 24" width="18" height="18" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-label="Not included">
-                    <path d="M18 6 6 18M6 6l12 12"></path>
-                  </svg></td>
-                <td><svg class="yes" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Included">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Support / FAQ Section -->
-    <section id="support" class="sec">
-      <div class="container">
-        <div class="sec-head reveal">
-          <div class="eyebrow">Support</div>
-          <h2>Questions, answered.</h2>
-        </div>
-        <div class="faq" id="faq-accordion">
-          <!-- FAQ 1 (Open by default) -->
-          <div class="faq-item reveal open">
-            <button class="faq-q" aria-expanded="true">
-              Can I try Nikotrics before paying?
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M12 5v14"></path>
-              </svg>
-            </button>
-            <div class="faq-a" style="height: auto;">
-              <p>Yes. Every plan starts with a 14-day trial, no credit card needed. You get full Growth features during
-                the trial.</p>
-            </div>
-          </div>
-          <!-- FAQ 2 -->
-          <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false">
-              How does yearly billing work?
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M12 5v14"></path>
-              </svg>
-            </button>
-            <div class="faq-a">
-              <p>Yearly billing saves 20% and is charged once up front. You can switch back to monthly at any renewal.
-              </p>
-            </div>
-          </div>
-          <!-- FAQ 3 -->
-          <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false">
-              Can I change plans later?
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M12 5v14"></path>
-              </svg>
-            </button>
-            <div class="faq-a">
-              <p>Anytime. Upgrades apply instantly and are prorated; downgrades take effect at the next billing date.
-              </p>
-            </div>
-          </div>
-          <!-- FAQ 4 -->
-          <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false">
-              Where is my data stored?
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M12 5v14"></path>
-              </svg>
-            </button>
-            <div class="faq-a">
-              <p>In your choice of US, EU or APAC regions, encrypted at rest and in transit. Scale customers can pin
-                data to a single region.</p>
-            </div>
-          </div>
-          <!-- FAQ 5 -->
-          <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false">
-              Do you offer discounts for startups or nonprofits?
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M12 5v14"></path>
-              </svg>
-            </button>
-            <div class="faq-a">
-              <p>We do. Email us from your organization address and we will set up 50% off for the first year.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Company Panels -->
-    <div class="container" style="padding-top: 32px;">
-
-      <!-- Company Group -->
-      <h3 class="group-title reveal">Company</h3>
-      <div class="panels">
-        <section id="blogs" class="panel reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-            </svg></span>
-          <h3>Blogs</h3>
-          <p>Engineering notes on queues, edge runtimes and shipping calmly. New essay every other Thursday.</p>
-        </section>
-
-        <section id="projects" class="panel reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path
-                d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z">
-              </path>
-              <path d="M8 10v4M12 10v2M16 10v6"></path>
-            </svg></span>
-          <h3>Projects</h3>
-          <p>Pulse analytics, Relay workflows and the Halo design kit: 14 shipped products across 9 industries.</p>
-        </section>
-
-        <section id="careers" class="panel reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
-              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-            </svg></span>
-          <h3>Careers</h3>
-          <p>6 open roles across platform, design and customer engineering. Remote across 11 time zones.</p>
-        </section>
-
-        <section id="ongoing" class="panel reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-            </svg></span>
-          <h3>Ongoing Projects</h3>
-          <p>Currently in flight: Relay 3.0 beta, a multi-region data plane, and the Halo accessibility audit.</p>
-        </section>
-
-        <section id="gallery" class="panel reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect>
-              <circle cx="9" cy="9" r="2"></circle>
-              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
-            </svg></span>
-          <h3>Gallery</h3>
-          <p>Launch-day photos, offsite sketches and the whiteboard that started Nikotrics in 2021.</p>
-        </section>
-
-        <section id="contact" class="panel reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-            </svg></span>
-          <h3>Contact</h3>
-          <p>Talk to a human within one working day. Sales, partnerships or just a good idea.</p>
-          <button class="btn btn-primary btn-sm open-modal-btn">Get in touch</button>
-        </section>
-      </div>
-
-      <!-- Founder - Professional Group -->
-      <h3 class="group-title reveal">Founder - Professional</h3>
-      <div class="panels">
-        <section id="profile" class="panel reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg></span>
-          <h3>Profile</h3>
-          <p>Niko Varga: 12 years building developer infrastructure, previously platform lead at two scale-ups.</p>
-        </section>
-
-        <section id="researches" class="panel reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10 2v4.5L4.21 16.5A3 3 0 0 0 6.77 21h10.46a3 3 0 0 0 2.56-4.5L14 6.5V2"></path>
-              <path d="M8.5 2h7M6.5 16h11"></path>
-            </svg></span>
-          <h3>Researches</h3>
-          <p>Papers on adaptive rate limiting and probabilistic scheduling, cited in 3 open-source runtimes.</p>
-        </section>
-
-        <section id="ideas" class="panel reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path
-                d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5">
-              </path>
-              <path d="M9 18h6M10 22h4"></path>
-            </svg></span>
-          <h3>Innovation / Ideas</h3>
-          <p>A living notebook of half-formed product bets, from self-healing pipelines to quiet dashboards.</p>
-        </section>
-
-        <section id="working" class="panel reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m15 12-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9"></path>
-              <path d="M17.64 15 22 10.64M20.91 3.26l-6.5 6.5M18.09 1.17l-6.5 6.5M14 2l8 8"></path>
-            </svg></span>
-          <h3>Working</h3>
-          <p>Hands-on in the codebase every Friday. Reviews, pairing and the occasional production fix.</p>
-        </section>
-      </div>
-
-      <!-- Founder - Personal Group -->
-      <h3 class="group-title reveal">Founder - Personal</h3>
-      <div class="panels">
-        <section id="trips" class="panel reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path
-                d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z">
-              </path>
-            </svg></span>
-          <h3>Trips</h3>
-          <p>Lisbon, Kyoto, the Faroe Islands. Notes and film photos from 31 countries and counting.</p>
-        </section>
-
-        <section id="hobbies" class="panel reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
-              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
-              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
-              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
-              <path
-                d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z">
-              </path>
-            </svg></span>
-          <h3>Hobbies / Skills</h3>
-          <p>Analog synths, bouldering and slow-roast coffee. Occasionally all three before 8am.</p>
-        </section>
-
-        <section id="focus" class="panel reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <circle cx="12" cy="12" r="6"></circle>
-              <circle cx="12" cy="12" r="2"></circle>
-            </svg></span>
-          <h3>Currently Focusing On</h3>
-          <p>Making Relay 3.0 feel instant, and learning to say no to roughly 80% of good ideas.</p>
-        </section>
-      </div>
-
-    </div>
-
-    <!-- Footer -->
-    <footer>
-      <div class="container"
-        style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: center;">
-        <span>© 2026 Nikotrics, Inc.</span>
-        <span class="mono">Built calmly in Lisbon</span>
-      </div>
-    </footer>
-
-  </main>
-
-  <!-- Back to Top Button -->
-  <button id="to-top" class="to-top" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round">
-      <path d="m5 12 7-7 7 7"></path>
-      <path d="M12 19V5"></path>
-    </svg>
-  </button>
-
-  <!-- Modal Dialog -->
-  <div class="overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-label="Start your trial">
-    <div class="modal" id="modal-box">
-      <button class="close" id="modal-close-btn" aria-label="Close modal">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 6 6 18M6 6l12 12"></path>
-        </svg>
-      </button>
-
-      <!-- Form View -->
-      <form id="trial-form">
-        <h3>Start your free trial</h3>
-        <p>14 days of Growth, no credit card. Tell us where to send your invite.</p>
-        <label class="field">
-          Name
-          <input required name="name" id="field-name" placeholder="Ada Lovelace" autocomplete="name" />
-        </label>
-        <label class="field">
-          Work email
-          <input required type="email" name="email" id="field-email" placeholder="ada@company.com"
-            autocomplete="email" />
-        </label>
-        <button class="btn btn-primary" type="submit">Create my account</button>
-      </form>
-
-      <!-- Success View (Hidden by default) -->
-      <div class="success" id="modal-success" style="display: none;">
-        <h3>You are in.</h3>
-        <p>Check your inbox. Your 14-day trial link is on its way.</p>
-        <button class="btn btn-primary" id="modal-done-btn">Done</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Vanilla JavaScript Application -->
-  <script src="app.js"></script>
+/* header + mobile nav */
+addEventListener("scroll",()=>$("#hd").classList.toggle("s",scrollY>10),{passive:true});
+$("#bg").onclick=()=>{const o=$("#nv").classList.toggle("open");$("#bg").setAttribute("aria-expanded",o)};
+</script>
 </body>
-
 </html>
