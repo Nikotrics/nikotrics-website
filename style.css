@@ -1991,3 +1991,63 @@ body.auth-page {
     overflow-wrap: anywhere;
   }
 }
+
+/* Password Checklist */
+.pw-rules {
+  list-style: none;
+  margin-top: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  background: var(--sand);
+  border-left: 3px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem 0.75rem;
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--steel);
+  transition: color 0.2s ease;
+}
+
+.rule .box {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  border: 1.5px solid #9ca3af;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.rule.done {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.rule.done .box {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+.rule.done .box::after {
+  content: "✓";
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.field.invalid .pw-rules {
+  border-left-color: var(--red);
+}
+
+@media (max-width: 520px) {
+  .pw-rules {
+    grid-template-columns: 1fr;
+  }
+}
