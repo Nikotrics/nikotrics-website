@@ -93,3 +93,14 @@ npx serve nikotrics-vanilla
 ### 10. 🎬 Scroll Reveal Animations
 - High-performance `IntersectionObserver` triggering smooth staggered fade-in animations on scroll.
 - Works offline with zero third-party animation libraries.
+
+## Nikolink authentication setup
+
+The Nikolink form uses Supabase Auth for password handling and stores profile details in a private `user_profiles` table. Passwords are never written to that table or a spreadsheet; Supabase Auth manages password storage.
+
+1. Create a Supabase project and run [`supabase.sql`](./supabase.sql) in the Supabase SQL Editor. The script creates the profile table, signup trigger, and row-level security policies so signed-in users can read or update only their own profile.
+2. In `nikolink.html`, replace `YOUR_PROJECT_ID` in `SUPABASE_URL` and `YOUR_SUPABASE_PUBLIC_ANON_KEY` in `SUPABASE_ANON_KEY` with your project URL and public anon/publishable key. Never put a service-role key in browser code.
+3. Configure Supabase Auth email confirmation and add the deployed Nikolink URL to the project's allowed redirect URLs.
+4. Serve the site over HTTP(S) (for example with VS Code Live Server). The registration form loads its worldwide university/institute choices from the Hipolabs university directory and requires network access.
+
+Registration requires a name, university/institute, department/program, date of birth, contact number, EDU-domain email, and a password meeting the on-page rules. Password confirmation is checked as the user types. Login errors, including incorrect credentials, are displayed in the status banner.

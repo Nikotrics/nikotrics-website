@@ -22,11 +22,11 @@
       </a>
 
       <div class="brand-copy">
-        <span class="badge">EDU Required</span>
+        <!-- <span class="badge">EDU Required</span> -->
         <h1>Where Engineering Minds Connect.</h1>
         <p>
           Sign in or register using an email address that includes <strong>edu</strong>
-          in its domain—any extension or institution format is welcome.
+          in its domain, every institution is welcome.
         </p>
       </div>
 
@@ -72,7 +72,7 @@
         </header>
 
         <form id="auth-form" novalidate>
-          <!-- Register-only Full Name -->
+          <!-- Register-only profile details -->
           <div class="field register-only hidden" id="name-group">
             <label for="fullname">Full Name</label>
             <input
@@ -81,6 +81,8 @@
               name="fullname"
               placeholder="e.g. Ali Raza"
               autocomplete="name"
+              maxlength="120"
+              required
             />
             <small class="hint" id="name-hint"></small>
           </div>
@@ -99,12 +101,21 @@
               />
               <span class="status-pill" id="email-badge">EDU</span>
             </div>
-            <small class="hint" id="email-hint">
+            <small class="hint" id="email-hint" aria-live="polite">
               Any domain is accepted as long as "edu" is part of the domain.
             </small>
           </div>
 
-          <!-- Register-only Department / Batch -->
+          <div class="field register-only hidden" id="institution-group">
+            <label for="institution">University / Institute</label>
+            <select id="institution" name="institution" required disabled>
+              <option value="">Loading university directory...</option>
+            </select>
+            <small class="hint" id="institution-hint" aria-live="polite">
+              Loading the worldwide university directory...
+            </small>
+          </div>
+
           <div class="field register-only hidden" id="dept-group">
             <label for="department">Department / Program</label>
             <input
@@ -112,6 +123,34 @@
               id="department"
               name="department"
               placeholder="e.g. Electrical Engineering"
+              maxlength="160"
+              required
+            />
+            <small class="hint" id="department-hint"></small>
+          </div>
+
+          <div class="field register-only hidden" id="dob-group">
+            <label for="date-of-birth">Date of Birth</label>
+            <input
+              type="date"
+              id="date-of-birth"
+              name="date-of-birth"
+              autocomplete="bday"
+              required
+            />
+          </div>
+
+          <div class="field register-only hidden" id="contact-group">
+            <label for="contact-number">Contact Number</label>
+            <input
+              type="tel"
+              id="contact-number"
+              name="contact-number"
+              placeholder="+1 555 123 4567"
+              autocomplete="tel"
+              minlength="7"
+              maxlength="24"
+              required
             />
           </div>
 
@@ -170,8 +209,9 @@
               name="confirm-password"
               placeholder="Re-enter your password"
               autocomplete="new-password"
+              required
             />
-            <small class="hint" id="confirm-hint"></small>
+            <small class="hint" id="confirm-hint" aria-live="polite"></small>
           </div>
 
           <button type="submit" class="btn submit-btn" id="submit-btn">
@@ -180,7 +220,7 @@
         </form>
 
         <!-- Feedback Banner -->
-        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        <div class="feedback" id="feedback" role="alert" aria-live="polite"></div>
 
         <p class="switch-prompt">
           <span id="switch-text">Don't have an academic account?</span>
@@ -190,7 +230,12 @@
     </main>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLIC_ANON_KEY";
+    const UNIVERSITY_DIRECTORY_URL = "https://universities.hipolabs.com/search?name=";
+
     const form = document.getElementById("auth-form");
     const tabButtons = document.querySelectorAll(".tab-btn");
     const tabIndicator = document.querySelector(".tab-indicator");
@@ -209,6 +254,11 @@
 
     const nameInput = document.getElementById("fullname");
     const nameHint = document.getElementById("name-hint");
+    const departmentInput = document.getElementById("department");
+    const institutionSelect = document.getElementById("institution");
+    const institutionHint = document.getElementById("institution-hint");
+    const dateOfBirthInput = document.getElementById("date-of-birth");
+    const contactNumberInput = document.getElementById("contact-number");
 
     const pwInput = document.getElementById("password");
     const togglePwBtn = document.getElementById("toggle-pw");
@@ -221,8 +271,19 @@
     const confirmInput = document.getElementById("confirm-password");
     const confirmHint = document.getElementById("confirm-hint");
     const feedback = document.getElementById("feedback");
+    const supabaseConfigured =
+      !SUPABASE_URL.includes("YOUR_PROJECT_ID") &&
+      !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_PUBLIC_ANON_KEY");
+    const supabaseClient =
+      supabaseConfigured && window.supabase
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
 
     let currentMode = "login";
+
+    dateOfBirthInput.max = new Date(
+      Date.now() - new Date().getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 10);
 
     /*
       Accepts any valid-looking email where the domain part contains "edu"
@@ -239,8 +300,9 @@
       if (!/^[a-zA-Z0-9.-]+$/.test(domain)) return false;
 
       const labels = domain.toLowerCase().split(".");
-      return labels.some((label) => label === "edu" || label.startsWith("edu-") || label.endsWith("-edu"));
+      return labels.some((label) => label === "edu";
     }
+    //  || label.startsWith("edu-") || label.endsWith("-edu"))
 
     function checkPasswordRules(pw) {
       const lenOk = pw.length >= 8;
@@ -254,6 +316,127 @@
       ruleSym.classList.toggle("done", symOk);
 
       return lenOk && upperOk && numOk && symOk;
+    }
+
+    function setFieldError(input, message, hint) {
+      const field = input.closest(".field");
+      field.classList.toggle("invalid", Boolean(message));
+      field.classList.toggle("valid", !message);
+      if (hint) hint.textContent = message;
+      return !message;
+    }
+
+    function validateConfirmPassword(showEmpty = false) {
+      if (!confirmInput.value && !showEmpty) {
+        confirmInput.closest(".field").classList.remove("invalid", "valid");
+        confirmHint.textContent = "";
+        return false;
+      }
+
+      const matches = confirmInput.value !== "" && confirmInput.value === pwInput.value;
+      confirmInput.closest(".field").classList.toggle("valid", matches);
+      confirmInput.closest(".field").classList.toggle("invalid", !matches);
+      confirmHint.textContent = matches
+        ? "Passwords match."
+        : confirmInput.value
+          ? "Passwords do not match."
+          : "Please confirm your password.";
+      return matches;
+    }
+
+    async function loadUniversities() {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      try {
+        const response = await fetch(UNIVERSITY_DIRECTORY_URL, {
+          headers: { Accept: "application/json" },
+          signal: controller.signal
+        });
+        if (!response.ok) {
+          throw new Error(`Directory request failed (${response.status}).`);
+        }
+
+        const records = await response.json();
+        if (!Array.isArray(records) || records.length === 0) {
+          throw new Error("The directory returned no universities.");
+        }
+
+        const universities = new Map();
+        records.forEach((record) => {
+          if (!record.name || !record.country) return;
+          const key = `${record.name.trim()}|${record.country.trim()}`;
+          universities.set(key, {
+            name: record.name.trim(),
+            country: record.country.trim()
+          });
+        });
+
+        const options = [...universities.values()].sort((a, b) =>
+          `${a.name} ${a.country}`.localeCompare(`${b.name} ${b.country}`)
+        );
+        if (options.length === 0) {
+          throw new Error("The directory contains no usable university records.");
+        }
+
+        const fragment = document.createDocumentFragment();
+        fragment.append(new Option("Select your university / institute", ""));
+        options.forEach(({ name, country }) => {
+          const option = new Option(`${name} — ${country}`, name);
+          option.dataset.country = country;
+          fragment.append(option);
+        });
+
+        institutionSelect.replaceChildren(fragment);
+        institutionSelect.disabled = false;
+        institutionHint.textContent = `${options.length.toLocaleString()} universities and institutes available. Directory: Hipolabs.`;
+      } catch (error) {
+        institutionSelect.replaceChildren(
+          new Option("University directory unavailable", "")
+        );
+        institutionSelect.disabled = true;
+        institutionHint.textContent =
+          "Could not load the worldwide university directory. Check your connection and refresh before registering.";
+        console.error("Could not load the university directory:", error);
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    function validateRegistrationFields() {
+      let valid = true;
+
+      const nameValid = setFieldError(
+        nameInput,
+        nameInput.value.trim().length >= 2 ? "" : "Please enter your full name.",
+        nameHint
+      );
+      valid = nameValid && valid;
+
+      const departmentValid = setFieldError(
+        departmentInput,
+        departmentInput.value.trim() ? "" : "Department / Program is required.",
+        document.getElementById("department-hint")
+      );
+      valid = departmentValid && valid;
+
+      const institutionValid = institutionSelect.value !== "";
+      institutionSelect.closest(".field").classList.toggle("invalid", !institutionValid);
+      valid = institutionValid && valid;
+
+      const dateValue = dateOfBirthInput.value;
+      const dateValid = Boolean(dateValue) && dateValue <= dateOfBirthInput.max;
+      dateOfBirthInput.closest(".field").classList.toggle("invalid", !dateValid);
+      valid = dateValid && valid;
+
+      const contactValue = contactNumberInput.value.trim();
+      const contactValid =
+        contactValue.length >= 7 &&
+        contactValue.length <= 24 &&
+        /^[+0-9().\-\s]+$/.test(contactValue);
+      contactNumberInput.closest(".field").classList.toggle("invalid", !contactValid);
+      valid = contactValid && valid;
+
+      return valid;
     }
 
     function setMode(mode) {
@@ -282,6 +465,10 @@
       switchBtn.textContent = isRegister ? "Login here" : "Register now";
 
       pwInput.setAttribute("autocomplete", isRegister ? "new-password" : "current-password");
+      if (!isRegister) {
+        confirmInput.closest(".field").classList.remove("invalid", "valid");
+        confirmHint.textContent = "";
+      }
       clearFeedback();
     }
 
@@ -302,7 +489,7 @@
         return false;
       }
 
-      if (hasEduDomain(val)) {
+      if (emailInput.validity.valid && hasEduDomain(val)) {
         field.classList.add("valid");
         field.classList.remove("invalid");
         emailBadge.classList.add("ok");
@@ -319,7 +506,11 @@
     }
 
     emailInput.addEventListener("input", validateEmailField);
-    pwInput.addEventListener("input", () => checkPasswordRules(pwInput.value));
+    pwInput.addEventListener("input", () => {
+      checkPasswordRules(pwInput.value);
+      if (confirmInput.value) validateConfirmPassword();
+    });
+    confirmInput.addEventListener("input", () => validateConfirmPassword());
 
     tabButtons.forEach((btn) =>
       btn.addEventListener("click", () => setMode(btn.dataset.mode))
@@ -340,57 +531,138 @@
       togglePwBtn.setAttribute("aria-label", hidden ? "Hide password" : "Show password");
     });
 
-    form.addEventListener("submit", (e) => {
+    forgotLink.addEventListener("click", async (event) => {
+      event.preventDefault();
+      clearFeedback();
+      if (!emailInput.value.trim() || !emailInput.validity.valid) {
+        showFeedback("Enter your account email first.", "error");
+        emailInput.focus();
+        return;
+      }
+      if (!supabaseClient) {
+        showFeedback("Supabase is not configured. Add the project URL and public anon key first.", "error");
+        return;
+      }
+
+      try {
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(
+          emailInput.value.trim(),
+          { redirectTo: window.location.href.split("?")[0] }
+        );
+        if (error) {
+          showFeedback("We couldn't send a reset email. Check your Supabase email settings and try again.", "error");
+          console.error("Password reset request failed:", error);
+          return;
+        }
+        showFeedback("If an account exists for that email, a password reset link has been sent.", "success");
+      } catch (error) {
+        showFeedback("We couldn't reach the password reset service. Check your connection and try again.", "error");
+        console.error("Password reset request failed:", error);
+      }
+    });
+
+    function showFeedback(message, type) {
+      feedback.className = `feedback show ${type}`;
+      feedback.textContent = message;
+    }
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearFeedback();
 
-      let ok = true;
-
-      if (!validateEmailField()) {
-        ok = false;
-      }
-
-      if (currentMode === "register") {
-        const nameField = nameInput.closest(".field");
-        if (nameInput.value.trim().length < 2) {
-          nameField.classList.add("invalid");
-          nameHint.textContent = "Please enter your full name.";
-          ok = false;
-        } else {
-          nameField.classList.remove("invalid");
-          nameHint.textContent = "";
-        }
-      }
+      let valid = validateEmailField();
 
       const pwField = pwInput.closest(".field");
-      const pwValid = checkPasswordRules(pwInput.value);
-      if (!pwValid) {
-        pwField.classList.add("invalid");
-        ok = false;
-      } else {
-        pwField.classList.remove("invalid");
-      }
+      const passwordValid = currentMode === "register"
+        ? checkPasswordRules(pwInput.value)
+        : pwInput.value.length > 0;
+      pwField.classList.toggle("invalid", !passwordValid);
+      valid = passwordValid && valid;
 
       if (currentMode === "register") {
-        const confirmField = confirmInput.closest(".field");
-        if (confirmInput.value !== pwInput.value || !confirmInput.value) {
-          confirmField.classList.add("invalid");
-          confirmHint.textContent = "Passwords do not match.";
-          ok = false;
-        } else {
-          confirmField.classList.remove("invalid");
-          confirmHint.textContent = "";
-        }
+        valid = validateRegistrationFields() && valid;
+        valid = validateConfirmPassword(true) && valid;
       }
 
-      if (!ok) return;
+      if (!valid) {
+        showFeedback("Please correct the highlighted fields before continuing.", "error");
+        return;
+      }
 
-      feedback.classList.add("show", "success");
-      feedback.textContent =
-        currentMode === "register"
-          ? `Form ready for ${emailInput.value.trim()}. Connect an email API (like EmailJS or your backend) to deliver the real verification code.`
-          : `Input validated for ${emailInput.value.trim()}. Connect your authentication backend to complete sign-in.`;
+      if (!supabaseConfigured) {
+        showFeedback("Supabase is not configured yet. Add your project URL and public anon key in nikolink.html.", "error");
+        return;
+      }
+      if (!supabaseClient) {
+        showFeedback("Supabase could not load. Check your connection and reload the page.", "error");
+        return;
+      }
+
+      const originalLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = currentMode === "register" ? "Creating account..." : "Signing in...";
+
+      try {
+        if (currentMode === "register") {
+          const selectedInstitution =
+            institutionSelect.options[institutionSelect.selectedIndex];
+          const { data, error } = await supabaseClient.auth.signUp({
+            email: emailInput.value.trim(),
+            password: pwInput.value,
+            options: {
+              data: {
+                full_name: nameInput.value.trim(),
+                department: departmentInput.value.trim(),
+                institution_name: institutionSelect.value,
+                institution_country: selectedInstitution.dataset.country,
+                date_of_birth: dateOfBirthInput.value,
+                contact_number: contactNumberInput.value.trim()
+              }
+            }
+          });
+
+          if (error) {
+            showFeedback(error.message, "error");
+            return;
+          }
+
+          showFeedback(
+            data.session
+              ? "Your account has been created and your profile saved."
+              : "Account created. Check your email to confirm your address before signing in.",
+            "success"
+          );
+          return;
+        }
+
+        const { error } = await supabaseClient.auth.signInWithPassword({
+          email: emailInput.value.trim(),
+          password: pwInput.value
+        });
+
+        if (error) {
+          if (error.code === "invalid_credentials" || /invalid login credentials/i.test(error.message)) {
+            showFeedback("Incorrect email or password. Please try again.", "error");
+          } else if (error.code === "email_not_confirmed") {
+            showFeedback("Please confirm your email address before signing in.", "error");
+          } else {
+            showFeedback("We couldn't complete sign in. Check your Supabase configuration and try again.", "error");
+            console.error("Supabase sign-in failed:", error);
+          }
+          return;
+        }
+
+        showFeedback("You are signed in successfully.", "success");
+      } catch (error) {
+        showFeedback("We couldn't reach the authentication service. Check your connection and try again.", "error");
+        console.error("Authentication request failed:", error);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
     });
+
+    loadUniversities();
   </script>
 </body>
 </html>
