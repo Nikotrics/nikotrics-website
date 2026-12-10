@@ -276,7 +276,7 @@
                 type="password"
                 id="password"
                 name="password"
-                placeholder="At least 8 chars, A-Z, 0-9, symbol"
+                placeholder=""
                 autocomplete="current-password"
                 required
               />
@@ -1014,6 +1014,9 @@
       switchBtn.textContent = isRegister ? "Login here" : "Register now";
 
       pwInput.setAttribute("autocomplete", isRegister ? "new-password" : "current-password");
+      pwInput.placeholder = isRegister
+        ? "At least 8 chars, A-Z, 0-9, symbol"
+        : "Enter your password";
       if (!isRegister) {
         confirmInput.closest(".field").classList.remove("invalid", "valid");
         confirmHint.textContent = "";
