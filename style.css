@@ -1904,9 +1904,48 @@ body.auth-page {
 }
 
 .auth-page .dropdown-chevron {
-  font-size: 1.15rem;
-  line-height: 1;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0;
+  line-height: 0;
   flex-shrink: 0;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.auth-page .dropdown-chevron::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.auth-page .custom-dropdown-trigger[aria-expanded="true"] .dropdown-chevron {
+  transform: rotate(180deg);
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.auth-page .custom-dropdown-trigger:hover .dropdown-chevron {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.auth-page .custom-dropdown-trigger[aria-expanded="true"]:hover .dropdown-chevron {
+  background: var(--red2);
+  border-color: var(--red2);
 }
 
 .auth-page .custom-dropdown-menu {
@@ -2117,7 +2156,7 @@ body.auth-page {
 }
 
 .auth-page .phone-input {
-  --country-code-width: 220px;
+  --country-code-width: 100px;
   --phone-number-width: minmax(0, 1fr);
   display: grid;
   grid-template-columns: var(--country-code-width) var(--phone-number-width);
@@ -2278,6 +2317,45 @@ body.auth-page {
 
 .auth-page .field.valid .hint {
   color: var(--ok);
+}
+
+.auth-page .consent-group {
+  padding: 0.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.auth-page .consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: var(--ink);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.auth-page .consent-label input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 0.12rem;
+  accent-color: var(--red);
+  flex-shrink: 0;
+}
+
+.auth-page .consent-label a {
+  color: var(--red);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.auth-page .consent-group.invalid {
+  border-color: var(--red);
+}
+
+.auth-page .consent-group.invalid .hint {
+  color: var(--red);
+  font-weight: 600;
 }
 
 /* Submit Button */

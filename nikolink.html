@@ -115,7 +115,7 @@
             <div class="custom-dropdown institution-dropdown" id="institution-dropdown">
               <button type="button" class="custom-dropdown-trigger" id="institution-trigger" aria-haspopup="listbox" aria-expanded="false" disabled>
                 <span>Loading university directory...</span>
-                <span class="dropdown-chevron" aria-hidden="true">⌄</span>
+                <span class="dropdown-chevron" aria-hidden="true"></span>
               </button>
               <div class="custom-dropdown-menu" id="institution-menu" role="listbox" hidden>
                 <input class="custom-dropdown-search" id="institution-search" type="text" placeholder="Search university..." autocomplete="off" />
@@ -205,7 +205,7 @@
             <div class="custom-dropdown department-dropdown" id="department-dropdown">
               <button type="button" class="custom-dropdown-trigger" id="department-trigger" aria-haspopup="listbox" aria-expanded="false">
                 <span>Select your department / program</span>
-                <span class="dropdown-chevron" aria-hidden="true">⌄</span>
+                <span class="dropdown-chevron" aria-hidden="true"></span>
               </button>
               <div class="custom-dropdown-menu" id="department-menu" role="listbox" hidden>
                 <input class="custom-dropdown-search" id="department-search" type="text" placeholder="Search department..." autocomplete="off" />
@@ -244,7 +244,7 @@
                 <button type="button" class="custom-dropdown-trigger" id="country-code-trigger" aria-haspopup="listbox" aria-expanded="false">
                     <img src="https://flagcdn.com/w40/pk.png" alt="Pakistan" />
                     <strong>+92</strong>
-                  <span class="dropdown-chevron" aria-hidden="true">⌄</span>
+                  <span class="dropdown-chevron" aria-hidden="true"></span>
                 </button>
                 <div class="custom-dropdown-menu country-code-menu" id="country-code-menu" role="listbox" hidden>
                   <input class="custom-dropdown-search" id="country-code-search" type="text" placeholder="Search country..." autocomplete="off" />
@@ -325,6 +325,24 @@
             <small class="hint" id="confirm-hint" aria-live="polite"></small>
           </div>
 
+          <div class="consent-group register-only hidden" id="consent-group">
+            <label class="consent-label" for="accept-terms">
+              <input
+                type="checkbox"
+                id="accept-terms"
+                name="accept-terms"
+                required
+              />
+              <span>
+                I agree to the
+                <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                and
+                <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms of Service</a>.
+              </span>
+            </label>
+            <small class="hint" id="consent-hint" aria-live="polite"></small>
+          </div>
+
           <button type="submit" class="btn submit-btn" id="submit-btn">
             Login to Nikolink
           </button>
@@ -394,6 +412,8 @@
 
     const confirmInput = document.getElementById("confirm-password");
     const confirmHint = document.getElementById("confirm-hint");
+    const acceptTerms = document.getElementById("accept-terms");
+    const consentHint = document.getElementById("consent-hint");
     const feedback = document.getElementById("feedback");
     const supabaseConfigured =
       !SUPABASE_URL.includes("YOUR_PROJECT_ID") &&
@@ -538,6 +558,15 @@
           ? "Passwords do not match."
           : "Please confirm your password.";
       return matches;
+    }
+
+    function validateConsent() {
+      const consentValid = acceptTerms.checked;
+      acceptTerms.closest(".consent-group").classList.toggle("invalid", !consentValid);
+      consentHint.textContent = consentValid
+        ? ""
+        : "You must accept the Privacy Policy and Terms of Service.";
+      return consentValid;
     }
 
     function closeCustomDropdown(trigger, menu) {
@@ -870,7 +899,6 @@
               const chevron = document.createElement("span");
               chevron.className = "dropdown-chevron";
               chevron.setAttribute("aria-hidden", "true");
-              chevron.textContent = "⌄";
               countryCodeTrigger.append(flagImage, dialText, chevron);
               closeCustomDropdown(countryCodeTrigger, countryCodeMenu);
             });
@@ -1095,6 +1123,7 @@
       pwRules.style.removeProperty("display");
     });
     confirmInput.addEventListener("input", () => validateConfirmPassword());
+    acceptTerms.addEventListener("change", validateConsent);
     form.addEventListener("keydown", (event) => {
       if (event.key !== "Enter") return;
       if (
@@ -1176,6 +1205,7 @@
       if (currentMode === "register") {
         valid = validateRegistrationFields() && valid;
         valid = validateConfirmPassword(true) && valid;
+        valid = validateConsent() && valid;
       }
 
       if (!valid) {
