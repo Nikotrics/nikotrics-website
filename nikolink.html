@@ -10,6 +10,8 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
+  <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/css/intlTelInput.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="auth-page">
@@ -206,26 +208,14 @@
 
           <div class="field register-only hidden" id="contact-group">
             <label for="contact-number">Contact Number</label>
-            <div class="phone-input">
-              <select
-                id="country-code"
-                name="country-code"
-                aria-label="Country calling code"
-                required
-              >
-                <option value="+92">🇵🇰 Pakistan (+92)</option>
-              </select>
-              <input
-                type="tel"
-                id="contact-number"
-                name="contact-number"
-                placeholder="300 1234567"
-                autocomplete="tel"
-                minlength="7"
-                maxlength="24"
-                required
-              />
-            </div>
+            <input
+              type="tel"
+              id="contact-number"
+              name="contact-number"
+              placeholder="300 1234567"
+              autocomplete="tel"
+              required
+            />
             <small class="hint" id="contact-hint"></small>
           </div>
 
@@ -306,11 +296,11 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/intlTelInput.min.js"></script>
   <script>
     const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
     const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLIC_ANON_KEY";
-    const UNIVERSITY_DIRECTORY_URL = "https://universities.hipolabs.com/search";
-    const COUNTRY_DIRECTORY_URL = "https://cdn.jsdelivr.net/npm/world-countries@5.1.0/countries.json";
 
     const form = document.getElementById("auth-form");
     const tabButtons = document.querySelectorAll(".tab-btn");
@@ -335,7 +325,6 @@
     const institutionHint = document.getElementById("institution-hint");
     const dateOfBirthInput = document.getElementById("date-of-birth");
     const contactNumberInput = document.getElementById("contact-number");
-    const countryCodeSelect = document.getElementById("country-code");
 
     const pwInput = document.getElementById("password");
     const togglePwBtn = document.getElementById("toggle-pw");
@@ -360,6 +349,7 @@
     const brandPanel = document.querySelector(".brand-panel");
     const brandCopy = document.getElementById("brand-copy");
     let brandFramePending = false;
+    let institutionTomSelect = null;
 
     function updateBrandFloat() {
       brandFramePending = false;
@@ -452,63 +442,29 @@
       return matches;
     }
 
-    const FALLBACK_UNIVERSITIES = [
-      ["University of Oxford", "United Kingdom"],
-      ["University of Cambridge", "United Kingdom"],
-      ["Imperial College London", "United Kingdom"],
-      ["University College London", "United Kingdom"],
-      ["Massachusetts Institute of Technology", "United States"],
-      ["Stanford University", "United States"],
-      ["Harvard University", "United States"],
-      ["University of California, Berkeley", "United States"],
-      ["National University of Sciences and Technology", "Pakistan"],
-      ["COMSATS University Islamabad", "Pakistan"],
-      ["University of Engineering and Technology Lahore", "Pakistan"],
-      ["FAST National University", "Pakistan"],
-      ["University of the Punjab", "Pakistan"],
-      ["Quaid-i-Azam University", "Pakistan"],
-      ["Lahore University of Management Sciences", "Pakistan"],
-      ["Indian Institute of Technology Delhi", "India"],
-      ["Indian Institute of Science", "India"],
-      ["University of Delhi", "India"],
-      ["University of Toronto", "Canada"],
-      ["University of British Columbia", "Canada"],
-      ["McGill University", "Canada"],
-      ["University of Melbourne", "Australia"],
-      ["University of Sydney", "Australia"],
-      ["Australian National University", "Australia"],
-      ["University of Auckland", "New Zealand"],
-      ["University of Tokyo", "Japan"],
-      ["Seoul National University", "South Korea"],
-      ["National University of Singapore", "Singapore"],
-      ["Nanyang Technological University", "Singapore"],
-      ["University of Hong Kong", "Hong Kong"],
-      ["Tsinghua University", "China"],
-      ["Peking University", "China"],
-      ["ETH Zurich", "Switzerland"],
-      ["University of Heidelberg", "Germany"],
-      ["Technical University of Munich", "Germany"],
-      ["Sorbonne University", "France"],
-      ["University of Amsterdam", "Netherlands"],
-      ["University of Copenhagen", "Denmark"],
-      ["King Abdulaziz University", "Saudi Arabia"],
-      ["King Saud University", "Saudi Arabia"],
-      ["United Arab Emirates University", "United Arab Emirates"],
-      ["Qatar University", "Qatar"],
-      ["University of Cape Town", "South Africa"],
-      ["University of Nairobi", "Kenya"],
-      ["Cairo University", "Egypt"],
-      ["Universidade de Sao Paulo", "Brazil"],
-      ["Universidad Nacional Autonoma de Mexico", "Mexico"]
-    ];
-
     async function loadUniversities() {
-      const universities = new Map();
-      FALLBACK_UNIVERSITIES.forEach(([name, country]) => {
-        universities.set(`${name}|${country}`, { name, country });
-      });
+      institutionSelect.disabled = true;
+      institutionHint.textContent = "Loading worldwide university directory...";
 
-      function renderUniversities(sourceLabel) {
+      try {
+        const response = await fetch("world_universities_and_domains.json");
+        if (!response.ok) {
+          throw new Error(`University dataset request failed (${response.status}).`);
+        }
+
+        const records = await response.json();
+        if (!Array.isArray(records) || records.length === 0) {
+          throw new Error("The university dataset is empty.");
+        }
+
+        const universities = new Map();
+        records.forEach((record) => {
+          if (!record.name) return;
+          const name = record.name.trim();
+          const country = (record.country || "Unknown").trim();
+          if (name) universities.set(`${name}|${country}`, { name, country });
+        });
+
         const options = [...universities.values()].sort((a, b) =>
           `${a.name} ${a.country}`.localeCompare(`${b.name} ${b.country}`)
         );
@@ -519,118 +475,64 @@
           option.dataset.country = country;
           fragment.append(option);
         });
+
         institutionSelect.replaceChildren(fragment);
         institutionSelect.disabled = false;
         institutionHint.textContent =
-          `${options.length.toLocaleString()} universities available (${sourceLabel}).`;
-      }
+          `${options.length.toLocaleString()} universities and institutes available.`;
 
-      renderUniversities("built-in directory");
-
-      try {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 15000);
-        const response = await fetch(UNIVERSITY_DIRECTORY_URL, {
-          headers: { Accept: "application/json" },
-          signal: controller.signal
-        });
-        clearTimeout(timeout);
-        if (!response.ok) throw new Error(`Directory request failed (${response.status}).`);
-
-        const records = await response.json();
-        if (!Array.isArray(records)) throw new Error("Invalid university directory response.");
-
-        records.forEach((record) => {
-          if (!record.name || !record.country) return;
-          const name = record.name.trim();
-          const country = record.country.trim();
-          if (name && country) universities.set(`${name}|${country}`, { name, country });
-        });
-
-        if (universities.size > FALLBACK_UNIVERSITIES.length) {
-          renderUniversities("worldwide directory");
+        if (window.TomSelect) {
+          institutionTomSelect = new TomSelect("#institution", {
+            options: options.map(({ name, country }) => ({
+              value: name,
+              text: `${name} — ${country}`,
+              country
+            })),
+            maxOptions: 50,
+            create: true,
+            placeholder: "Type to search your university...",
+            onChange(value) {
+              if (!value) return;
+              const selected = institutionTomSelect.options[value];
+              const nativeOption = [...institutionSelect.options].find(
+                (option) => option.value === value
+              );
+              if (nativeOption) nativeOption.dataset.country =
+                selected ? selected.country : "Unknown";
+            }
+          });
         }
       } catch (error) {
+        institutionSelect.replaceChildren(
+          new Option("University directory unavailable", "")
+        );
+        institutionSelect.disabled = true;
         institutionHint.textContent =
-          `${universities.size.toLocaleString()} universities available (built-in directory). Live directory could not be reached.`;
-        console.warn("Worldwide university directory could not be reached:", error);
+          "Could not load world_universities_and_domains.json.";
+        console.error("Could not load the university directory:", error);
       }
     }
 
-    async function loadCountryCodes() {
-      const fallbackCountries = [
-        ["PK", "🇵🇰", "Pakistan", "+92"],
-        ["US", "🇺🇸", "United States", "+1"],
-        ["GB", "🇬🇧", "United Kingdom", "+44"],
-        ["IN", "🇮🇳", "India", "+91"],
-        ["AU", "🇦🇺", "Australia", "+61"],
-        ["CA", "🇨🇦", "Canada", "+1"],
-        ["AE", "🇦🇪", "United Arab Emirates", "+971"],
-        ["SA", "🇸🇦", "Saudi Arabia", "+966"],
-        ["DE", "🇩🇪", "Germany", "+49"],
-        ["FR", "🇫🇷", "France", "+33"],
-        ["CN", "🇨🇳", "China", "+86"],
-        ["JP", "🇯🇵", "Japan", "+81"],
-        ["SG", "🇸🇬", "Singapore", "+65"],
-        ["MY", "🇲🇾", "Malaysia", "+60"],
-        ["BD", "🇧🇩", "Bangladesh", "+880"],
-        ["NZ", "🇳🇿", "New Zealand", "+64"]
-      ];
+    let phoneInput = null;
 
-      function renderCountryCodes(countries) {
-        const fragment = document.createDocumentFragment();
-        fragment.append(new Option("Select country code", ""));
-        countries
-          .sort((a, b) => a.name.localeCompare(b.name))
-          .forEach(({ flag, name, dial }) => {
-            fragment.append(new Option(`${flag} ${name} (${dial})`, dial));
-          });
-        countryCodeSelect.replaceChildren(fragment);
-        const pakistan = [...countryCodeSelect.options].find(
-          (option) => option.text.startsWith("🇵🇰")
-        );
-        if (pakistan) pakistan.selected = true;
+    function initPhoneInput() {
+      if (!window.intlTelInput) {
+        console.warn("intl-tel-input could not load.");
+        return;
       }
 
-      renderCountryCodes(
-        fallbackCountries.map(([, flag, name, dial]) => ({ flag, name, dial }))
-      );
-
-      try {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 10000);
-        const response = await fetch(COUNTRY_DIRECTORY_URL, { signal: controller.signal });
-        clearTimeout(timeout);
-        if (!response.ok) throw new Error(`Country request failed (${response.status}).`);
-
-        const countries = await response.json();
-        if (!Array.isArray(countries)) throw new Error("Invalid country directory response.");
-
-        const countryOptions = [];
-        countries.forEach((country) => {
-          const root = country.idd && country.idd.root;
-          const suffixes = country.idd && country.idd.suffixes;
-          if (!root || !Array.isArray(suffixes) || suffixes.length === 0) return;
-
-          suffixes.forEach((suffix) => {
-            countryOptions.push({
-              name: country.name.common,
-              flag: country.flag || "",
-              dial: `${root}${suffix}`
-            });
-          });
-        });
-
-        if (countryOptions.length > 0) {
-          const unique = new Map();
-          countryOptions.forEach((country) =>
-            unique.set(`${country.name}|${country.dial}`, country)
-          );
-          renderCountryCodes([...unique.values()]);
-        }
-      } catch (error) {
-        console.warn("Could not load the live country directory:", error);
-      }
+      phoneInput = window.intlTelInput(contactNumberInput, {
+        initialCountry: "auto",
+        strictMode: true,
+        geoIpLookup(callback) {
+          fetch("https://ipapi.co/json")
+            .then((response) => response.json())
+            .then((data) => callback((data.country_code || "PK").toLowerCase()))
+            .catch(() => callback("pk"));
+        },
+        utilsScript:
+          "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js"
+      });
     }
 
     function validateRegistrationFields() {
@@ -659,20 +561,14 @@
       dateOfBirthInput.closest(".field").classList.toggle("invalid", !dateValid);
       valid = dateValid && valid;
 
-      const contactValue = contactNumberInput.value.trim();
-      const countryCode = countryCodeSelect.value;
-      const nationalNumber = contactValue.replace(/[\s().-]/g, "");
-      const contactValid =
-        Boolean(countryCode) &&
-        nationalNumber.length >= 7 &&
-        nationalNumber.length <= 15 &&
-        /^\d+$/.test(nationalNumber);
+      const contactValid = phoneInput
+        ? phoneInput.isValidNumber()
+        : contactNumberInput.value.trim().length >= 7;
       contactNumberInput.closest(".field").classList.toggle("invalid", !contactValid);
-      countryCodeSelect.closest(".field").classList.toggle("invalid", !countryCode);
       const contactHint = document.getElementById("contact-hint");
       contactHint.textContent = contactValid
-        ? "Contact number looks valid."
-        : "Select a country code and enter a valid local phone number.";
+        ? "Valid international contact number."
+        : "Select a country flag and enter a valid phone number.";
       contactHint.closest(".field").classList.toggle("valid", contactValid);
       valid = contactValid && valid;
 
@@ -846,8 +742,9 @@
         if (currentMode === "register") {
           const selectedInstitution =
             institutionSelect.options[institutionSelect.selectedIndex];
-          const fullContactNumber =
-            `${countryCodeSelect.value}${contactNumberInput.value.trim().replace(/[\s().-]/g, "")}`;
+          const fullContactNumber = phoneInput
+            ? phoneInput.getNumber()
+            : contactNumberInput.value.trim();
           const { data, error } = await supabaseClient.auth.signUp({
             email: emailInput.value.trim(),
             password: pwInput.value,
@@ -856,7 +753,7 @@
                 full_name: nameInput.value.trim(),
                 department: departmentInput.value.trim(),
                 institution_name: institutionSelect.value,
-                institution_country: selectedInstitution.dataset.country,
+                institution_country: selectedInstitution.dataset.country || "Unknown",
                 date_of_birth: dateOfBirthInput.value,
                 contact_number: fullContactNumber
               }
@@ -905,7 +802,7 @@
     });
 
     loadUniversities();
-    loadCountryCodes();
+    initPhoneInput();
   </script>
 </body>
 </html>

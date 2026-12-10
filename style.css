@@ -1729,8 +1729,11 @@ body.auth-page {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-top: auto;
-  align-self: flex-end;
+  position: absolute;
+  left: clamp(2rem, 5vw, 4.5rem);
+  right: clamp(2rem, 5vw, 4.5rem);
+  bottom: clamp(2rem, 5vw, 4.5rem);
+  z-index: 3;
 }
 
 .auth-page .domain-examples code {
@@ -1861,15 +1864,54 @@ body.auth-page {
   min-height: 2.9rem;
 }
 
-.auth-page .phone-input {
-  display: grid;
-  grid-template-columns: minmax(150px, 0.42fr) 1fr;
-  gap: 0.55rem;
+.auth-page .ts-wrapper {
+  width: 100%;
 }
 
-.auth-page .phone-input select {
-  min-width: 0;
-  height: 100%;
+.auth-page .ts-control {
+  min-height: 2.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.75rem 0.9rem;
+  font: 400 0.98rem var(--body);
+  background: #fff;
+}
+
+.auth-page .ts-wrapper.focus .ts-control,
+.auth-page .ts-wrapper.input-active .ts-control {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(20, 22, 26, 0.08);
+}
+
+.auth-page .ts-dropdown {
+  border-radius: 0;
+  border-color: var(--line);
+  font: 400 0.92rem var(--body);
+  max-height: 260px;
+}
+
+.auth-page .ts-dropdown .active {
+  background: var(--sand);
+  color: var(--ink);
+}
+
+.auth-page .iti {
+  width: 100%;
+  display: block;
+}
+
+.auth-page .iti input {
+  padding-left: 52px;
+}
+
+.auth-page .iti__country-container {
+  z-index: 4;
+}
+
+.auth-page .iti__dropdown-content {
+  max-height: 260px;
+  border-radius: 0;
 }
 
 .auth-page .field input:focus,
@@ -2036,10 +2078,18 @@ body.auth-page {
     position: relative;
     height: auto;
     padding: 2rem 1.5rem;
+    min-height: 420px;
   }
 
   .auth-page .brand-copy {
     margin: 1.5rem 0;
+  }
+
+  .auth-page .domain-examples {
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 1.5rem;
   }
 
   .auth-page .brand-copy h1 {
@@ -2107,7 +2157,4 @@ body.auth-page {
     grid-template-columns: 1fr;
   }
 
-  .auth-page .phone-input {
-    grid-template-columns: 1fr;
-  }
 }
