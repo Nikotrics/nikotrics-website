@@ -489,6 +489,7 @@
               country
             })),
             maxOptions: 50,
+            maxItems: 1,
             create: true,
             placeholder: "Type to search your university...",
             onChange(value) {
@@ -524,6 +525,7 @@
       phoneInput = window.intlTelInput(contactNumberInput, {
         initialCountry: "auto",
         strictMode: true,
+        showSelectedDialCode: true,
         geoIpLookup(callback) {
           fetch("https://ipapi.co/json")
             .then((response) => response.json())

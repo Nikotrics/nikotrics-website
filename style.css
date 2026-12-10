@@ -1869,13 +1869,29 @@ body.auth-page {
 }
 
 .auth-page .ts-control {
-  min-height: 2.9rem;
+  height: 46px;
+  min-height: 46px;
+  max-height: 46px;
+  overflow: hidden;
   border: 1.5px solid var(--line);
   border-radius: 0;
   box-shadow: none;
-  padding: 0.75rem 0.9rem;
+  padding: 0.68rem 0.9rem;
   font: 400 0.98rem var(--body);
   background: #fff;
+}
+
+.auth-page .ts-control .item,
+.auth-page .ts-control input {
+  height: 26px;
+  line-height: 26px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.auth-page .ts-control input {
+  min-width: 120px;
 }
 
 .auth-page .ts-wrapper.focus .ts-control,
@@ -1902,11 +1918,45 @@ body.auth-page {
 }
 
 .auth-page .iti input {
-  padding-left: 52px;
+  height: 46px;
+  padding-left: 82px;
 }
 
 .auth-page .iti__country-container {
   z-index: 4;
+}
+
+.auth-page .iti__selected-flag {
+  width: 70px;
+  min-width: 70px;
+  height: 46px;
+  justify-content: center;
+  gap: 7px;
+  border-right: 1px solid var(--line);
+  background: #f8f8f7;
+}
+
+.auth-page .iti__selected-flag .iti__globe,
+.auth-page .iti__flag {
+  transform: scale(1.22);
+  transform-origin: center;
+}
+
+.auth-page .iti__selected-dial-code {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.auth-page .iti__country {
+  min-height: 36px;
+  padding: 8px 10px;
+  font: 400 0.9rem var(--body);
+}
+
+.auth-page .iti__country-list {
+  min-width: 280px;
+  max-height: 260px;
 }
 
 .auth-page .iti__dropdown-content {
