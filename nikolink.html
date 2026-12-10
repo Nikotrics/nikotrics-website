@@ -10,7 +10,6 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -110,9 +109,20 @@
 
           <div class="field register-only hidden" id="institution-group">
             <label for="institution">University / Institute</label>
-            <select id="institution" name="institution" required disabled>
+            <select id="institution" name="institution" required disabled hidden>
               <option value="">Loading university directory...</option>
             </select>
+            <div class="custom-dropdown institution-dropdown" id="institution-dropdown">
+              <button type="button" class="custom-dropdown-trigger" id="institution-trigger" aria-haspopup="listbox" aria-expanded="false" disabled>
+                <span>Loading university directory...</span>
+                <span class="dropdown-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div class="custom-dropdown-menu" id="institution-menu" role="listbox" hidden>
+                <input class="custom-dropdown-search" id="institution-search" type="text" placeholder="Search university..." autocomplete="off" />
+                <div class="custom-dropdown-options" id="institution-options"></div>
+              </div>
+            </div>
+            <a class="missing-selection-link" href="contact.html">Can't see your institution? Contact us</a>
             <small class="hint" id="institution-hint" aria-live="polite">
               Loading the worldwide university directory...
             </small>
@@ -120,7 +130,7 @@
 
           <div class="field register-only hidden" id="dept-group">
             <label for="department">Department / Program</label>
-            <select id="department" name="department" required>
+            <select id="department" name="department" required hidden>
               <option value="">Select your department / program</option>
               <optgroup label="Engineering">
                 <option>Architectural Engineering</option>
@@ -191,8 +201,18 @@
                 <option>Urban and Regional Planning</option>
                 <option>Other</option>
               </optgroup>
-              <option value="__contact_department__">Can't see your department? Contact us</option>
             </select>
+            <div class="custom-dropdown department-dropdown" id="department-dropdown">
+              <button type="button" class="custom-dropdown-trigger" id="department-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span>Select your department / program</span>
+                <span class="dropdown-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div class="custom-dropdown-menu" id="department-menu" role="listbox" hidden>
+                <input class="custom-dropdown-search" id="department-search" type="text" placeholder="Search department..." autocomplete="off" />
+                <div class="custom-dropdown-options" id="department-options"></div>
+              </div>
+            </div>
+            <a class="missing-selection-link" href="contact.html">Can't see your department? Contact us</a>
             <small class="hint" id="department-hint"></small>
           </div>
 
@@ -203,6 +223,7 @@
               id="date-of-birth"
               name="date-of-birth"
               autocomplete="bday"
+              aria-label="Select date of birth"
               required
             />
           </div>
@@ -215,9 +236,21 @@
                 name="country-code"
                 aria-label="Country code"
                 required
+                hidden
               >
                 <option value="+92">🇵🇰 Pakistan (+92)</option>
               </select>
+              <div class="custom-dropdown country-code-dropdown" id="country-code-dropdown">
+                <button type="button" class="custom-dropdown-trigger" id="country-code-trigger" aria-haspopup="listbox" aria-expanded="false">
+                    <img src="https://flagcdn.com/w40/pk.png" alt="Pakistan" />
+                    <strong>+92</strong>
+                  <span class="dropdown-chevron" aria-hidden="true">⌄</span>
+                </button>
+                <div class="custom-dropdown-menu country-code-menu" id="country-code-menu" role="listbox" hidden>
+                  <input class="custom-dropdown-search" id="country-code-search" type="text" placeholder="Search country..." autocomplete="off" />
+                  <div class="custom-dropdown-options" id="country-code-options"></div>
+                </div>
+              </div>
               <input
                 type="tel"
                 id="contact-number"
@@ -309,7 +342,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
   <script>
     const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
     const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLIC_ANON_KEY";
@@ -338,8 +370,17 @@
     const dateOfBirthInput = document.getElementById("date-of-birth");
     const contactNumberInput = document.getElementById("contact-number");
     const countryCodeSelect = document.getElementById("country-code");
+    const institutionTrigger = document.getElementById("institution-trigger");
+    const institutionMenu = document.getElementById("institution-menu");
+    const institutionSearch = document.getElementById("institution-search");
+    const institutionOptions = document.getElementById("institution-options");
+    const countryCodeTrigger = document.getElementById("country-code-trigger");
+    const countryCodeMenu = document.getElementById("country-code-menu");
+    const countryCodeSearch = document.getElementById("country-code-search");
+    const countryCodeOptions = document.getElementById("country-code-options");
 
     const pwInput = document.getElementById("password");
+    const pwRules = document.getElementById("pw-rules");
     const togglePwBtn = document.getElementById("toggle-pw");
 
     const ruleLen = document.getElementById("rule-len");
@@ -363,17 +404,15 @@
     const brandCopy = document.getElementById("brand-copy");
     const domainExamples = document.querySelector(".domain-examples");
     let brandFramePending = false;
-    let institutionTomSelect = null;
-    let countryCodeTomSelect = null;
 
     // Left-panel Y-motion settings
     const LEFT_PANEL_MOTION = {
       scrollStart: 0,      // Scroll position where movement begins
       scrollEnd: 900,      // Scroll position where movement stops
-      brandStartY: -200,      // Brand copy starting Y position in pixels
-      brandEndY: -53,      // Brand copy ending Y position in pixels
-      domainStartY: -200,     // Domain examples starting Y position in pixels
-      domainEndY: -53,     // Domain examples ending Y position in pixels
+      brandStartY: -257,      // Brand copy starting Y position in pixels
+      brandEndY: -82,      // Brand copy ending Y position in pixels
+      domainStartY: -257,     // Domain examples starting Y position in pixels
+      domainEndY: -82,     // Domain examples ending Y position in pixels
       maxTilt: 1.5
     };
 
@@ -422,9 +461,21 @@
     window.addEventListener("resize", requestBrandFloat);
     updateBrandFloat();
 
-    dateOfBirthInput.max = new Date(
-      Date.now() - new Date().getTimezoneOffset() * 60000
-    ).toISOString().slice(0, 10);
+    function getEighteenYearsAgo() {
+      const today = new Date();
+      const year = today.getFullYear() - 18;
+      const month = String(today.getMonth() + 1).padStart(2, "0");
+      const day = String(today.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    dateOfBirthInput.max = getEighteenYearsAgo();
+
+    dateOfBirthInput.addEventListener("click", () => {
+      if (typeof dateOfBirthInput.showPicker === "function") {
+        dateOfBirthInput.showPicker();
+      }
+    });
 
     /*
       Accepts any valid-looking email where the domain part contains "edu"
@@ -485,6 +536,109 @@
       return matches;
     }
 
+    function closeCustomDropdown(trigger, menu) {
+      menu.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+
+      const search = menu.querySelector(".custom-dropdown-search");
+      if (search) {
+        search.value = "";
+        search.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    }
+
+    function openCustomDropdown(trigger, menu) {
+      document.querySelectorAll(".custom-dropdown-menu").forEach((openMenu) => {
+        if (openMenu !== menu) {
+          const openTrigger = openMenu.closest(".custom-dropdown")?.querySelector(".custom-dropdown-trigger");
+          if (openTrigger) closeCustomDropdown(openTrigger, openMenu);
+        }
+      });
+      menu.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      const search = menu.querySelector(".custom-dropdown-search");
+      search?.focus();
+    }
+
+    function handleDropdownKeyboard(event, optionsContainer) {
+      const visibleOptions = [...optionsContainer.querySelectorAll(
+        ".custom-dropdown-option:not([hidden])"
+      )];
+      if (visibleOptions.length === 0) return;
+
+      let selectedIndex = visibleOptions.findIndex((option) =>
+        option.classList.contains("keyboard-match")
+      );
+
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        selectedIndex = selectedIndex < visibleOptions.length - 1
+          ? selectedIndex + 1
+          : 0;
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        selectedIndex = selectedIndex > 0
+          ? selectedIndex - 1
+          : visibleOptions.length - 1;
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        const selected = selectedIndex >= 0
+          ? visibleOptions[selectedIndex]
+          : visibleOptions[0];
+        selected?.click();
+        return;
+      } else {
+        return;
+      }
+
+      visibleOptions.forEach((option) =>
+        option.classList.remove("keyboard-match")
+      );
+      const selected = visibleOptions[selectedIndex];
+      selected.classList.add("keyboard-match");
+      selected.scrollIntoView({ block: "nearest" });
+    }
+
+    institutionTrigger.addEventListener("click", () => {
+      if (institutionMenu.hidden) openCustomDropdown(institutionTrigger, institutionMenu);
+      else closeCustomDropdown(institutionTrigger, institutionMenu);
+    });
+
+    institutionTrigger.addEventListener("keydown", (event) => {
+      if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        openCustomDropdown(institutionTrigger, institutionMenu);
+        institutionSearch.value += event.key;
+        institutionSearch.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+
+    countryCodeTrigger.addEventListener("click", () => {
+      if (countryCodeMenu.hidden) openCustomDropdown(countryCodeTrigger, countryCodeMenu);
+      else closeCustomDropdown(countryCodeTrigger, countryCodeMenu);
+    });
+
+    countryCodeTrigger.addEventListener("keydown", (event) => {
+      if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        openCustomDropdown(countryCodeTrigger, countryCodeMenu);
+        countryCodeSearch.value += event.key;
+        countryCodeSearch.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".custom-dropdown")) {
+        closeCustomDropdown(institutionTrigger, institutionMenu);
+        closeCustomDropdown(countryCodeTrigger, countryCodeMenu);
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      closeCustomDropdown(institutionTrigger, institutionMenu);
+      closeCustomDropdown(countryCodeTrigger, countryCodeMenu);
+    });
+
     async function loadUniversities() {
       institutionSelect.disabled = true;
       institutionHint.textContent = "Loading worldwide university directory...";
@@ -518,48 +672,61 @@
           option.dataset.country = country;
           fragment.append(option);
         });
-        fragment.append(
-          new Option("Can't see your institution? Contact us", "__contact_institution__")
-        );
 
         institutionSelect.replaceChildren(fragment);
         institutionSelect.disabled = false;
+        institutionTrigger.disabled = false;
+        institutionTrigger.querySelector("span").textContent = "Select your university / institute";
+        institutionOptions.replaceChildren();
+        institutionSearch.value = "";
+        let institutionRenderFrame = null;
+
+        function renderInstitutionMatches(query = "") {
+          const normalized = query.trim().toLowerCase();
+          const matches = normalized
+            ? options.filter(({ name }) => {
+                return name.toLowerCase().startsWith(normalized);
+              }).slice(0, 50)
+            : options.slice(0, 50);
+
+          const fragment = document.createDocumentFragment();
+          matches.forEach(({ name, country }) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "custom-dropdown-option";
+            button.dataset.value = name;
+            button.dataset.country = country;
+            button.textContent = `${name} — ${country}`;
+            button.addEventListener("click", () => {
+              institutionSelect.value = name;
+              const nativeOption = [...institutionSelect.options].find(
+                (option) => option.value === name
+              );
+              if (nativeOption) nativeOption.selected = true;
+              institutionTrigger.querySelector("span").textContent =
+                `${name} — ${country}`;
+              closeCustomDropdown(institutionTrigger, institutionMenu);
+            });
+            fragment.append(button);
+          });
+          institutionOptions.replaceChildren(fragment);
+          institutionOptions.querySelector(".custom-dropdown-option")
+            ?.classList.add("keyboard-match");
+        }
+
+        renderInstitutionMatches();
+        institutionSearch.oninput = () => {
+          if (institutionRenderFrame) cancelAnimationFrame(institutionRenderFrame);
+          institutionRenderFrame = requestAnimationFrame(() =>
+            renderInstitutionMatches(institutionSearch.value)
+          );
+        };
+        institutionSearch.onkeydown = (event) => {
+          handleDropdownKeyboard(event, institutionOptions);
+        };
         institutionHint.textContent =
           `${options.length.toLocaleString()} universities and institutes available.`;
 
-        if (window.TomSelect) {
-          institutionTomSelect = new TomSelect("#institution", {
-            options: [
-              ...options.map(({ name, country }) => ({
-                value: name,
-                text: `${name} — ${country}`,
-                country
-              })),
-              {
-                value: "__contact_institution__",
-                text: "Can't see your institution? Contact us",
-                country: "Unknown"
-              }
-            ],
-            maxOptions: 50,
-            maxItems: 1,
-            create: true,
-            placeholder: "Type to search your university...",
-            onChange(value) {
-              if (!value) return;
-              if (value === "__contact_institution__") {
-                window.location.href = "contact.html";
-                return;
-              }
-              const selected = institutionTomSelect.options[value];
-              const nativeOption = [...institutionSelect.options].find(
-                (option) => option.value === value
-              );
-              if (nativeOption) nativeOption.dataset.country =
-                selected ? selected.country : "Unknown";
-            }
-          });
-        }
       } catch (error) {
         institutionSelect.replaceChildren(
           new Option("University directory unavailable", "")
@@ -611,37 +778,62 @@
           (option) => option.value === "+92"
         );
         if (pakistanOption) pakistanOption.selected = true;
+        countryCodeOptions.replaceChildren();
+        let countryRenderFrame = null;
 
-        if (countryCodeTomSelect) {
-          countryCodeTomSelect.destroy();
-          countryCodeTomSelect = null;
-        }
-
-        if (window.TomSelect) {
-          countryCodeTomSelect = new TomSelect("#country-code", {
-            options: countries.map(({ code, flag, name, dial }) => ({
-              value: dial,
-              text: `${flag} ${name} (${dial})`,
-              code,
-              flag,
-              name,
-              dial
-            })),
-            maxOptions: 50,
-            maxItems: 1,
-            sortField: { field: "name", direction: "asc" },
-            placeholder: "Select country",
-            render: {
-              option(data) {
-                return `<div class="country-code-option"><span class="fi fi-${(data.code || "").toLowerCase()} country-code-flag" aria-hidden="true"></span><span class="country-code-name">${data.name}</span><strong>${data.dial}</strong></div>`;
-              },
-              item(data) {
-                return `<div class="country-code-item"><span class="fi fi-${(data.code || "").toLowerCase()} country-code-flag" aria-hidden="true"></span><strong>${data.dial}</strong></div>`;
-              }
-            }
+        function renderCountryMatches(query = "") {
+          const normalized = query.trim().toLowerCase();
+          const matches = countries
+            .filter(({ code, name, dial }) =>
+              !normalized ||
+              name.toLowerCase().includes(normalized) ||
+              dial.includes(normalized)
+            )
+            .slice(0, 50);
+          const fragment = document.createDocumentFragment();
+          matches.forEach(({ code, name, dial }) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "custom-dropdown-option country-code-option";
+            button.dataset.value = dial;
+            button.innerHTML =
+              `<img class="country-code-flag" src="https://flagcdn.com/w40/${code.toLowerCase()}.png" alt="${name}" />` +
+              `<span class="country-code-name">${name}</span>` +
+              `<strong>${dial}</strong>`;
+            button.addEventListener("click", () => {
+              countryCodeSelect.value = dial;
+              countryCodeTrigger.replaceChildren();
+              const flagImage = document.createElement("img");
+              flagImage.src = `https://flagcdn.com/w40/${code.toLowerCase()}.png`;
+              flagImage.alt = name;
+              flagImage.className = "country-code-trigger-flag";
+              const dialText = document.createElement("strong");
+              dialText.textContent = dial;
+              const chevron = document.createElement("span");
+              chevron.className = "dropdown-chevron";
+              chevron.setAttribute("aria-hidden", "true");
+              chevron.textContent = "⌄";
+              countryCodeTrigger.append(flagImage, dialText, chevron);
+              closeCustomDropdown(countryCodeTrigger, countryCodeMenu);
+            });
+            fragment.append(button);
           });
-          countryCodeTomSelect.setValue("+92");
+          countryCodeOptions.replaceChildren(fragment);
+          countryCodeOptions.querySelector(".custom-dropdown-option")
+            ?.classList.add("keyboard-match");
         }
+
+        renderCountryMatches();
+        countryCodeSearch.value = "";
+        countryCodeSearch.oninput = () => {
+          if (countryRenderFrame) cancelAnimationFrame(countryRenderFrame);
+          countryRenderFrame = requestAnimationFrame(() =>
+            renderCountryMatches(countryCodeSearch.value)
+          );
+        };
+        countryCodeSearch.onkeydown = (event) => {
+          handleDropdownKeyboard(event, countryCodeOptions);
+        };
       };
 
       const fallbackOptions = fallbackCountries.map(([code, flag, name, dial]) =>
@@ -694,23 +886,30 @@
 
       const departmentValid = setFieldError(
         departmentInput,
-        departmentInput.value &&
-        departmentInput.value !== "__contact_department__"
-          ? ""
-          : "Department / Program is required.",
+        departmentInput.value ? "" : "Department / Program is required.",
         document.getElementById("department-hint")
       );
       valid = departmentValid && valid;
 
-      const institutionValid =
-        institutionSelect.value !== "" &&
-        institutionSelect.value !== "__contact_institution__";
+      const institutionValid = institutionSelect.value !== "";
       institutionSelect.closest(".field").classList.toggle("invalid", !institutionValid);
       valid = institutionValid && valid;
 
       const dateValue = dateOfBirthInput.value;
       const dateValid = Boolean(dateValue) && dateValue <= dateOfBirthInput.max;
-      dateOfBirthInput.closest(".field").classList.toggle("invalid", !dateValid);
+      const dateField = dateOfBirthInput.closest(".field");
+      dateField.classList.toggle("invalid", !dateValid);
+      dateField.classList.toggle("valid", dateValid);
+
+      let dateHint = dateField.querySelector(".hint");
+      if (!dateHint) {
+        dateHint = document.createElement("small");
+        dateHint.className = "hint";
+        dateField.append(dateHint);
+      }
+      dateHint.textContent = dateValid
+        ? "Age requirement met."
+        : "You must be at least 18 years old.";
       valid = dateValid && valid;
 
       const nationalNumber = contactNumberInput.value.replace(/[\s().-]/g, "");
@@ -739,8 +938,11 @@
       });
 
       tabIndicator.style.transform = isRegister ? "translateX(100%)" : "translateX(0%)";
+      tabIndicator.style.backgroundColor = isRegister ? "var(--red)" : "#14161a";
 
       registerFields.forEach((el) => el.classList.toggle("hidden", !isRegister));
+      pwRules.classList.add("hidden");
+      pwRules.style.removeProperty("display");
       forgotLink.classList.toggle("hidden", isRegister);
 
       titleEl.textContent = isRegister ? "Create academic account" : "Welcome back";
@@ -805,16 +1007,43 @@
             : `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`;
       contactNumberInput.value = formatted;
     });
-    departmentInput.addEventListener("change", () => {
-      if (departmentInput.value === "__contact_department__") {
-        window.location.href = "contact.html";
-      }
-    });
     pwInput.addEventListener("input", () => {
       checkPasswordRules(pwInput.value);
       if (confirmInput.value) validateConfirmPassword();
     });
+    pwInput.addEventListener("focus", () => {
+      if (currentMode === "register") {
+        pwRules.classList.remove("hidden");
+        pwRules.style.display = "grid";
+      }
+    });
+    pwInput.addEventListener("blur", () => {
+      const passwordIsEmpty = pwInput.value.length === 0;
+      const passwordIsValid = checkPasswordRules(pwInput.value);
+
+      if (currentMode === "register" && !passwordIsEmpty && !passwordIsValid) {
+        pwInput.closest(".field").classList.add("invalid");
+        pwRules.classList.remove("hidden");
+        pwRules.style.display = "grid";
+        window.setTimeout(() => pwInput.focus(), 0);
+        return;
+      }
+
+      pwInput.closest(".field").classList.toggle("invalid", !passwordIsEmpty && !passwordIsValid);
+      pwRules.classList.add("hidden");
+      pwRules.style.removeProperty("display");
+    });
     confirmInput.addEventListener("input", () => validateConfirmPassword());
+    form.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+      if (
+        event.target === institutionSearch ||
+        event.target === countryCodeSearch
+      ) {
+        return;
+      }
+      event.preventDefault();
+    });
 
     tabButtons.forEach((btn) =>
       btn.addEventListener("click", () => setMode(btn.dataset.mode))
