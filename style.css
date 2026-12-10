@@ -1729,6 +1729,8 @@ body.auth-page {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
+  margin-top: auto;
+  align-self: flex-end;
 }
 
 .auth-page .domain-examples code {
@@ -1859,6 +1861,17 @@ body.auth-page {
   min-height: 2.9rem;
 }
 
+.auth-page .phone-input {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.42fr) 1fr;
+  gap: 0.55rem;
+}
+
+.auth-page .phone-input select {
+  min-width: 0;
+  height: 100%;
+}
+
 .auth-page .field input:focus,
 .auth-page .field select:focus {
   outline: none;
@@ -1919,6 +1932,14 @@ body.auth-page {
 
 .auth-page .field.valid input {
   border-color: var(--ok);
+}
+
+.auth-page .field.valid select {
+  border-color: var(--ok);
+}
+
+.auth-page .field.invalid select {
+  border-color: var(--red);
 }
 
 .auth-page .field.valid .hint {
@@ -2083,6 +2104,10 @@ body.auth-page {
 
 @media (max-width: 520px) {
   .auth-page .pw-rules {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-page .phone-input {
     grid-template-columns: 1fr;
   }
 }

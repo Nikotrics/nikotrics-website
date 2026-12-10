@@ -118,14 +118,78 @@
 
           <div class="field register-only hidden" id="dept-group">
             <label for="department">Department / Program</label>
-            <input
-              type="text"
-              id="department"
-              name="department"
-              placeholder="e.g. Electrical Engineering"
-              maxlength="160"
-              required
-            />
+            <select id="department" name="department" required>
+              <option value="">Select your department / program</option>
+              <optgroup label="Engineering">
+                <option>Architectural Engineering</option>
+                <option>Aerospace Engineering</option>
+                <option>Automotive Engineering</option>
+                <option>Civil Engineering</option>
+                <option>Computer Engineering</option>
+                <option>Electrical Engineering</option>
+                <option>Electronics Engineering</option>
+                <option>Environmental Engineering</option>
+                <option>Industrial Engineering</option>
+                <option>Mechanical Engineering</option>
+                <option>Mechatronics Engineering</option>
+                <option>Petroleum Engineering</option>
+                <option>Software Engineering</option>
+                <option>Telecommunications Engineering</option>
+              </optgroup>
+              <optgroup label="Computer and Information Science">
+                <option>Artificial Intelligence</option>
+                <option>Computer Science</option>
+                <option>Cybersecurity</option>
+                <option>Data Science</option>
+                <option>Information Systems</option>
+                <option>Information Technology</option>
+                <option>Software Development</option>
+              </optgroup>
+              <optgroup label="Science">
+                <option>Biology</option>
+                <option>Chemistry</option>
+                <option>Environmental Science</option>
+                <option>Mathematics</option>
+                <option>Physics</option>
+                <option>Statistics</option>
+              </optgroup>
+              <optgroup label="Business and Management">
+                <option>Accounting</option>
+                <option>Business Administration</option>
+                <option>Economics</option>
+                <option>Finance</option>
+                <option>Human Resource Management</option>
+                <option>Management Sciences</option>
+                <option>Marketing</option>
+                <option>Supply Chain Management</option>
+              </optgroup>
+              <optgroup label="Humanities and Social Sciences">
+                <option>Architecture</option>
+                <option>Design</option>
+                <option>Education</option>
+                <option>English Language and Literature</option>
+                <option>International Relations</option>
+                <option>Law</option>
+                <option>Media and Communication</option>
+                <option>Psychology</option>
+                <option>Sociology</option>
+              </optgroup>
+              <optgroup label="Health and Medical">
+                <option>Dentistry</option>
+                <option>Medicine</option>
+                <option>Nursing</option>
+                <option>Pharmacy</option>
+                <option>Public Health</option>
+                <option>Veterinary Science</option>
+              </optgroup>
+              <optgroup label="Other">
+                <option>Agriculture</option>
+                <option>Arts</option>
+                <option>Political Science</option>
+                <option>Urban and Regional Planning</option>
+                <option>Other</option>
+              </optgroup>
+            </select>
             <small class="hint" id="department-hint"></small>
           </div>
 
@@ -142,16 +206,27 @@
 
           <div class="field register-only hidden" id="contact-group">
             <label for="contact-number">Contact Number</label>
-            <input
-              type="tel"
-              id="contact-number"
-              name="contact-number"
-              placeholder="+1 555 123 4567"
-              autocomplete="tel"
-              minlength="7"
-              maxlength="24"
-              required
-            />
+            <div class="phone-input">
+              <select
+                id="country-code"
+                name="country-code"
+                aria-label="Country calling code"
+                required
+              >
+                <option value="+92">🇵🇰 Pakistan (+92)</option>
+              </select>
+              <input
+                type="tel"
+                id="contact-number"
+                name="contact-number"
+                placeholder="300 1234567"
+                autocomplete="tel"
+                minlength="7"
+                maxlength="24"
+                required
+              />
+            </div>
+            <small class="hint" id="contact-hint"></small>
           </div>
 
           <!-- Password -->
@@ -234,7 +309,8 @@
   <script>
     const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
     const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLIC_ANON_KEY";
-    const UNIVERSITY_DIRECTORY_URL = "https://universities.hipolabs.com/search?name=";
+    const UNIVERSITY_DIRECTORY_URL = "https://universities.hipolabs.com/search";
+    const COUNTRY_DIRECTORY_URL = "https://cdn.jsdelivr.net/npm/world-countries@5.1.0/countries.json";
 
     const form = document.getElementById("auth-form");
     const tabButtons = document.querySelectorAll(".tab-btn");
@@ -259,6 +335,7 @@
     const institutionHint = document.getElementById("institution-hint");
     const dateOfBirthInput = document.getElementById("date-of-birth");
     const contactNumberInput = document.getElementById("contact-number");
+    const countryCodeSelect = document.getElementById("country-code");
 
     const pwInput = document.getElementById("password");
     const togglePwBtn = document.getElementById("toggle-pw");
@@ -375,40 +452,66 @@
       return matches;
     }
 
+    const FALLBACK_UNIVERSITIES = [
+      ["University of Oxford", "United Kingdom"],
+      ["University of Cambridge", "United Kingdom"],
+      ["Imperial College London", "United Kingdom"],
+      ["University College London", "United Kingdom"],
+      ["Massachusetts Institute of Technology", "United States"],
+      ["Stanford University", "United States"],
+      ["Harvard University", "United States"],
+      ["University of California, Berkeley", "United States"],
+      ["National University of Sciences and Technology", "Pakistan"],
+      ["COMSATS University Islamabad", "Pakistan"],
+      ["University of Engineering and Technology Lahore", "Pakistan"],
+      ["FAST National University", "Pakistan"],
+      ["University of the Punjab", "Pakistan"],
+      ["Quaid-i-Azam University", "Pakistan"],
+      ["Lahore University of Management Sciences", "Pakistan"],
+      ["Indian Institute of Technology Delhi", "India"],
+      ["Indian Institute of Science", "India"],
+      ["University of Delhi", "India"],
+      ["University of Toronto", "Canada"],
+      ["University of British Columbia", "Canada"],
+      ["McGill University", "Canada"],
+      ["University of Melbourne", "Australia"],
+      ["University of Sydney", "Australia"],
+      ["Australian National University", "Australia"],
+      ["University of Auckland", "New Zealand"],
+      ["University of Tokyo", "Japan"],
+      ["Seoul National University", "South Korea"],
+      ["National University of Singapore", "Singapore"],
+      ["Nanyang Technological University", "Singapore"],
+      ["University of Hong Kong", "Hong Kong"],
+      ["Tsinghua University", "China"],
+      ["Peking University", "China"],
+      ["ETH Zurich", "Switzerland"],
+      ["University of Heidelberg", "Germany"],
+      ["Technical University of Munich", "Germany"],
+      ["Sorbonne University", "France"],
+      ["University of Amsterdam", "Netherlands"],
+      ["University of Copenhagen", "Denmark"],
+      ["King Abdulaziz University", "Saudi Arabia"],
+      ["King Saud University", "Saudi Arabia"],
+      ["United Arab Emirates University", "United Arab Emirates"],
+      ["Qatar University", "Qatar"],
+      ["University of Cape Town", "South Africa"],
+      ["University of Nairobi", "Kenya"],
+      ["Cairo University", "Egypt"],
+      ["Universidade de Sao Paulo", "Brazil"],
+      ["Universidad Nacional Autonoma de Mexico", "Mexico"]
+    ];
+
     async function loadUniversities() {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 15000);
-      try {
-        const response = await fetch(UNIVERSITY_DIRECTORY_URL, {
-          headers: { Accept: "application/json" },
-          signal: controller.signal
-        });
-        if (!response.ok) {
-          throw new Error(`Directory request failed (${response.status}).`);
-        }
+      const universities = new Map();
+      FALLBACK_UNIVERSITIES.forEach(([name, country]) => {
+        universities.set(`${name}|${country}`, { name, country });
+      });
 
-        const records = await response.json();
-        if (!Array.isArray(records) || records.length === 0) {
-          throw new Error("The directory returned no universities.");
-        }
-
-        const universities = new Map();
-        records.forEach((record) => {
-          if (!record.name || !record.country) return;
-          const key = `${record.name.trim()}|${record.country.trim()}`;
-          universities.set(key, {
-            name: record.name.trim(),
-            country: record.country.trim()
-          });
-        });
-
+      function renderUniversities(sourceLabel) {
         const options = [...universities.values()].sort((a, b) =>
           `${a.name} ${a.country}`.localeCompare(`${b.name} ${b.country}`)
         );
-        if (options.length === 0) {
-          throw new Error("The directory contains no usable university records.");
-        }
-
         const fragment = document.createDocumentFragment();
         fragment.append(new Option("Select your university / institute", ""));
         options.forEach(({ name, country }) => {
@@ -416,20 +519,117 @@
           option.dataset.country = country;
           fragment.append(option);
         });
-
         institutionSelect.replaceChildren(fragment);
         institutionSelect.disabled = false;
-        institutionHint.textContent = `${options.length.toLocaleString()} universities and institutes available. Directory: Hipolabs.`;
-      } catch (error) {
-        institutionSelect.replaceChildren(
-          new Option("University directory unavailable", "")
-        );
-        institutionSelect.disabled = true;
         institutionHint.textContent =
-          "Could not load the worldwide university directory. Check your connection and refresh before registering.";
-        console.error("Could not load the university directory:", error);
-      } finally {
+          `${options.length.toLocaleString()} universities available (${sourceLabel}).`;
+      }
+
+      renderUniversities("built-in directory");
+
+      try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15000);
+        const response = await fetch(UNIVERSITY_DIRECTORY_URL, {
+          headers: { Accept: "application/json" },
+          signal: controller.signal
+        });
         clearTimeout(timeout);
+        if (!response.ok) throw new Error(`Directory request failed (${response.status}).`);
+
+        const records = await response.json();
+        if (!Array.isArray(records)) throw new Error("Invalid university directory response.");
+
+        records.forEach((record) => {
+          if (!record.name || !record.country) return;
+          const name = record.name.trim();
+          const country = record.country.trim();
+          if (name && country) universities.set(`${name}|${country}`, { name, country });
+        });
+
+        if (universities.size > FALLBACK_UNIVERSITIES.length) {
+          renderUniversities("worldwide directory");
+        }
+      } catch (error) {
+        institutionHint.textContent =
+          `${universities.size.toLocaleString()} universities available (built-in directory). Live directory could not be reached.`;
+        console.warn("Worldwide university directory could not be reached:", error);
+      }
+    }
+
+    async function loadCountryCodes() {
+      const fallbackCountries = [
+        ["PK", "🇵🇰", "Pakistan", "+92"],
+        ["US", "🇺🇸", "United States", "+1"],
+        ["GB", "🇬🇧", "United Kingdom", "+44"],
+        ["IN", "🇮🇳", "India", "+91"],
+        ["AU", "🇦🇺", "Australia", "+61"],
+        ["CA", "🇨🇦", "Canada", "+1"],
+        ["AE", "🇦🇪", "United Arab Emirates", "+971"],
+        ["SA", "🇸🇦", "Saudi Arabia", "+966"],
+        ["DE", "🇩🇪", "Germany", "+49"],
+        ["FR", "🇫🇷", "France", "+33"],
+        ["CN", "🇨🇳", "China", "+86"],
+        ["JP", "🇯🇵", "Japan", "+81"],
+        ["SG", "🇸🇬", "Singapore", "+65"],
+        ["MY", "🇲🇾", "Malaysia", "+60"],
+        ["BD", "🇧🇩", "Bangladesh", "+880"],
+        ["NZ", "🇳🇿", "New Zealand", "+64"]
+      ];
+
+      function renderCountryCodes(countries) {
+        const fragment = document.createDocumentFragment();
+        fragment.append(new Option("Select country code", ""));
+        countries
+          .sort((a, b) => a.name.localeCompare(b.name))
+          .forEach(({ flag, name, dial }) => {
+            fragment.append(new Option(`${flag} ${name} (${dial})`, dial));
+          });
+        countryCodeSelect.replaceChildren(fragment);
+        const pakistan = [...countryCodeSelect.options].find(
+          (option) => option.text.startsWith("🇵🇰")
+        );
+        if (pakistan) pakistan.selected = true;
+      }
+
+      renderCountryCodes(
+        fallbackCountries.map(([, flag, name, dial]) => ({ flag, name, dial }))
+      );
+
+      try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 10000);
+        const response = await fetch(COUNTRY_DIRECTORY_URL, { signal: controller.signal });
+        clearTimeout(timeout);
+        if (!response.ok) throw new Error(`Country request failed (${response.status}).`);
+
+        const countries = await response.json();
+        if (!Array.isArray(countries)) throw new Error("Invalid country directory response.");
+
+        const countryOptions = [];
+        countries.forEach((country) => {
+          const root = country.idd && country.idd.root;
+          const suffixes = country.idd && country.idd.suffixes;
+          if (!root || !Array.isArray(suffixes) || suffixes.length === 0) return;
+
+          suffixes.forEach((suffix) => {
+            countryOptions.push({
+              name: country.name.common,
+              flag: country.flag || "",
+              dial: `${root}${suffix}`
+            });
+          });
+        });
+
+        if (countryOptions.length > 0) {
+          const unique = new Map();
+          countryOptions.forEach((country) =>
+            unique.set(`${country.name}|${country.dial}`, country)
+          );
+          renderCountryCodes([...unique.values()]);
+        }
+      } catch (error) {
+        console.warn("Could not load the live country directory:", error);
       }
     }
 
@@ -460,11 +660,20 @@
       valid = dateValid && valid;
 
       const contactValue = contactNumberInput.value.trim();
+      const countryCode = countryCodeSelect.value;
+      const nationalNumber = contactValue.replace(/[\s().-]/g, "");
       const contactValid =
-        contactValue.length >= 7 &&
-        contactValue.length <= 24 &&
-        /^[+0-9().\-\s]+$/.test(contactValue);
+        Boolean(countryCode) &&
+        nationalNumber.length >= 7 &&
+        nationalNumber.length <= 15 &&
+        /^\d+$/.test(nationalNumber);
       contactNumberInput.closest(".field").classList.toggle("invalid", !contactValid);
+      countryCodeSelect.closest(".field").classList.toggle("invalid", !countryCode);
+      const contactHint = document.getElementById("contact-hint");
+      contactHint.textContent = contactValid
+        ? "Contact number looks valid."
+        : "Select a country code and enter a valid local phone number.";
+      contactHint.closest(".field").classList.toggle("valid", contactValid);
       valid = contactValid && valid;
 
       return valid;
@@ -637,6 +846,8 @@
         if (currentMode === "register") {
           const selectedInstitution =
             institutionSelect.options[institutionSelect.selectedIndex];
+          const fullContactNumber =
+            `${countryCodeSelect.value}${contactNumberInput.value.trim().replace(/[\s().-]/g, "")}`;
           const { data, error } = await supabaseClient.auth.signUp({
             email: emailInput.value.trim(),
             password: pwInput.value,
@@ -647,7 +858,7 @@
                 institution_name: institutionSelect.value,
                 institution_country: selectedInstitution.dataset.country,
                 date_of_birth: dateOfBirthInput.value,
-                contact_number: contactNumberInput.value.trim()
+                contact_number: fullContactNumber
               }
             }
           });
@@ -694,6 +905,7 @@
     });
 
     loadUniversities();
+    loadCountryCodes();
   </script>
 </body>
 </html>
