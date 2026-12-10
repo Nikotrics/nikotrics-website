@@ -1734,6 +1734,8 @@ body.auth-page {
   right: clamp(2rem, 5vw, 4.5rem);
   bottom: clamp(2rem, 5vw, 4.5rem);
   z-index: 3;
+  will-change: transform;
+  transition: transform 0.08s linear;
 }
 
 .auth-page .domain-examples code {
@@ -1854,6 +1856,7 @@ body.auth-page {
   width: 100%;
   padding: 0.75rem 0.9rem;
   border: 1.5px solid var(--line);
+  border-radius: 10px;
   font: 400 0.98rem var(--body);
   color: var(--ink);
   background: #fff;
@@ -1874,7 +1877,7 @@ body.auth-page {
   max-height: 46px;
   overflow: hidden;
   border: 1.5px solid var(--line);
-  border-radius: 0;
+  border-radius: 10px;
   box-shadow: none;
   padding: 0.68rem 0.9rem;
   font: 400 0.98rem var(--body);
@@ -1901,7 +1904,7 @@ body.auth-page {
 }
 
 .auth-page .ts-dropdown {
-  border-radius: 0;
+  border-radius: 10px;
   border-color: var(--line);
   font: 400 0.92rem var(--body);
   max-height: 260px;
@@ -1912,56 +1915,77 @@ body.auth-page {
   color: var(--ink);
 }
 
-.auth-page .iti {
+.auth-page .phone-input {
+  --country-code-width: 80px;
+  --phone-number-width: minmax(0, 1fr);
+  display: grid;
+  grid-template-columns: var(--country-code-width) var(--phone-number-width);
+  gap: 0.55rem;
   width: 100%;
-  display: block;
 }
 
-.auth-page .iti input {
+.auth-page .phone-input select,
+.auth-page .phone-input input {
   height: 46px;
-  padding-left: 82px;
 }
 
-.auth-page .iti__country-container {
-  z-index: 4;
-}
-
-.auth-page .iti__selected-flag {
-  width: 70px;
-  min-width: 70px;
-  height: 46px;
-  justify-content: center;
-  gap: 7px;
-  border-right: 1px solid var(--line);
-  background: #f8f8f7;
-}
-
-.auth-page .iti__selected-flag .iti__globe,
-.auth-page .iti__flag {
-  transform: scale(1.22);
-  transform-origin: center;
-}
-
-.auth-page .iti__selected-dial-code {
-  font-size: 0.78rem;
+.auth-page .phone-input select {
+  min-width: 0;
+  width: 100%;
+  padding: 0.65rem 0.55rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  color: var(--ink);
 }
 
-.auth-page .iti__country {
-  min-height: 36px;
-  padding: 8px 10px;
-  font: 400 0.9rem var(--body);
+.auth-page .phone-input .ts-wrapper {
+  width: var(--country-code-width);
+  min-width: 0;
 }
 
-.auth-page .iti__country-list {
-  min-width: 280px;
+.auth-page .phone-input .ts-control {
+  height: 46px;
+  min-height: 46px;
+  max-height: 46px;
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.auth-page .country-code-item,
+.auth-page .country-code-option {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.auth-page .country-code-option {
+  min-height: 38px;
+  padding: 0.35rem 0.45rem;
+}
+
+.auth-page .country-code-flag {
+  width: 28px;
+  height: 20px;
+  display: inline-block;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(20, 22, 26, 0.14);
+  background-size: cover;
+  flex-shrink: 0;
+}
+
+.auth-page .country-code-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.auth-page .phone-input .ts-dropdown {
+  min-width: 260px;
   max-height: 260px;
-}
-
-.auth-page .iti__dropdown-content {
-  max-height: 260px;
-  border-radius: 0;
+  border-radius: 10px;
 }
 
 .auth-page .field input:focus,
@@ -2207,4 +2231,13 @@ body.auth-page {
     grid-template-columns: 1fr;
   }
 
+  .auth-page .phone-input {
+    --country-code-width: 100%;
+    --phone-number-width: 1fr;
+    grid-template-columns: 1fr;
+  }
+
+  .auth-page .phone-input .ts-wrapper {
+    width: 100%;
+  }
 }
