@@ -21,7 +21,7 @@
         <span>NIKOLINK</span>
       </a>
 
-      <div class="brand-copy">
+      <div class="brand-copy" id="brand-copy">
         <!-- <span class="badge">EDU Required</span> -->
         <h1>Where Engineering Minds Connect.</h1>
         <p>
@@ -280,6 +280,37 @@
         : null;
 
     let currentMode = "login";
+    const brandPanel = document.querySelector(".brand-panel");
+    const brandCopy = document.getElementById("brand-copy");
+    let brandFramePending = false;
+
+    function updateBrandFloat() {
+      brandFramePending = false;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const desktopLayout = window.matchMedia("(min-width: 861px)").matches;
+
+      if (reduceMotion || !desktopLayout) {
+        brandCopy.style.transform = "";
+        brandPanel.style.setProperty("--brand-tilt", "0deg");
+        return;
+      }
+
+      const offset = Math.max(-20, Math.min(window.scrollY * 0.12, 120));
+      const tilt = Math.max(-1.5, Math.min(window.scrollY * 0.012, 1.5));
+      brandCopy.style.transform =
+        `translate3d(0, ${offset.toFixed(2)}px, 18px) rotateX(${tilt.toFixed(2)}deg)`;
+      brandPanel.style.setProperty("--brand-tilt", `${tilt.toFixed(2)}deg`);
+    }
+
+    function requestBrandFloat() {
+      if (brandFramePending) return;
+      brandFramePending = true;
+      window.requestAnimationFrame(updateBrandFloat);
+    }
+
+    window.addEventListener("scroll", requestBrandFloat, { passive: true });
+    window.addEventListener("resize", requestBrandFloat);
+    updateBrandFloat();
 
     dateOfBirthInput.max = new Date(
       Date.now() - new Date().getTimezoneOffset() * 60000

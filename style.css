@@ -1649,7 +1649,10 @@ body.auth-page {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  position: relative;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  perspective: 1000px;
   overflow: hidden;
 }
 
@@ -1689,6 +1692,13 @@ body.auth-page {
 .auth-page .brand-copy {
   max-width: 46ch;
   margin: 3rem 0;
+  position: relative;
+  z-index: 2;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.08s linear;
+  transform-origin: center;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.12));
 }
 
 .auth-page .badge {
@@ -2002,6 +2012,8 @@ body.auth-page {
   }
 
   .auth-page .brand-panel {
+    position: relative;
+    height: auto;
     padding: 2rem 1.5rem;
   }
 
