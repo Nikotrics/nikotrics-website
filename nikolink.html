@@ -374,6 +374,10 @@
     const institutionMenu = document.getElementById("institution-menu");
     const institutionSearch = document.getElementById("institution-search");
     const institutionOptions = document.getElementById("institution-options");
+    const departmentTrigger = document.getElementById("department-trigger");
+    const departmentMenu = document.getElementById("department-menu");
+    const departmentSearch = document.getElementById("department-search");
+    const departmentOptions = document.getElementById("department-options");
     const countryCodeTrigger = document.getElementById("country-code-trigger");
     const countryCodeMenu = document.getElementById("country-code-menu");
     const countryCodeSearch = document.getElementById("country-code-search");
@@ -409,9 +413,9 @@
     const LEFT_PANEL_MOTION = {
       scrollStart: 0,      // Scroll position where movement begins
       scrollEnd: 900,      // Scroll position where movement stops
-      brandStartY: -257,      // Brand copy starting Y position in pixels
+      brandStartY: -110,      // Brand copy starting Y position in pixels
       brandEndY: -82,      // Brand copy ending Y position in pixels
-      domainStartY: -257,     // Domain examples starting Y position in pixels
+      domainStartY: -110,     // Domain examples starting Y position in pixels
       domainEndY: -82,     // Domain examples ending Y position in pixels
       maxTilt: 1.5
     };
@@ -627,16 +631,70 @@
       }
     });
 
+    const departmentOptionsList = [...departmentInput.options]
+      .filter((option) => option.value)
+      .map((option) => ({
+        name: option.textContent.trim()
+      }));
+
+    function renderDepartmentMatches(query = "") {
+      const normalized = query.trim().toLowerCase();
+      const matches = departmentOptionsList
+        .filter(({ name }) =>
+          !normalized || name.toLowerCase().includes(normalized)
+        )
+        .slice(0, 50);
+
+      const fragment = document.createDocumentFragment();
+      matches.forEach(({ name }) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "custom-dropdown-option";
+        button.textContent = name;
+        button.addEventListener("click", () => {
+          departmentInput.value = name;
+          departmentTrigger.querySelector("span").textContent = name;
+          closeCustomDropdown(departmentTrigger, departmentMenu);
+          departmentInput.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        fragment.append(button);
+      });
+      departmentOptions.replaceChildren(fragment);
+      departmentOptions.querySelector(".custom-dropdown-option")
+        ?.classList.add("keyboard-match");
+    }
+
+    renderDepartmentMatches();
+    departmentSearch.oninput = () => renderDepartmentMatches(departmentSearch.value);
+    departmentSearch.onkeydown = (event) =>
+      handleDropdownKeyboard(event, departmentOptions);
+
+    departmentTrigger.addEventListener("click", () => {
+      if (departmentMenu.hidden) openCustomDropdown(departmentTrigger, departmentMenu);
+      else closeCustomDropdown(departmentTrigger, departmentMenu);
+    });
+
+    departmentTrigger.addEventListener("keydown", (event) => {
+      if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        openCustomDropdown(departmentTrigger, departmentMenu);
+        departmentSearch.value += event.key;
+        departmentSearch.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+
     document.addEventListener("click", (event) => {
       if (!event.target.closest(".custom-dropdown")) {
         closeCustomDropdown(institutionTrigger, institutionMenu);
         closeCustomDropdown(countryCodeTrigger, countryCodeMenu);
+        closeCustomDropdown(departmentTrigger, departmentMenu);
       }
     });
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
       closeCustomDropdown(institutionTrigger, institutionMenu);
       closeCustomDropdown(countryCodeTrigger, countryCodeMenu);
+      closeCustomDropdown(departmentTrigger, departmentMenu);
     });
 
     async function loadUniversities() {

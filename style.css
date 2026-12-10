@@ -1638,7 +1638,9 @@ body.auth-page {
 .auth-page .auth-shell {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  --left-panel-width: 59%;
+  --right-panel-width: 41%;
+  grid-template-columns: var(--left-panel-width) var(--right-panel-width);
 }
 
 /* Left Brand Side */
