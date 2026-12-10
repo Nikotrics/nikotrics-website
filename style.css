@@ -1638,8 +1638,8 @@ body.auth-page {
 .auth-page .auth-shell {
   min-height: 100vh;
   display: grid;
-  --left-panel-width: 59%;
-  --right-panel-width: 41%;
+  --left-panel-width: 41%;
+  --right-panel-width: 59%;
   grid-template-columns: var(--left-panel-width) var(--right-panel-width);
 }
 
