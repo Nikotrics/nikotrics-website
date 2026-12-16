@@ -97,7 +97,7 @@
                 id="email"
                 name="email"
                 placeholder="you@university.edu.pk"
-                autocomplete="email"
+                autocomplete="username"
                 required
               />
               <span class="status-pill" id="email-badge">EDU</span>
@@ -1149,6 +1149,10 @@
       feedback.textContent = message;
     }
 
+    if (params.get("registered") === "1") {
+      showFeedback("Registration complete. Please log in with your new account.", "success");
+    }
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearFeedback();
@@ -1205,7 +1209,8 @@
             return;
           }
 
-          showFeedback("Your account has been created and you are signed in.", "success");
+          form.reset();
+          window.location.replace(`${window.location.pathname}?mode=login&registered=1`);
           return;
         }
 
@@ -1222,6 +1227,19 @@
         if (!response.ok) {
           showFeedback(result.error || "Sign-in failed. Please try again.", "error");
           return;
+        }
+
+        if ("PasswordCredential" in window && navigator.credentials?.store) {
+          try {
+            await navigator.credentials.store(
+              new window.PasswordCredential({
+                id: emailInput.value.trim(),
+                password: pwInput.value
+              })
+            );
+          } catch (error) {
+            console.warn("The browser could not save these sign-in credentials:", error);
+          }
         }
 
         showFeedback("You are signed in successfully.", "success");

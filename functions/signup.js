@@ -1,6 +1,5 @@
 import {
   createSalt,
-  createSession,
   hasEduDomain,
   hashPassword,
   jsonResponse,
@@ -96,12 +95,7 @@ export async function onRequestPost({ request, env }) {
       .first();
     if (!user) throw new Error("Created account profile could not be loaded.");
 
-    const setCookie = await createSession(request, env.DB, userId);
-    return jsonResponse(
-      { success: true, user },
-      201,
-      { "Set-Cookie": setCookie }
-    );
+    return jsonResponse({ success: true, user }, 201);
   } catch (error) {
     if (String(error).includes("UNIQUE constraint failed")) {
       return jsonResponse({ success: false, error: "An account with this email already exists." }, 409);
