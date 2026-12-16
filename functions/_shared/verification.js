@@ -52,3 +52,26 @@ export async function sendVerificationCode(env, email, code) {
     throw new Error(`DeoMail send failed (${emailResponse.status}): ${errorText.slice(0, 500)}`);
   }
 }
+
+export function describeEmailDeliveryError(error) {
+  const match = error instanceof Error && /^DeoMail send failed \((\d{3})\)/.exec(error.message);
+  if (!match) {
+    return "Could not contact DeoMail. Check the Cloudflare Worker logs and try again.";
+  }
+
+  const status = Number(match[1]);
+  if (status === 401) {
+    return "DeoMail rejected the API key (401). Check that DEOMAIL_API_KEY contains an active key.";
+  }
+  if (status === 403) {
+    return "DeoMail rejected the sender (403). Verify the sender address and domain in DeoMail.";
+  }
+  if (status === 400 || status === 422) {
+    return `DeoMail rejected the email request (HTTP ${status}). Check the sender format and request fields.`;
+  }
+  if (status === 429) {
+    return "DeoMail rate-limited the request (429). Wait before requesting another code.";
+  }
+
+  return `DeoMail returned HTTP ${status}. Check its delivery logs and try again.`;
+}

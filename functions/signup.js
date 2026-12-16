@@ -1,6 +1,7 @@
 import {
   createVerificationCode,
   createVerificationSalt,
+  describeEmailDeliveryError,
   hashVerificationCode,
   PENDING_REGISTRATION_TTL_MS,
   sendVerificationCode,
@@ -161,7 +162,7 @@ export async function onRequestPost({ request, env }) {
         .prepare("DELETE FROM nikolink_signup_verifications WHERE email = ?")
         .bind(email)
         .run();
-      return jsonResponse({ success: false, error: "We couldn't send a verification code. Please try again later." }, 502);
+      return jsonResponse({ success: false, error: describeEmailDeliveryError(error) }, 502);
     }
 
     return jsonResponse({ success: true, message: "A 6-digit verification code has been sent. It expires in 5 minutes." }, 202);

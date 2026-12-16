@@ -1,6 +1,7 @@
 import {
   createVerificationCode,
   createVerificationSalt,
+  describeEmailDeliveryError,
   hashVerificationCode,
   PENDING_REGISTRATION_TTL_MS,
   sendVerificationCode,
@@ -70,6 +71,6 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ success: true, message: "A new verification code has been sent." });
   } catch (error) {
     console.error("Verification code resend failed:", error);
-    return jsonResponse({ success: false, error: "We couldn't send a new code. Please try again later." }, 502);
+    return jsonResponse({ success: false, error: describeEmailDeliveryError(error) }, 502);
   }
 }
