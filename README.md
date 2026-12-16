@@ -101,7 +101,7 @@ Nikolink authentication uses Cloudflare Pages Functions and a Cloudflare D1 data
 1. Create a D1 database in the Cloudflare dashboard.
 2. Run the SQL files in [`migrations/`](./migrations/) once each, in numeric order, in the D1 database's SQL console.
 3. In your Pages project, open **Settings → Functions → D1 database bindings** and bind that database with the variable name `DB`. Redeploy the Pages project after adding the binding.
-4. Deploy the site as a Cloudflare Pages project with the repository root as its output directory so the `functions/` routes are deployed.
+4. Deploy as a Cloudflare Pages project with the repository root as its output directory so the `functions/` routes are deployed. For a custom deploy command, use `npx wrangler pages deploy . --project-name=my-website`; do not use `npx wrangler deploy`, which deploys a Worker and fails without a Worker entry point.
 5. Serve the site over the deployed HTTPS URL. Registration also loads the worldwide university/institute choices from the Hipolabs directory and requires network access.
 
 The form provides registration and login routes at `/signup` and `/login`. `/session` returns the signed-in user's saved profile and `/logout` clears the session. Registration requires an EDU-domain email, profile details, and a password meeting the on-page rules. The accepted-terms timestamp is saved with the profile. Passwords and password hashes are never returned by these routes. Password reset email delivery is not implemented yet; use the contact page for assistance.
