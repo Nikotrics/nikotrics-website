@@ -32,6 +32,8 @@ export async function sendVerificationCode(env, email, code) {
     throw new Error("Email delivery is missing the DEOMAIL_API_KEY configuration.");
   }
 
+  const configuredSender = env.EMAIL_FROM || "nikolink@nikotrics.com";
+  const senderAddress = configuredSender.match(/<([^<>]+)>/)?.[1]?.trim() || configuredSender.trim();
   const emailResponse = await fetch("https://api.deomail.com/v1/send", {
     method: "POST",
     headers: {
@@ -39,7 +41,7 @@ export async function sendVerificationCode(env, email, code) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: env.EMAIL_FROM || "NikoLink <nikolink@nikotrics.com>",
+      from: senderAddress,
       to: [email],
       subject: "Your NikoLink verification code",
       text: `Your NikoLink verification code is ${code}. It expires in 5 minutes.`,
