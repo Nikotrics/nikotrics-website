@@ -96,11 +96,14 @@ npx serve nikotrics-vanilla
 
 ## Nikolink authentication setup
 
-The Nikolink form uses Supabase Auth for password handling and stores profile details in a private `user_profiles` table. Passwords are never written to that table or a spreadsheet; Supabase Auth manages password storage.
+Nikolink authentication uses Cloudflare Pages Functions and a Cloudflare D1 database. The browser sends credentials only to same-origin function routes; passwords are salted and hashed with PBKDF2 before storage, and successful sign-in sets a seven-day HttpOnly session cookie.
 
-1. Create a Supabase project and run [`supabase.sql`](./supabase.sql) in the Supabase SQL Editor. The script creates the profile table, signup trigger, and row-level security policies so signed-in users can read or update only their own profile.
-2. In `nikolink.html`, replace `YOUR_PROJECT_ID` in `SUPABASE_URL` and `YOUR_SUPABASE_PUBLIC_ANON_KEY` in `SUPABASE_ANON_KEY` with your project URL and public anon/publishable key. Never put a service-role key in browser code.
-3. Configure Supabase Auth email confirmation and add the deployed Nikolink URL to the project's allowed redirect URLs.
-4. Serve the site over HTTP(S) (for example with VS Code Live Server). The registration form loads its worldwide university/institute choices from the Hipolabs university directory and requires network access.
+1. Create a D1 database in the Cloudflare dashboard.
+2. Run the SQL files in [`migrations/`](./migrations/) once each, in numeric order, in the D1 database's SQL console.
+3. In your Pages project, open **Settings → Functions → D1 database bindings** and bind that database with the variable name `DB`. Redeploy the Pages project after adding the binding.
+4. Deploy the site as a Cloudflare Pages project with the repository root as its output directory so the `functions/` routes are deployed.
+5. Serve the site over the deployed HTTPS URL. Registration also loads the worldwide university/institute choices from the Hipolabs directory and requires network access.
 
-Registration requires a name, university/institute, department/program, date of birth, contact number, EDU-domain email, and a password meeting the on-page rules. Password confirmation is checked as the user types. Login errors, including incorrect credentials, are displayed in the status banner.
+The form provides registration and login routes at `/signup` and `/login`. `/session` returns the signed-in user's saved profile and `/logout` clears the session. Registration requires an EDU-domain email, profile details, and a password meeting the on-page rules. The accepted-terms timestamp is saved with the profile. Passwords and password hashes are never returned by these routes. Password reset email delivery is not implemented yet; use the contact page for assistance.
+
+The migration uses `nikolink_*` tables so it does not collide with other D1 tables. It does not import existing accounts; users from an earlier authentication setup must register again.

@@ -269,7 +269,7 @@
           <div class="field">
             <div class="label-row">
               <label for="password">Password</label>
-              <a href="#" class="forgot-link" id="forgot-link">Forgot password?</a>
+              <a href="contact.html" class="forgot-link" id="forgot-link">Forgot password?</a>
             </div>
             <div class="input-wrap">
               <input
@@ -359,11 +359,7 @@
     </main>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLIC_ANON_KEY";
-
     const form = document.getElementById("auth-form");
     const tabButtons = document.querySelectorAll(".tab-btn");
     const tabIndicator = document.querySelector(".tab-indicator");
@@ -415,13 +411,6 @@
     const acceptTerms = document.getElementById("accept-terms");
     const consentHint = document.getElementById("consent-hint");
     const feedback = document.getElementById("feedback");
-    const supabaseConfigured =
-      !SUPABASE_URL.includes("YOUR_PROJECT_ID") &&
-      !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_PUBLIC_ANON_KEY");
-    const supabaseClient =
-      supabaseConfigured && window.supabase
-        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-        : null;
 
     let currentMode = "login";
     const brandPanel = document.querySelector(".brand-panel");
@@ -1154,36 +1143,6 @@
       togglePwBtn.setAttribute("aria-label", hidden ? "Hide password" : "Show password");
     });
 
-    forgotLink.addEventListener("click", async (event) => {
-      event.preventDefault();
-      clearFeedback();
-      if (!emailInput.value.trim() || !emailInput.validity.valid) {
-        showFeedback("Enter your account email first.", "error");
-        emailInput.focus();
-        return;
-      }
-      if (!supabaseClient) {
-        showFeedback("Supabase is not configured. Add the project URL and public anon key first.", "error");
-        return;
-      }
-
-      try {
-        const { error } = await supabaseClient.auth.resetPasswordForEmail(
-          emailInput.value.trim(),
-          { redirectTo: window.location.href.split("?")[0] }
-        );
-        if (error) {
-          showFeedback("We couldn't send a reset email. Check your Supabase email settings and try again.", "error");
-          console.error("Password reset request failed:", error);
-          return;
-        }
-        showFeedback("If an account exists for that email, a password reset link has been sent.", "success");
-      } catch (error) {
-        showFeedback("We couldn't reach the password reset service. Check your connection and try again.", "error");
-        console.error("Password reset request failed:", error);
-      }
-    });
-
     function showFeedback(message, type) {
       feedback.className = `feedback show ${type}`;
       feedback.textContent = message;
@@ -1213,15 +1172,6 @@
         return;
       }
 
-      if (!supabaseConfigured) {
-        showFeedback("Supabase is not configured yet. Add your project URL and public anon key in nikolink.html.", "error");
-        return;
-      }
-      if (!supabaseClient) {
-        showFeedback("Supabase could not load. Check your connection and reload the page.", "error");
-        return;
-      }
-
       const originalLabel = submitBtn.textContent;
       submitBtn.disabled = true;
       submitBtn.textContent = currentMode === "register" ? "Creating account..." : "Signing in...";
@@ -1232,49 +1182,44 @@
             institutionSelect.options[institutionSelect.selectedIndex];
           const fullContactNumber =
             `${countryCodeSelect.value}${contactNumberInput.value.replace(/[\s().-]/g, "")}`;
-          const { data, error } = await supabaseClient.auth.signUp({
-            email: emailInput.value.trim(),
-            password: pwInput.value,
-            options: {
-              data: {
-                full_name: nameInput.value.trim(),
-                department: departmentInput.value.trim(),
-                institution_name: institutionSelect.value,
-                institution_country: selectedInstitution.dataset.country || "Unknown",
-                date_of_birth: dateOfBirthInput.value,
-                contact_number: fullContactNumber
-              }
-            }
+          const response = await fetch("/signup", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: emailInput.value.trim(),
+              password: pwInput.value,
+              fullName: nameInput.value.trim(),
+              department: departmentInput.value.trim(),
+              university: institutionSelect.value,
+              country: selectedInstitution.dataset.country || "Unknown",
+              dateOfBirth: dateOfBirthInput.value,
+              phone: fullContactNumber,
+              acceptedTerms: acceptTerms.checked
+            })
           });
+          const result = await response.json();
 
-          if (error) {
-            showFeedback(error.message, "error");
+          if (!response.ok) {
+            showFeedback(result.error || "Account creation failed. Please try again.", "error");
             return;
           }
 
-          showFeedback(
-            data.session
-              ? "Your account has been created and your profile saved."
-              : "Account created. Check your email to confirm your address before signing in.",
-            "success"
-          );
+          showFeedback("Your account has been created and you are signed in.", "success");
           return;
         }
 
-        const { error } = await supabaseClient.auth.signInWithPassword({
-          email: emailInput.value.trim(),
-          password: pwInput.value
+        const response = await fetch("/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: emailInput.value.trim(),
+            password: pwInput.value
+          })
         });
+        const result = await response.json();
 
-        if (error) {
-          if (error.code === "invalid_credentials" || /invalid login credentials/i.test(error.message)) {
-            showFeedback("Incorrect email or password. Please try again.", "error");
-          } else if (error.code === "email_not_confirmed") {
-            showFeedback("Please confirm your email address before signing in.", "error");
-          } else {
-            showFeedback("We couldn't complete sign in. Check your Supabase configuration and try again.", "error");
-            console.error("Supabase sign-in failed:", error);
-          }
+        if (!response.ok) {
+          showFeedback(result.error || "Sign-in failed. Please try again.", "error");
           return;
         }
 
