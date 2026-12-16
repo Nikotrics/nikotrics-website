@@ -720,7 +720,8 @@
       institutionHint.textContent = "Loading worldwide university directory...";
 
       try {
-        const response = await fetch("world_universities_and_domains.json");
+        const response = await fetch("data/world_universities_and_domains.json");
+        // const response = await fetch("world_universities_and_domains.json");
         if (!response.ok) {
           throw new Error(`University dataset request failed (${response.status}).`);
         }
