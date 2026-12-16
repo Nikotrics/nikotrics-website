@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NikoLink</title>
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#132a3a;--mute:#5d7180;--line:#d8e1e7;--brand:#0f6e8c;--mark:#f2b134;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1b25;--card:#162835;--ink:#e8f0f4;--mute:#9bb0bd;--line:#29404f;--brand:#4fb6d1;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);z-index:2}
+nav button{border:0;background:none;color:var(--mute);padding:14px 6px;font:inherit;cursor:pointer}
+nav button.on{color:var(--brand);font-weight:700}
+main{max-width:620px;margin:auto;padding:16px 16px 90px}
+h1{font:700 24px Georgia,serif;margin:4px 0 16px}
+h2{font-size:16px;margin:20px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;overflow-wrap:anywhere}
+input,textarea,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.btn{border:1px solid var(--brand);background:var(--brand);color:var(--card);border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+.alt{background:none;color:var(--brand)}
+img{max-width:100%;border-radius:8px;display:block;margin:8px 0}
+.av{width:84px;height:84px;border-radius:50%;background:var(--brand);color:var(--card);display:grid;place-items:center;font-size:30px;object-fit:cover;border:3px solid var(--mark);margin:0;flex:none}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.mute{color:var(--mute)}
+label.check{display:flex;gap:8px;margin:8px 0}label.check input{width:auto;margin:0}
+</style>
+</head>
+<body>
+<main id="view">Loading your account…</main>
+<nav id="nav"></nav>
+<script>
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+let user, data, tab = "Feed";
+
+const FIELDS = {
+  "About you": [["username","Username"],["headline","Headline"],["bio","Bio","area"],["pronouns","Pronouns"],["city","City"],["languages","Languages"]],
+  "Education": [["degree","Degree"],["semester","Semester or year"],["gradYear","Graduation year","number"],["gpa","GPA"],["courses","Current courses"]],
+  "Work and research": [["skills","Skills"],["research","Research interests"],["projects","Projects","area"],["experience","Experience","area"],["certificates","Certificates"],["achievements","Achievements","area"]],
+  "Links": [["website","Website","url"],["linkedin","LinkedIn","url"],["github","GitHub","url"],["scholar","Google Scholar","url"]],
+  "Interests": [["hobbies","Hobbies"],["clubs","Clubs and societies"],["lookingFor","Looking for (study partner, internship…)"]]
+};
+
+function save() {
+  try { localStorage.setItem("nikolink:" + user.id, JSON.stringify(data)); return true; }
+  catch { alert("This device's storage is full. Use a smaller photo or delete a post."); return false; }
+}
+
+function shrink(file, max) {
+  return new Promise((done, fail) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = img.width * k; c.height = img.height * k;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      done(c.toDataURL("image/jpeg", .75));
+    };
+    img.onerror = fail;
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+const avatar = () => data.photo
+  ? `<img class="av" src="${esc(data.photo)}" alt="Your photo">`
+  : `<div class="av">${esc(user.fullName?.[0] || "N")}</div>`;
+
+const post = p => `<article class="card"><b>${esc(user.fullName)}</b> <span class="mute">${new Date(p.id).toLocaleDateString()}</span>
+<p>${esc(p.text)}</p>${p.img ? `<img src="${esc(p.img)}" alt="Post photo">` : ""}
+<button class="btn alt" data-like="${p.id}">${p.liked ? "Liked" : "Like"}</button>
+<button class="btn alt" data-save="${p.id}">${p.saved ? "Saved" : "Save"}</button>
+<button class="btn alt" data-del="${p.id}">Delete</button>
+${p.comments.map(c => `<p class="mute">${esc(c)}</p>`).join("")}
+<form data-comment="${p.id}"><input name="c" placeholder="Add a comment, then press Enter" required></form></article>`;
+
+const list = (posts, empty) => posts.length ? posts.map(post).join("") : `<p class="card">${empty}</p>`;
+
+const views = {
+  Feed: () => `<h1>NikoLink</h1><form id="new" class="card">
+<textarea name="text" placeholder="Share an update" required></textarea>
+<input type="file" name="photo" accept="image/*"><button class="btn">Post</button></form>
+${list(data.posts, "No posts yet. Share your first update above.")}`,
+
+  Search: () => `<h1>Search</h1><input id="q" placeholder="Search your posts and comments"><div id="results"></div>`,
+
+  Saved: () => `<h1>Saved</h1>${list(data.posts.filter(p => p.saved), "Tap Save on a post to keep it here.")}`,
+
+  Profile: () => `<div class="card row">${avatar()}<div><h1>${esc(user.fullName)}</h1>
+<div>${esc(data.info.headline || user.department)}</div><div class="mute">${esc(user.university)}</div>
+<div class="mute">${data.posts.length} posts</div></div></div>
+<p>${esc(data.info.bio)}</p>
+<div class="row"><button class="btn" data-go="Edit">Edit profile</button><button class="btn alt" id="share">Copy my details</button></div>
+${Object.entries(FIELDS).map(([title, f]) => {
+  const rows = f.filter(([k]) => k !== "bio" && data.info[k]);
+  return rows.length ? `<h2>${title}</h2><div class="card">${rows.map(([k, l]) => `<div><span class="mute">${l}:</span> ${esc(data.info[k])}</div>`).join("")}</div>` : "";
+}).join("")}
+<h2>Account (only you see this)</h2><div class="card">${[["Email",user.email],["Phone",user.phone],["Date of birth",user.dateOfBirth],["Department",user.department],["Country",user.institutionCountry]].map(([l,v]) => `<div><span class="mute">${l}:</span> ${esc(v)}</div>`).join("")}</div>`,
+
+  Edit: () => `<h1>Edit profile</h1><form id="edit">
+<label>Profile photo<input type="file" name="photo" accept="image/*"></label>
+${Object.entries(FIELDS).map(([title, f]) => `<h2>${title}</h2>` + f.map(([k, l, t]) => `<label>${l}${t === "area"
+  ? `<textarea name="${k}">${esc(data.info[k])}</textarea>`
+  : `<input name="${k}" type="${t || "text"}" value="${esc(data.info[k])}">`}</label>`).join("")).join("")}
+<button class="btn">Save profile</button></form>`,
+
+  Settings: () => `<h1>Settings</h1><div class="card">
+<p>Profile details, photos and posts are saved only in this browser for now. Other people can't see them.</p>
+<div class="row"><button class="btn alt" id="export">Download my data</button>
+<button class="btn alt" id="clear">Erase data on this device</button>
+<button class="btn" id="logout">Log out</button></div></div>
+<p><a href="/privacypolicy">Privacy policy</a> <a href="/terms">Terms</a></p>`
+};
+
+function show(name = tab) {
+  tab = name;
+  $("#view").innerHTML = views[tab]();
+  $("#nav").innerHTML = ["Feed","Search","Saved","Profile","Settings"].map(t => `<button data-go="${t}" class="${t === tab ? "on" : ""}">${t}</button>`).join("");
+  if (tab === "Search") search("");
+}
+
+function search(q) {
+  const hits = data.posts.filter(p => (p.text + p.comments.join(" ")).toLowerCase().includes(q.toLowerCase()));
+  $("#results").innerHTML = list(hits, "Nothing matches that search.");
+}
+
+addEventListener("input", e => { if (e.target.id === "q") search(e.target.value); });
+
+addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, v = new FormData(f);
+  try {
+    const file = v.get("photo");
+    const img = file?.size ? await shrink(file, f.id === "edit" ? 300 : 900) : "";
+    if (f.id === "new") {
+      data.posts.unshift({ id: Date.now(), text: v.get("text"), img, comments: [] });
+      if (!save()) data.posts.shift();
+      show();
+    } else if (f.id === "edit") {
+      v.delete("photo");
+      data.info = Object.fromEntries(v);
+      if (img) data.photo = img;
+      if (save()) show("Profile");
+    } else {
+      data.posts.find(p => p.id == f.dataset.comment).comments.push(v.get("c"));
+      save(); show();
+    }
+  } catch { alert("That photo couldn't be read. Try a JPG or PNG."); }
+});
+
+addEventListener("click", async e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.dataset;
+  const find = id => data.posts.find(p => p.id == id);
+  if (d.go) return show(d.go);
+  if (d.like) { find(d.like).liked = !find(d.like).liked; save(); show(); }
+  if (d.save) { find(d.save).saved = !find(d.save).saved; save(); show(); }
+  if (d.del && confirm("Delete this post?")) { data.posts = data.posts.filter(p => p.id != d.del); save(); show(); }
+  if (b.id === "share") navigator.clipboard.writeText(`${user.fullName}, ${user.department}, ${user.university}`).then(() => b.textContent = "Copied");
+  if (b.id === "export") {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
+    a.download = "nikolink-data.json"; a.click();
+  }
+  if (b.id === "clear" && confirm("Erase your profile details and posts on this device?")) {
+    localStorage.removeItem("nikolink:" + user.id); location.reload();
+  }
+  if (b.id === "logout") {
+    const r = await fetch("/logout", { method: "POST" }).catch(() => null);
+    if (r?.ok) location.href = "/nikolink"; else alert("Couldn't log out. Try again.");
+  }
+});
+
+(async () => {
+  try {
+    const r = await fetch("/session");
+    if (r.status === 401) return location.replace("/nikolink");
+    if (!r.ok) throw 0;
+    user = (await r.json()).user;
+    let stored;
+    try { stored = JSON.parse(localStorage.getItem("nikolink:" + user.id)); } catch {}
+    data = { info: {}, posts: [], photo: "", ...stored };
+    show("Feed");
+  } catch {
+    $("#view").textContent = "Couldn't load your account. Check your connection and refresh. This page only works on your live site.";
+  }
+})();
+</script>
+</body>
+</html>
