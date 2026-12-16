@@ -4,3 +4,12 @@
 /wrangler.jsonc
 /README.md
 /supabase.sql
+.git
+.wrangler
+node_modules
+src
+functions
+migrations
+wrangler.jsonc
+supabase.sql
+README.md
