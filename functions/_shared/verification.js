@@ -29,7 +29,7 @@ export async function hashVerificationCode(code, saltHex) {
 
 export async function sendVerificationCode(env, email, code) {
   if (!env.RESEND_API_KEY || !env.EMAIL_FROM) {
-    throw new Error("Email delivery is not configured.");
+    throw new Error("Email delivery is missing RESEND_API_KEY or EMAIL_FROM configuration.");
   }
 
   const response = await fetch("https://api.resend.com/emails", {

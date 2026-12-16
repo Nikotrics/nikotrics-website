@@ -7,7 +7,7 @@
     "binding": "ASSETS"
   },
   "vars": {
-    "EMAIL_FROM": "admin@nikolink.com"
+    "EMAIL_FROM": "nikolink@nikotrics.com"
   },
   "d1_databases": [
     {

@@ -14,7 +14,10 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ success: false, error: "Authentication database is not configured." }, 500);
   }
   if (!env.RESEND_API_KEY || !env.EMAIL_FROM) {
-    return jsonResponse({ success: false, error: "Email verification is not configured." }, 500);
+    return jsonResponse(
+      { success: false, error: "Email verification is not configured. Set the RESEND_API_KEY Cloudflare secret and ensure EMAIL_FROM is configured." },
+      500
+    );
   }
 
   const body = await readJson(request);
