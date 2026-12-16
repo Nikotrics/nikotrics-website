@@ -1,0 +1,6 @@
+/src/
+/functions/
+/migrations/
+/wrangler.jsonc
+/README.md
+/supabase.sql
