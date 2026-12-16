@@ -39,11 +39,11 @@ export async function sendVerificationCode(env, email, code) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: env.EMAIL_FROM || "nikolink@nikotrics.com",
+      from: env.EMAIL_FROM || "NikoLink <nikolink@nikotrics.com>",
       to: [email],
-      subject: "Your NikoLink Verification Code",
-      text: `Your Nikolink verification code is ${code}. It expires in 5 minutes. If you did not request this, you can ignore this email.`,
-      html: `<p>Your Nikolink verification code is <strong>${code}</strong>.</p><p>It expires in 5 minutes. If you did not request this, you can ignore this email.</p>`,
+      subject: "Your NikoLink verification code",
+      text: `Your NikoLink verification code is ${code}. It expires in 5 minutes.`,
+      html: `<p>Your NikoLink verification code is: <strong>${code}</strong></p><p>This code expires in 5 minutes.</p>`,
     }),
   });
 

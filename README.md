@@ -101,7 +101,7 @@ Nikolink authentication uses a Cloudflare Worker with static assets and a Cloudf
 1. Create a D1 database in the Cloudflare dashboard.
 2. Run the SQL files in [`migrations/`](./migrations/) once each, in numeric order, in the D1 database's SQL console.
 3. Keep the D1 binding named `DB` in [`wrangler.jsonc`](./wrangler.jsonc).
-4. Verify `nikolink@nikotrics.com` with DeoMail, then configure the DeoMail API key as a Cloudflare secret named `DEOMAIL_API_KEY` (`npx wrangler secret put DEOMAIL_API_KEY`). Do not put the API key in source code or `wrangler.jsonc`.
+4. Verify `nikolink@nikotrics.com` with DeoMail, then configure the DeoMail API key as a Cloudflare secret named `DEOMAIL_API_KEY` (`npx wrangler secret put DEOMAIL_API_KEY`). The sender display name is `NikoLink`. Do not put the API key in source code or `wrangler.jsonc`.
 5. Set the Cloudflare build command to `exit 0` and the deploy command to `npx wrangler deploy`. `src/index.js` is the Worker entry point; the `ASSETS` binding serves the site files from the repository root.
 6. Serve the site over the deployed HTTPS URL. Registration also loads the worldwide university/institute choices from the Hipolabs directory and requires network access.
 
