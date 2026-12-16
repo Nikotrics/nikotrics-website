@@ -1,0 +1,13 @@
+{
+  "name": "my-website",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": ".",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "my-users-db",
+      "database_id": "ffed5520-45f5-4717-8306-9cc00259944e",
+      "migrations_dir": "./migrations"
+    }
+  ]
+}
