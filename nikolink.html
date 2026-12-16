@@ -1086,6 +1086,33 @@
       feedback.textContent = "";
     }
 
+    async function readAuthResponse(response) {
+      const contentType = response.headers.get("content-type") || "";
+      if (!contentType.toLowerCase().includes("application/json")) {
+        const body = await response.text();
+        console.error("Authentication endpoint returned a non-JSON response:", {
+          status: response.status,
+          body: body.slice(0, 500)
+        });
+        throw new Error(`AUTH_HTTP_${response.status}`);
+      }
+
+      try {
+        return await response.json();
+      } catch (error) {
+        console.error("Authentication endpoint returned invalid JSON:", error);
+        throw new Error(`AUTH_HTTP_${response.status}`);
+      }
+    }
+
+    function getAuthResponseErrorMessage(error) {
+      if (!(error instanceof Error)) return null;
+      const match = /^AUTH_HTTP_(\d+)$/.exec(error.message);
+      return match
+        ? `Authentication service returned an unexpected HTTP ${match[1]} response. Check the Cloudflare Worker logs.`
+        : null;
+    }
+
     function validateEmailField() {
       const val = emailInput.value.trim();
       const field = emailInput.closest(".field");
@@ -1182,13 +1209,16 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email: verificationEmail })
         });
-        const result = await response.json();
+        const result = await readAuthResponse(response);
         showFeedback(
           result.message || result.error || "We couldn't resend the verification code.",
           response.ok ? "success" : "error"
         );
       } catch (error) {
-        showFeedback("We couldn't reach the email service. Check your connection and try again.", "error");
+        showFeedback(
+          getAuthResponseErrorMessage(error) || "We couldn't reach the email service. Check your connection and try again.",
+          "error"
+        );
         console.error("Verification-code resend failed:", error);
       } finally {
         resendCodeButton.disabled = false;
@@ -1290,7 +1320,7 @@
               })
             });
           }
-          const result = await response.json();
+          const result = await readAuthResponse(response);
 
           if (!response.ok) {
             showFeedback(result.error || "Registration could not be completed. Please try again.", "error");
@@ -1322,7 +1352,7 @@
             password: pwInput.value
           })
         });
-        const result = await response.json();
+        const result = await readAuthResponse(response);
 
         if (!response.ok) {
           showFeedback(result.error || "Sign-in failed. Please try again.", "error");
@@ -1344,7 +1374,11 @@
 
         showFeedback("You are signed in successfully.", "success");
       } catch (error) {
-        showFeedback("We couldn't reach the authentication service. Check your connection and try again.", "error");
+        showFeedback(
+          getAuthResponseErrorMessage(error) ||
+            "We couldn't reach the authentication service. Check your connection and try again.",
+          "error"
+        );
         console.error("Authentication request failed:", error);
       } finally {
         submitBtn.disabled = false;
