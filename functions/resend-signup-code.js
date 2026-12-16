@@ -13,9 +13,9 @@ export async function onRequestPost({ request, env }) {
   if (!env.DB) {
     return jsonResponse({ success: false, error: "Authentication database is not configured." }, 500);
   }
-  if (!env.RESEND_API_KEY || !env.EMAIL_FROM) {
+  if (!env.DEOMAIL_API_KEY) {
     return jsonResponse(
-      { success: false, error: "Email verification is not configured. Set the RESEND_API_KEY Cloudflare secret and ensure EMAIL_FROM is configured." },
+      { success: false, error: "Email verification is not configured. Set the DEOMAIL_API_KEY Cloudflare secret." },
       500
     );
   }

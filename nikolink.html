@@ -1339,7 +1339,7 @@
           form.reset();
           emailInput.value = verificationEmail;
           setMode("register");
-          showFeedback(result.message || "A verification code has been sent to your email.", "success");
+          showFeedback(result.message || "A verification code has been sent to your email. Check spam folder also.", "success");
           verificationCodeInput.focus();
           return;
         }

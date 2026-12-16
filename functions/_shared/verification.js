@@ -28,26 +28,27 @@ export async function hashVerificationCode(code, saltHex) {
 }
 
 export async function sendVerificationCode(env, email, code) {
-  if (!env.RESEND_API_KEY || !env.EMAIL_FROM) {
-    throw new Error("Email delivery is missing RESEND_API_KEY or EMAIL_FROM configuration.");
+  if (!env.DEOMAIL_API_KEY) {
+    throw new Error("Email delivery is missing the DEOMAIL_API_KEY configuration.");
   }
 
-  const response = await fetch("https://api.resend.com/emails", {
+  const emailResponse = await fetch("https://api.deomail.com/v1/send", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      "X-API-Key": env.DEOMAIL_API_KEY,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: env.EMAIL_FROM,
+      from: env.EMAIL_FROM || "nikolink@nikotrics.com",
       to: [email],
-      subject: "Your Nikolink verification code",
+      subject: "Your NikoLink Verification Code",
       text: `Your Nikolink verification code is ${code}. It expires in 5 minutes. If you did not request this, you can ignore this email.`,
       html: `<p>Your Nikolink verification code is <strong>${code}</strong>.</p><p>It expires in 5 minutes. If you did not request this, you can ignore this email.</p>`,
     }),
   });
 
-  if (!response.ok) {
-    throw new Error(`Email provider responded with HTTP ${response.status}.`);
+  if (!emailResponse.ok) {
+    const errorText = await emailResponse.text();
+    throw new Error(`DeoMail send failed (${emailResponse.status}): ${errorText.slice(0, 500)}`);
   }
 }
