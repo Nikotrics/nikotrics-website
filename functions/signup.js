@@ -1,4 +1,13 @@
 import {
+  createVerificationCode,
+  createVerificationSalt,
+  hashVerificationCode,
+  PENDING_REGISTRATION_TTL_MS,
+  sendVerificationCode,
+  VERIFICATION_CODE_TTL_MS,
+  VERIFICATION_RESEND_DELAY_MS,
+} from "./_shared/verification.js";
+import {
   createSalt,
   hasEduDomain,
   hashPassword,
@@ -53,49 +62,106 @@ export async function onRequestPost({ request, env }) {
   ) {
     return jsonResponse({ success: false, error: "Choose a password that meets all the listed requirements." }, 400);
   }
+  if (!env.RESEND_API_KEY || !env.EMAIL_FROM) {
+    return jsonResponse({ success: false, error: "Email verification is not configured." }, 500);
+  }
 
   try {
-    const userId = crypto.randomUUID();
-    const salt = createSalt();
-    const passwordHash = await hashPassword(password, salt);
-    const saltHex = Array.from(salt, (byte) => byte.toString(16).padStart(2, "0")).join("");
-    const termsAcceptedAt = new Date().toISOString();
-
-    await env.DB.batch([
-      env.DB
-        .prepare(
-          "INSERT INTO nikolink_users (id, email, password_hash, salt, full_name) VALUES (?, ?, ?, ?, ?)"
-        )
-        .bind(userId, email, passwordHash, saltHex, fullName),
-      env.DB
-        .prepare(
-          `INSERT INTO nikolink_profiles
-             (user_id, university, institution_country, department, date_of_birth, phone, terms_accepted_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?)`
-        )
-        .bind(userId, university, country, department, dateOfBirth, phone, termsAcceptedAt),
-    ]);
-
-    const user = await env.DB
-      .prepare(
-        `SELECT nikolink_users.id, nikolink_users.email,
-                nikolink_users.full_name AS fullName,
-                nikolink_users.created_at AS createdAt,
-                nikolink_profiles.university,
-                nikolink_profiles.institution_country AS institutionCountry,
-                nikolink_profiles.department,
-                nikolink_profiles.date_of_birth AS dateOfBirth,
-                nikolink_profiles.phone,
-                nikolink_profiles.terms_accepted_at AS termsAcceptedAt
-         FROM nikolink_users
-         JOIN nikolink_profiles ON nikolink_profiles.user_id = nikolink_users.id
-         WHERE nikolink_users.id = ?`
-      )
-      .bind(userId)
+    const existingUser = await env.DB
+      .prepare("SELECT id FROM nikolink_users WHERE email = ?")
+      .bind(email)
       .first();
-    if (!user) throw new Error("Created account profile could not be loaded.");
+    if (existingUser) {
+      return jsonResponse({ success: false, error: "An account with this email already exists." }, 409);
+    }
 
-    return jsonResponse({ success: true, user }, 201);
+    const now = Date.now();
+    const nowIso = new Date(now).toISOString();
+    await env.DB
+      .prepare("DELETE FROM nikolink_signup_verifications WHERE created_at <= ?")
+      .bind(new Date(now - PENDING_REGISTRATION_TTL_MS).toISOString())
+      .run();
+
+    const pending = await env.DB
+      .prepare("SELECT last_sent_at FROM nikolink_signup_verifications WHERE email = ?")
+      .bind(email)
+      .first();
+    const retryAfter = pending
+      ? VERIFICATION_RESEND_DELAY_MS - (now - Date.parse(pending.last_sent_at))
+      : 0;
+    if (retryAfter > 0) {
+      return jsonResponse(
+        { success: false, error: `Please wait ${Math.ceil(retryAfter / 1000)} seconds before requesting another code.` },
+        429
+      );
+    }
+
+    const passwordSalt = createSalt();
+    const passwordSaltHex = Array.from(passwordSalt, (byte) => byte.toString(16).padStart(2, "0")).join("");
+    const code = createVerificationCode();
+    const codeSalt = createVerificationSalt();
+    const [passwordHash, codeHash] = await Promise.all([
+      hashPassword(password, passwordSalt),
+      hashVerificationCode(code, codeSalt),
+    ]);
+    const termsAcceptedAt = nowIso;
+    const expiresAt = new Date(now + VERIFICATION_CODE_TTL_MS).toISOString();
+
+    await env.DB
+      .prepare(
+        `INSERT INTO nikolink_signup_verifications
+           (email, full_name, password_hash, salt, university, institution_country, department,
+            date_of_birth, phone, terms_accepted_at, verification_code_hash, verification_code_salt,
+            expires_at, last_sent_at, attempts, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)
+         ON CONFLICT(email) DO UPDATE SET
+           full_name = excluded.full_name,
+           password_hash = excluded.password_hash,
+           salt = excluded.salt,
+           university = excluded.university,
+           institution_country = excluded.institution_country,
+           department = excluded.department,
+           date_of_birth = excluded.date_of_birth,
+           phone = excluded.phone,
+           terms_accepted_at = excluded.terms_accepted_at,
+           verification_code_hash = excluded.verification_code_hash,
+           verification_code_salt = excluded.verification_code_salt,
+           expires_at = excluded.expires_at,
+           last_sent_at = excluded.last_sent_at,
+           attempts = 0,
+           created_at = excluded.created_at`
+      )
+      .bind(
+        email,
+        fullName,
+        passwordHash,
+        passwordSaltHex,
+        university,
+        country,
+        department,
+        dateOfBirth,
+        phone,
+        termsAcceptedAt,
+        codeHash,
+        codeSalt,
+        expiresAt,
+        nowIso,
+        nowIso
+      )
+      .run();
+
+    try {
+      await sendVerificationCode(env, email, code);
+    } catch (error) {
+      console.error("Verification email could not be sent:", error);
+      await env.DB
+        .prepare("DELETE FROM nikolink_signup_verifications WHERE email = ?")
+        .bind(email)
+        .run();
+      return jsonResponse({ success: false, error: "We couldn't send a verification code. Please try again later." }, 502);
+    }
+
+    return jsonResponse({ success: true, message: "A 6-digit verification code has been sent. It expires in 5 minutes." }, 202);
   } catch (error) {
     if (String(error).includes("UNIQUE constraint failed")) {
       return jsonResponse({ success: false, error: "An account with this email already exists." }, 409);

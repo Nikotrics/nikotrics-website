@@ -343,6 +343,25 @@
             <small class="hint" id="consent-hint" aria-live="polite"></small>
           </div>
 
+          <div class="field register-only hidden" id="verification-group">
+            <label for="verification-code">Email verification code</label>
+            <p class="hint" id="verification-recipient"></p>
+            <input
+              type="text"
+              id="verification-code"
+              name="verification-code"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              placeholder="6-digit code"
+              required
+            />
+            <small class="hint">The code expires in 5 minutes.</small>
+            <button type="button" class="link-btn" id="resend-code">Resend code</button>
+            <button type="button" class="link-btn" id="restart-registration">Start over</button>
+          </div>
+
           <button type="submit" class="btn submit-btn" id="submit-btn">
             Login to Nikolink
           </button>
@@ -411,8 +430,15 @@
     const acceptTerms = document.getElementById("accept-terms");
     const consentHint = document.getElementById("consent-hint");
     const feedback = document.getElementById("feedback");
+    const verificationGroup = document.getElementById("verification-group");
+    const verificationCodeInput = document.getElementById("verification-code");
+    const verificationRecipient = document.getElementById("verification-recipient");
+    const resendCodeButton = document.getElementById("resend-code");
+    const restartRegistrationButton = document.getElementById("restart-registration");
 
     let currentMode = "login";
+    let verificationPending = false;
+    let verificationEmail = "";
     const brandPanel = document.querySelector(".brand-panel");
     const brandCopy = document.getElementById("brand-copy");
     const domainExamples = document.querySelector(".domain-examples");
@@ -1016,16 +1042,29 @@
       tabIndicator.style.transform = isRegister ? "translateX(100%)" : "translateX(0%)";
       tabIndicator.style.backgroundColor = isRegister ? "var(--red)" : "#14161a";
 
-      registerFields.forEach((el) => el.classList.toggle("hidden", !isRegister));
+      registerFields.forEach((el) => {
+        const isVerificationField = el === verificationGroup;
+        const shouldHide = !isRegister ||
+          (verificationPending ? !isVerificationField : isVerificationField);
+        el.classList.toggle("hidden", shouldHide);
+      });
+      pwInput.closest(".field").classList.toggle("hidden", isRegister && verificationPending);
+      emailInput.readOnly = isRegister && verificationPending;
       pwRules.classList.add("hidden");
       pwRules.style.removeProperty("display");
       forgotLink.classList.toggle("hidden", isRegister);
 
-      titleEl.textContent = isRegister ? "Create academic account" : "Welcome back";
+      titleEl.textContent = isRegister
+        ? verificationPending ? "Verify your email" : "Create academic account"
+        : "Welcome back";
       subtitleEl.textContent = isRegister
-        ? "Register with an edu email to get started."
+        ? verificationPending
+          ? "Enter the 6-digit code we sent to your email."
+          : "Register with an edu email to get started."
         : "Enter your edu email and password to continue.";
-      submitBtn.textContent = isRegister ? "Create Account" : "Login to Nikolink";
+      submitBtn.textContent = isRegister
+        ? verificationPending ? "Verify and Create Account" : "Send Verification Code"
+        : "Login to Nikolink";
       switchText.textContent = isRegister
         ? "Already registered?"
         : "Don't have an account?";
@@ -1118,7 +1157,8 @@
       if (event.key !== "Enter") return;
       if (
         event.target === institutionSearch ||
-        event.target === countryCodeSearch
+        event.target === countryCodeSearch ||
+        event.target === verificationCodeInput
       ) {
         return;
       }
@@ -1131,6 +1171,33 @@
     switchBtn.addEventListener("click", () =>
       setMode(currentMode === "login" ? "register" : "login")
     );
+    resendCodeButton.addEventListener("click", async () => {
+      if (!verificationEmail) return;
+      resendCodeButton.disabled = true;
+      const originalLabel = resendCodeButton.textContent;
+      resendCodeButton.textContent = "Sending...";
+      try {
+        const response = await fetch("/signup/resend", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: verificationEmail })
+        });
+        const result = await response.json();
+        showFeedback(
+          result.message || result.error || "We couldn't resend the verification code.",
+          response.ok ? "success" : "error"
+        );
+      } catch (error) {
+        showFeedback("We couldn't reach the email service. Check your connection and try again.", "error");
+        console.error("Verification-code resend failed:", error);
+      } finally {
+        resendCodeButton.disabled = false;
+        resendCodeButton.textContent = originalLabel;
+      }
+    });
+    restartRegistrationButton.addEventListener("click", () => {
+      window.location.replace(`${window.location.pathname}?mode=register`);
+    });
 
     const params = new URLSearchParams(window.location.search);
     if (params.get("mode") === "register") {
@@ -1158,15 +1225,22 @@
       clearFeedback();
 
       let valid = validateEmailField();
+      const verifyingSignup = currentMode === "register" && verificationPending;
 
-      const pwField = pwInput.closest(".field");
-      const passwordValid = currentMode === "register"
-        ? checkPasswordRules(pwInput.value)
-        : pwInput.value.length > 0;
-      pwField.classList.toggle("invalid", !passwordValid);
-      valid = passwordValid && valid;
+      if (!verifyingSignup) {
+        const pwField = pwInput.closest(".field");
+        const passwordValid = currentMode === "register"
+          ? checkPasswordRules(pwInput.value)
+          : pwInput.value.length > 0;
+        pwField.classList.toggle("invalid", !passwordValid);
+        valid = passwordValid && valid;
+      } else {
+        const codeValid = /^\d{6}$/.test(verificationCodeInput.value.trim());
+        verificationCodeInput.closest(".field").classList.toggle("invalid", !codeValid);
+        valid = codeValid && valid;
+      }
 
-      if (currentMode === "register") {
+      if (currentMode === "register" && !verificationPending) {
         valid = validateRegistrationFields() && valid;
         valid = validateConfirmPassword(true) && valid;
         valid = validateConsent() && valid;
@@ -1179,38 +1253,64 @@
 
       const originalLabel = submitBtn.textContent;
       submitBtn.disabled = true;
-      submitBtn.textContent = currentMode === "register" ? "Creating account..." : "Signing in...";
+      submitBtn.textContent = verifyingSignup
+        ? "Verifying code..."
+        : currentMode === "register" ? "Sending code..." : "Signing in...";
 
       try {
         if (currentMode === "register") {
-          const selectedInstitution =
-            institutionSelect.options[institutionSelect.selectedIndex];
-          const fullContactNumber =
-            `${countryCodeSelect.value}${contactNumberInput.value.replace(/[\s().-]/g, "")}`;
-          const response = await fetch("/signup", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              email: emailInput.value.trim(),
-              password: pwInput.value,
-              fullName: nameInput.value.trim(),
-              department: departmentInput.value.trim(),
-              university: institutionSelect.value,
-              country: selectedInstitution.dataset.country || "Unknown",
-              dateOfBirth: dateOfBirthInput.value,
-              phone: fullContactNumber,
-              acceptedTerms: acceptTerms.checked
-            })
-          });
+          let response;
+          if (verifyingSignup) {
+            response = await fetch("/signup/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                email: verificationEmail,
+                code: verificationCodeInput.value.trim()
+              })
+            });
+          } else {
+            const selectedInstitution =
+              institutionSelect.options[institutionSelect.selectedIndex];
+            const fullContactNumber =
+              `${countryCodeSelect.value}${contactNumberInput.value.replace(/[\s().-]/g, "")}`;
+            response = await fetch("/signup", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                email: emailInput.value.trim(),
+                password: pwInput.value,
+                fullName: nameInput.value.trim(),
+                department: departmentInput.value.trim(),
+                university: institutionSelect.value,
+                country: selectedInstitution.dataset.country || "Unknown",
+                dateOfBirth: dateOfBirthInput.value,
+                phone: fullContactNumber,
+                acceptedTerms: acceptTerms.checked
+              })
+            });
+          }
           const result = await response.json();
 
           if (!response.ok) {
-            showFeedback(result.error || "Account creation failed. Please try again.", "error");
+            showFeedback(result.error || "Registration could not be completed. Please try again.", "error");
             return;
           }
 
+          if (verifyingSignup) {
+            form.reset();
+            window.location.replace(`${window.location.pathname}?mode=login&registered=1`);
+            return;
+          }
+
+          verificationEmail = emailInput.value.trim();
+          verificationRecipient.textContent = `We sent a verification code to ${verificationEmail}.`;
+          verificationPending = true;
           form.reset();
-          window.location.replace(`${window.location.pathname}?mode=login&registered=1`);
+          emailInput.value = verificationEmail;
+          setMode("register");
+          showFeedback(result.message || "A verification code has been sent to your email.", "success");
+          verificationCodeInput.focus();
           return;
         }
 
