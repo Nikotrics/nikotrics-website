@@ -16,7 +16,8 @@
       --paper: #f1efea;
       --white: #fff;
       --red: #eb0a1e;
-      --red-dark: #b80015;
+      --sidebar: #0c0f12;
+      --sidebar-width: 244px;
       --head: "Barlow Condensed", "Arial Narrow", sans-serif;
       --body: "Barlow", "Helvetica Neue", sans-serif;
     }
@@ -27,75 +28,77 @@
       margin: 0;
       min-height: 100vh;
       color: var(--ink);
-      background:
-        radial-gradient(circle at 85% 10%, rgba(235, 10, 30, .08), transparent 28rem),
-        var(--paper);
+      background: radial-gradient(circle at 85% 10%, rgba(235,10,30,.08), transparent 28rem), var(--paper);
       font: 400 16px/1.5 var(--body);
     }
 
     a { color: inherit; }
     button, a { font: inherit; }
 
-    .topbar {
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sidebar-width);
+      padding: 20px 12px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 24px;
-      min-height: 72px;
-      padding: 12px clamp(20px, 5vw, 72px);
-      background: var(--ink);
+      background: var(--sidebar);
       color: var(--white);
+      border-right: 1px solid #24282d;
+      z-index: 10;
     }
 
-    .brand {
-      display: inline-flex;
+    .sidebar-brand {
+      display: flex;
       align-items: center;
       gap: 10px;
+      height: 48px;
+      margin: 0 2px 22px;
+      padding: 0 10px;
+      border-radius: 10px;
+      color: var(--white);
       text-decoration: none;
-      font: 800 25px/1 var(--head);
+      font: 800 23px/1 var(--head);
       letter-spacing: .06em;
     }
 
     .brand-mark {
       display: grid;
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
       place-items: center;
       border-radius: 50%;
       background: var(--red);
-      font: 800 26px/1 Georgia, serif;
+      font: 800 24px/1 Georgia, serif;
     }
 
-    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 
-    .user-chip {
-      max-width: 240px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      color: #d8d9dc;
-    }
-
-    .button {
-      display: inline-flex;
-      min-height: 40px;
+    .nav-item {
+      display: flex;
+      width: 100%;
       align-items: center;
-      justify-content: center;
-      border: 1px solid #555960;
-      border-radius: 8px;
-      padding: 8px 14px;
+      gap: 16px;
+      padding: 12px;
+      border: 0;
+      border-radius: 10px;
       background: transparent;
-      color: inherit;
+      color: var(--white);
+      text-align: left;
       text-decoration: none;
       cursor: pointer;
     }
 
-    .button:hover { border-color: var(--white); }
-    .button.primary { border-color: var(--red); background: var(--red); color: var(--white); }
+    .nav-item:hover, .nav-item.active { background: rgba(255,255,255,.08); }
+    .nav-item.active { font-weight: 700; }
+    .nav-item svg { width: 24px; height: 24px; flex: 0 0 auto; }
 
     main {
-      width: min(1120px, calc(100% - 40px));
-      margin: 48px auto;
+      min-height: 100vh;
+      margin-left: var(--sidebar-width);
+      padding: 48px clamp(28px, 5vw, 72px);
     }
 
     .page-head {
@@ -106,23 +109,13 @@
       margin-bottom: 28px;
     }
 
-    h1, h2 {
-      margin: 0;
-      font-family: var(--head);
-      line-height: 1;
-    }
-
+    h1, h2 { margin: 0; font-family: var(--head); line-height: 1; }
     h1 { font-size: clamp(42px, 7vw, 72px); }
     h2 { font-size: 26px; }
-    .eyebrow { margin: 0 0 8px; color: var(--red-dark); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow { margin: 0 0 8px; color: var(--red); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     .subtitle { margin: 10px 0 0; color: var(--muted); }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .card {
       min-height: 180px;
       border: 1px solid var(--line);
@@ -131,7 +124,6 @@
       background: rgba(255,255,255,.86);
       box-shadow: 0 18px 50px rgba(20,22,26,.06);
     }
-
     .card-wide { grid-column: span 2; }
     .card p { color: var(--muted); }
     .status { display: inline-flex; align-items: center; gap: 8px; color: #198754; font-weight: 600; }
@@ -139,11 +131,10 @@
 
     .details {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0,1fr));
       gap: 16px;
       margin: 18px 0 0;
     }
-
     .details div { border-top: 1px solid var(--line); padding-top: 10px; }
     .details dt { color: var(--muted); font-size: 13px; }
     .details dd { margin: 2px 0 0; overflow-wrap: anywhere; font-weight: 600; }
@@ -157,25 +148,51 @@
       background: var(--white);
       text-align: center;
     }
-
-    .state[hidden] { display: none; }
+    .state[hidden], [hidden] { display: none !important; }
     .state p { max-width: 460px; color: var(--muted); }
     .spinner {
       width: 34px;
       height: 34px;
+      margin: auto;
       border: 3px solid #dcdad5;
       border-top-color: var(--red);
       border-radius: 50%;
       animation: spin .8s linear infinite;
     }
-
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    .button {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #555960;
+      border-radius: 8px;
+      padding: 8px 14px;
+      background: transparent;
+      color: inherit;
+      text-decoration: none;
+    }
+    .button.primary { border-color: var(--red); background: var(--red); color: var(--white); }
+
+    @media (max-width: 900px) {
+      :root { --sidebar-width: 72px; }
+      .sidebar { align-items: center; }
+      .sidebar-brand { padding: 0; }
+      .sidebar-brand span:last-child, .nav-item span { display: none; }
+      .nav-item { width: 48px; justify-content: center; }
+    }
+
     @media (max-width: 760px) {
-      .topbar { align-items: flex-start; }
-      .top-actions { align-items: flex-end; flex-direction: column; }
-      .user-chip { display: none; }
-      main { width: min(100% - 28px, 1120px); margin-top: 32px; }
+      :root { --sidebar-width: 0px; }
+      .sidebar { position: static; width: 100%; height: auto; flex-direction: row; align-items: center; }
+      .sidebar-top { display: flex; align-items: center; min-width: 0; }
+      .sidebar-brand { margin: 0 8px 0 0; }
+      .nav-list { display: flex; }
+      .sidebar nav .nav-list:not(:first-child) { display: none; }
+      .sidebar-bottom { display: none; }
+      body { display: block; }
+      main { margin-left: 0; padding: 32px 14px; }
       .page-head { align-items: flex-start; flex-direction: column; }
       .grid { grid-template-columns: 1fr; }
       .card-wide { grid-column: auto; }
@@ -183,23 +200,31 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="index.html" aria-label="Nikotrics home">
-      <span class="brand-mark" aria-hidden="true">N</span>
-      <span>NIKOTRICS</span>
-    </a>
-    <div class="top-actions">
-      <span class="user-chip" id="user-chip"></span>
-      <button class="button" id="logout-button" type="button">Log out</button>
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <a class="sidebar-brand" href="index.html" aria-label="Nikotrics home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>NIKOTRICS</span>
+      </a>
+      <nav aria-label="Dashboard navigation">
+        <ul class="nav-list">
+          <li><a class="nav-item active" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Dashboard</span></a></li>
+          <li><a class="nav-item" href="nikolink.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 3-7 8-7s7 2 8 7"/></svg><span>Nikolink</span></a></li>
+          <li><a class="nav-item" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span>Explore</span></a></li>
+        </ul>
+      </nav>
     </div>
-  </header>
+    <div class="sidebar-bottom">
+      <button class="nav-item" id="logout-button" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M14 3h7v18h-7"/></svg>
+        <span>Log out</span>
+      </button>
+    </div>
+  </aside>
 
   <main>
     <section class="state" id="loading-state" aria-live="polite">
-      <div>
-        <div class="spinner" aria-hidden="true"></div>
-        <p>Loading your dashboard…</p>
-      </div>
+      <div><div class="spinner" aria-hidden="true"></div><p>Loading your dashboard…</p></div>
     </section>
 
     <section class="state" id="error-state" hidden>
@@ -226,18 +251,14 @@
           <p>Your Nikolink account information.</p>
           <dl class="details" id="account-details"></dl>
         </section>
-
         <section class="card">
           <h2>Quick links</h2>
-          <p>Continue exploring Nikotrics.</p>
           <p><a href="nikolink.html">Nikolink</a><br /><a href="index.html">Main website</a></p>
         </section>
-
         <section class="card">
           <h2>Profile</h2>
           <p id="profile-summary">Profile details will appear here.</p>
         </section>
-
         <section class="card card-wide">
           <h2>What’s next</h2>
           <p>This dashboard is ready for account-specific tools and Nikolink activity.</p>
@@ -253,7 +274,6 @@
     const dashboardContent = document.getElementById("dashboard-content");
     const accountDetails = document.getElementById("account-details");
     const profileSummary = document.getElementById("profile-summary");
-    const userChip = document.getElementById("user-chip");
 
     function showError(message) {
       loadingState.hidden = true;
@@ -273,17 +293,12 @@
 
     async function loadSession() {
       try {
-        const response = await fetch("/session", {
-          credentials: "same-origin",
-          headers: { "Accept": "application/json" }
-        });
+        const response = await fetch("/session", { credentials: "same-origin", headers: { "Accept": "application/json" } });
         const data = await response.json().catch(() => ({}));
-
         if (response.status === 401 || data.authenticated === false) {
           showError("Please sign in to view your dashboard.");
           return;
         }
-
         if (!response.ok || !data.authenticated || !data.user) {
           showError(data.error || "We could not verify your session.");
           return;
@@ -292,28 +307,22 @@
         const user = data.user;
         const displayName = user.fullName || user.email || "Member";
         document.getElementById("welcome").textContent = `Welcome back, ${displayName}.`;
-        userChip.textContent = displayName;
         addDetail("Name", user.fullName);
         addDetail("Email", user.email);
         addDetail("University", user.university);
         addDetail("Department", user.department);
-
-        const profileParts = [user.university, user.department, user.institutionCountry].filter(Boolean);
-        profileSummary.textContent = profileParts.length
-          ? profileParts.join(" · ")
-          : "No additional profile information is available yet.";
-
+        const parts = [user.university, user.department, user.institutionCountry].filter(Boolean);
+        profileSummary.textContent = parts.length ? parts.join(" · ") : "No additional profile information is available yet.";
         loadingState.hidden = true;
         dashboardContent.hidden = false;
       } catch (error) {
-        showError("The session service could not be reached. Make sure this page is running through the deployed site or Cloudflare Pages.");
+        showError("The session service could not be reached. Serve this site through Cloudflare Pages or run its Pages Functions locally.");
       }
     }
 
     document.getElementById("logout-button").addEventListener("click", async (event) => {
       const button = event.currentTarget;
       button.disabled = true;
-      button.textContent = "Logging out…";
       try {
         await fetch("/logout", { method: "POST", credentials: "same-origin" });
       } finally {
