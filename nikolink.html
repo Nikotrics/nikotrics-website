@@ -1372,7 +1372,8 @@
           }
         }
 
-        showFeedback("You are signed in successfully.", "success");
+        window.location.replace("/dashboard");
+        return;
       } catch (error) {
         showFeedback(
           getAuthResponseErrorMessage(error) ||
